@@ -26,6 +26,7 @@
 
 - `index.html` — 홈페이지 전체(단일 파일, 외부 라이브러리 없음)
 - `robots.txt`, `sitemap.xml` — 네이버 서치어드바이저·구글 서치콘솔 등록용
+- `og-image.png` — 카카오톡·네이버 공유 미리보기 이미지(1200×630)
 - `.nojekyll` — GitHub Pages가 파일을 그대로 제공하도록 함
 
 내용 수정은 `index.html`만 고쳐서 커밋하면 몇 분 안에 사이트에 반영됩니다.
