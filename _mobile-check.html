@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>mobile check</title>
-<style>body{margin:0;background:#334;display:flex;gap:16px;padding:12px;font-family:sans-serif;color:#fff}
-figure{margin:0}figcaption{font-size:12px;padding:4px 2px}
+<style>body{margin:0;background:#334;display:flex;gap:10px;padding:10px;font-family:sans-serif;color:#fff}
+figure{margin:0}figcaption{font-size:11px;padding:3px 2px}
 iframe{border:0;background:#fff;display:block}</style></head>
 <body>
-<figure><figcaption>390 × 844</figcaption><iframe src="index.html" width="390" height="844"></iframe></figure>
-<figure><figcaption>430 × 844</figcaption><iframe src="index.html" width="430" height="844"></iframe></figure>
+<figure><figcaption>390 hero</figcaption><iframe data-y="0"    src="index.html" width="390" height="820"></iframe></figure>
+<figure><figcaption>390 about</figcaption><iframe data-y="760"  src="index.html" width="390" height="820"></iframe></figure>
+<figure><figcaption>390 worship</figcaption><iframe data-y="1750" src="index.html" width="390" height="820"></iframe></figure>
+<figure><figcaption>390 welcome</figcaption><iframe data-y="2680" src="index.html" width="390" height="820"></iframe></figure>
+<figure><figcaption>390 visit</figcaption><iframe data-y="3560" src="index.html" width="390" height="820"></iframe></figure>
+<script>
+document.querySelectorAll('iframe').forEach(f=>f.addEventListener('load',()=>{setTimeout(()=>{try{f.contentWindow.scrollTo(0,Number(f.dataset.y))}catch(e){}},300)}));
+</script>
 </body></html>
