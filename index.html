@@ -8,7 +8,7 @@
 <meta name="keywords" content="새소망교회, 인천 교회, 미추홀구 교회, 용현동 교회, 윤재식 목사, 용천노회, 대한예수교장로회 합동, 주일예배, 수요예배, 금요철야, 새벽기도">
 <meta name="author" content="새소망교회">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#122e24">
+<meta name="theme-color" content="#ffffff">
 
 <!-- 네이버·검색엔진 공유 미리보기 -->
 <meta property="og:type" content="website">
@@ -49,61 +49,32 @@
 
 <style>
   :root{
-    --bg:#fbf8f2;
-    --bg-alt:#f4eee3;
+    --bg:#ffffff;
+    --bg-alt:#f8f9fa;
     --surface:#ffffff;
-    --text:#1d2b26;
-    --text-soft:#4c5b54;
-    --text-mute:#6e7c75;
-    --rule:#e6ddcd;
+    --text:#1b2a24;
+    --text-soft:#4a5952;
+    --text-mute:#6b7872;
+    --rule:#e6e8e6;
     --accent:#8f6c33;
-    --accent-soft:#f0e6d3;
-    --brand:#1d4738;
-    --brand-deep:#122e24;
+    --accent-soft:#f5efe3;
+    --brand:#1f5c47;
+    --brand-deep:#174636;
     --brass-bg:#b08b4f;
-    --brass-ink:#1c150a;
+    --brass-ink:#ffffff;
     --hero-grad:
-      radial-gradient(120% 90% at 84% 4%, rgba(176,139,79,.30) 0%, rgba(176,139,79,0) 54%),
-      linear-gradient(168deg,#0f2a20 0%, #173a2d 48%, #1d4435 100%);
-    --hero-text:#f6f1e4;
-    --hero-soft:rgba(246,241,228,.76);
-    --hero-line:rgba(246,241,228,.18);
-    --nav-bg:rgba(251,248,242,.86);
-    --shadow:0 1px 2px rgba(29,43,38,.05), 0 18px 40px -22px rgba(29,43,38,.35);
-    --map-bg:#e9ede3;
-    --map-block:#dde4d3;
-    --map-road:#fbf8f2;
-    --map-water:#c9dcdb;
+      radial-gradient(110% 80% at 86% 0%, rgba(176,139,79,.14) 0%, rgba(176,139,79,0) 56%),
+      linear-gradient(180deg, #fffdf9 0%, #f5f7f5 100%);
+    --hero-text:#1b2a24;
+    --hero-soft:#4a5952;
+    --hero-line:rgba(27,42,36,.12);
+    --nav-bg:rgba(255,255,255,.92);
+    --shadow:0 1px 2px rgba(29,43,38,.04), 0 14px 32px -18px rgba(29,43,38,.16);
+    --map-bg:#eef2ec;
+    --map-block:#e2e8de;
+    --map-road:#ffffff;
+    --map-water:#d4e5e4;
     --radius:18px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0e1411;
-      --bg-alt:#121a16;
-      --surface:#16201b;
-      --text:#ece7da;
-      --text-soft:#b3bdb5;
-      --text-mute:#86928a;
-      --rule:#25322c;
-      --accent:#c9a76f;
-      --accent-soft:#2a2417;
-      --brand:#2a5745;
-      --brand-deep:#0b1d16;
-      --brass-bg:#c9a76f;
-      --brass-ink:#1a1206;
-      --hero-grad:
-        radial-gradient(120% 90% at 84% 4%, rgba(201,167,111,.18) 0%, rgba(201,167,111,0) 54%),
-        linear-gradient(168deg,#08130f 0%, #0f2a20 48%, #14332a 100%);
-      --hero-text:#f2ecdd;
-      --hero-soft:rgba(242,236,221,.72);
-      --hero-line:rgba(242,236,221,.16);
-      --nav-bg:rgba(14,20,17,.84);
-      --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 40px -20px rgba(0,0,0,.7);
-      --map-bg:#18211d;
-      --map-block:#1f2a24;
-      --map-road:#2c3a33;
-      --map-water:#1b2f31;
-    }
   }
 
   *,*::before,*::after{box-sizing:border-box}
@@ -221,7 +192,7 @@
   .btn svg{width:15px; height:15px; flex:none}
   .btn-brass{background:var(--brass-bg); color:var(--brass-ink); box-shadow:0 10px 26px -12px rgba(0,0,0,.55)}
   .btn-brass:hover{background:#c09a5a}
-  .btn-ghost{background:rgba(246,241,228,.06); color:var(--hero-text); border-color:rgba(246,241,228,.34)}
+  .btn-ghost{background:#ffffff; color:var(--brand); border-color:#cbd5d0}
   .btn-ghost:hover{background:rgba(246,241,228,.14); border-color:rgba(246,241,228,.55)}
   .btn-primary{background:var(--brand); color:#f8f3e6}
   .btn-primary:hover{background:var(--brand-deep)}
@@ -330,20 +301,20 @@
 
   .welcome-panel{
     position:relative; overflow:hidden; border-radius:22px; padding:clamp(28px,3.6vw,40px);
-    background:linear-gradient(160deg,#173a2d,#0f2a20); color:#f6f1e4;
-    box-shadow:0 24px 60px -30px rgba(15,42,32,.8);
+    background:linear-gradient(160deg,#fbf9f3,#f4efe3); color:#1b2a24; border:1px solid #e6ddcd;
+    box-shadow:0 16px 40px -24px rgba(29,43,38,.18);
   }
   .welcome-panel::after{
     content:""; position:absolute; right:-60px; bottom:-70px; width:220px; height:220px; border-radius:50%;
-    background:radial-gradient(circle,rgba(176,139,79,.28),rgba(176,139,79,0) 70%);
+    background:radial-gradient(circle,rgba(176,139,79,.16),rgba(176,139,79,0) 70%);
   }
-  .welcome-panel .eyebrow{color:#e3c48c}
-  .welcome-panel h3{font-size:clamp(22px,2.6vw,27px); margin-top:14px; color:#fbf7ec; line-height:1.5}
-  .welcome-panel p{margin-top:14px; font-size:14.5px; color:rgba(246,241,228,.78); line-height:1.85}
-  .tel-link{display:inline-flex; align-items:center; gap:11px; margin-top:26px; font-size:21px; font-family:"Hahmlet",serif; color:#fbf7ec; position:relative; z-index:2}
-  .tel-link svg{width:18px;height:18px;color:#e3c48c}
-  .tel-link small{font-family:"Pretendard",sans-serif; font-size:12px; color:rgba(246,241,228,.62); margin-left:2px}
-  .welcome-panel .mini{margin-top:20px; font-size:12.5px; color:rgba(246,241,228,.55); position:relative; z-index:2}
+  .welcome-panel .eyebrow{color:#8f6c33}
+  .welcome-panel h3{font-size:clamp(22px,2.6vw,27px); margin-top:14px; color:#1b2a24; line-height:1.5}
+  .welcome-panel p{margin-top:14px; font-size:14.5px; color:#4a5952; line-height:1.85}
+  .tel-link{display:inline-flex; align-items:center; gap:11px; margin-top:26px; font-size:21px; font-family:"Hahmlet",serif; color:#1f5c47; position:relative; z-index:2}
+  .tel-link svg{width:18px;height:18px;color:#8f6c33}
+  .tel-link small{font-family:"Pretendard",sans-serif; font-size:12px; color:#6b7872; margin-left:2px}
+  .welcome-panel .mini{margin-top:20px; font-size:12.5px; color:#6b7872; position:relative; z-index:2}
 
   /* ── 오시는 길 ───────────────────────────────── */
   .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(26px,4.6vw,56px); margin-top:clamp(30px,4.4vw,50px); align-items:start}
@@ -377,20 +348,20 @@
   .map-hint svg{width:13px;height:13px}
 
   /* ── 푸터 ────────────────────────────────────── */
-  .footer{background:var(--brand-deep); color:rgba(246,241,228,.72); padding-top:clamp(44px,6vw,68px)}
+  .footer{background:#f4f5f3; color:#4b5563; border-top:1px solid #e5e7eb; padding-top:clamp(44px,6vw,68px)}
   .footer-grid{display:grid; grid-template-columns:1.2fr .9fr .9fr; gap:32px; padding-bottom:40px}
-  .footer .brand-kr{color:#f6f1e4}
-  .footer .brand-en{color:rgba(246,241,228,.45)}
-  .footer .brand-mark{color:#c9a76f}
-  .footer h4{font-family:"Pretendard",sans-serif; font-size:11.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:rgba(246,241,228,.5); margin-bottom:14px}
-  .footer p, .footer a{font-size:13.5px; line-height:1.95; color:rgba(246,241,228,.72)}
-  .footer a:hover{color:#f6f1e4}
+  .footer .brand-kr{color:#1b2a24}
+  .footer .brand-en{color:#6b7872}
+  .footer .brand-mark{color:#8f6c33}
+  .footer h4{font-family:"Pretendard",sans-serif; font-size:11.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#6b7872; margin-bottom:14px}
+  .footer p, .footer a{font-size:13.5px; line-height:1.95; color:#4b5563}
+  .footer a:hover{color:#1f5c47}
   .footer-nav{display:grid; gap:2px; justify-items:start}
   .footer-base{
     display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
     padding:20px 0 calc(26px + env(safe-area-inset-bottom));
-    border-top:1px solid rgba(246,241,228,.14);
-    font-size:12px; color:rgba(246,241,228,.5);
+    border-top:1px solid #e5e7eb;
+    font-size:12px; color:#6b7872;
   }
   .footer-base .ver{font-size:11px; letter-spacing:.1em; opacity:.8}
 
