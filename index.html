@@ -157,15 +157,20 @@
   .cloud-a{top:8px; left:-6%; width:min(430px,52vw); opacity:.85}
   .cloud-b{top:38%; right:-8%; width:min(360px,44vw); opacity:.6}
   .cloud-c{top:62%; left:18%; width:min(280px,36vw); opacity:.38}
+  .cloud-d{top:4%; right:0; width:min(300px,30vw); opacity:.45}
+  .cloud-e{bottom:10%; left:0; width:min(240px,26vw); opacity:.4}
 
   /* 챕터 경계의 다층 구름 웨이브 */
-  .cloud-edge{position:relative; height:clamp(96px,11vw,150px); margin-top:clamp(-40px,-3vw,-16px); pointer-events:none; z-index:1}
+  .cloud-edge{position:relative; height:clamp(80px,9vw,124px); margin-top:clamp(-34px,-2.6vw,-12px); pointer-events:none; z-index:1}
+  .edge-cloud{position:absolute; width:min(300px,30vw); height:auto; color:#fff; pointer-events:none}
+  .edge-cloud-right{right:4%; bottom:-6px; opacity:.9}
+  .edge-cloud-left{left:2%; bottom:-10px; opacity:.75; width:min(250px,26vw)}
   .cloud-edge svg{width:100%; height:100%; display:block}
-  .cloud-edge.is-hero{height:clamp(110px,13vw,170px); margin-top:clamp(-70px,-6vw,-30px)}
+  .cloud-edge.is-hero{height:clamp(96px,11vw,140px); margin-top:clamp(-30px,-2.6vw,-12px)}
   .cloud-edge.is-footer{height:clamp(88px,10vw,130px); margin-bottom:-1px}
 
   /* ── 히어로 ──────────────────────────────────── */
-  .hero{position:relative; overflow:hidden; padding:clamp(58px,9vw,104px) 0 clamp(70px,10vw,120px); isolation:isolate}
+  .hero{position:relative; overflow:hidden; padding:clamp(46px,7vw,82px) 0 clamp(34px,5vw,58px); isolation:isolate}
   .hero::before{
     content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
     background:
@@ -173,8 +178,8 @@
       radial-gradient(46% 40% at 12% 88%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 70%);
   }
   .hero-emblem{
-    position:absolute; z-index:-1; top:-10%; right:-9%;
-    width:min(720px,84vw); height:auto; opacity:.10; pointer-events:none;
+    position:absolute; z-index:-1; top:-6%; right:-6%;
+    width:min(560px,68vw); height:auto; opacity:.5; pointer-events:none;
   }
   .hero-inner{position:relative; z-index:2; max-width:760px}
   .hero-eyebrow{
@@ -238,7 +243,7 @@
   .btn-naver svg{color:#053b1d}
 
   /* ── 공통 섹션 ───────────────────────────────── */
-  .section{position:relative; padding:clamp(48px,7vw,92px) 0; scroll-margin-top:calc(var(--nav-h) + 12px)}
+  .section{position:relative; padding:clamp(40px,5.6vw,74px) 0; scroll-margin-top:calc(var(--nav-h) + 12px)}
   .section-head{position:relative; z-index:2}
   .eyebrow{
     display:inline-flex; align-items:center; gap:10px;
@@ -254,7 +259,7 @@
   .pastor-grid{display:grid; grid-template-columns:.82fr 1.18fr; gap:clamp(30px,5.4vw,72px); align-items:center; margin-top:clamp(32px,5vw,56px)}
   .pastor-card{margin:0; text-align:center}
   .arch{
-    position:relative; aspect-ratio:3/3.6; border-radius:999px 999px 24px 24px;
+    position:relative; aspect-ratio:3/3.2; border-radius:999px 999px 24px 24px;
     background:
       radial-gradient(80% 55% at 50% 4%, rgba(255,255,255,.98), rgba(255,255,255,0) 70%),
       linear-gradient(165deg,#dcefff 0%, #f7fbff 52%, #e6f2ff 100%);
@@ -264,14 +269,14 @@
     overflow:hidden;
   }
   .arch::before{
-    content:""; position:absolute; inset:12px; border:1px solid rgba(19,38,56,.08); border-radius:999px 999px 16px 16px;
+    content:""; position:absolute; inset:12px; border:1px solid rgba(19,38,56,.07); border-radius:inherit;
   }
-  .arch-clouds{position:absolute; left:-16%; width:132%; height:auto; bottom:-4%; opacity:.9; color:#fff}
+  .arch-clouds{position:absolute; left:-14%; width:128%; height:auto; bottom:-2%; opacity:.62; color:#fff}
   .arch .monogram{
-    position:relative; font-family:"Hahmlet",serif; font-size:clamp(52px,7vw,84px);
-    color:var(--blue-deep); opacity:.92; line-height:1; margin-top:26px;
+    position:relative; font-family:"Hahmlet",serif; font-size:clamp(62px,8.4vw,96px);
+    color:var(--blue-deep); opacity:.92; line-height:1; margin-top:48px;
   }
-  .arch .cross{position:absolute; top:15%; left:50%; transform:translateX(-50%); width:46px; height:46px}
+  .arch .cross{position:absolute; top:12%; left:50%; transform:translateX(-50%); width:56px; height:56px}
   .pastor-card figcaption{margin-top:18px}
   .pastor-card figcaption strong{display:block; font-family:"Hahmlet",serif; font-size:19px; font-weight:600; color:var(--ink)}
   .pastor-card figcaption span{display:block; margin-top:3px; font-size:12px; letter-spacing:.18em; color:var(--ink-mute); text-transform:uppercase}
@@ -391,6 +396,7 @@
     border:1px solid rgba(255,255,255,.95); box-shadow:var(--shadow); background:#f3f5f0;
   }
   .map-card svg{width:100%; height:auto; display:block}
+  .map-card svg text{paint-order:stroke; stroke:rgba(255,255,255,.92); stroke-width:2.4px; stroke-linejoin:round}
   .map-card:hover .map-open{background:var(--naver); color:#05331a}
   .map-hint{
     display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -480,9 +486,19 @@
       <ellipse cx="58" cy="140" rx="62" ry="26" fill="currentColor"/>
       <ellipse cx="344" cy="140" rx="58" ry="26" fill="currentColor"/>
     </symbol>
-    <linearGradient id="bandFade" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff" stop-opacity=".96"/>
-      <stop offset=".62" stop-color="#fff" stop-opacity=".94"/>
+    <linearGradient id="waveA" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".40"/>
+      <stop offset=".74" stop-color="#fff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waveB" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".66"/>
+      <stop offset=".74" stop-color="#fff" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waveC" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".98"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".92"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <filter id="softCloud" x="-10%" y="-40%" width="120%" height="200%">
@@ -533,10 +549,10 @@
 
 <!-- ── 히어로 ────────────────────────────────────── -->
 <section class="hero" id="top">
-  <svg class="hero-emblem" viewBox="0 0 360 360" aria-hidden="true" fill="none">
-    <path d="M60 110 160 78v216l-100-30V110Z" fill="#1e5aa8"/>
-    <path d="M300 110 200 78v216l100-30V110Z" fill="#1d7a4c"/>
-    <path d="M172 44h16v78h62v14h-62v176h-16V136h-62v-14h62V44Z" fill="#132638"/>
+  <svg class="hero-emblem" viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke-linejoin="round">
+    <path d="M60 110 160 78v216l-100-30V110Z" stroke="#1e5aa8" stroke-width="1.6" stroke-opacity=".35"/>
+    <path d="M300 110 200 78v216l100-30V110Z" stroke="#1d7a4c" stroke-width="1.6" stroke-opacity=".35"/>
+    <path d="M170 44h20v78h62v20h-62v176h-20V142h-62v-20h62V44Z" stroke="#2a74c8" stroke-width="1.6" stroke-opacity=".28"/>
   </svg>
 
   <div class="cloud cloud-a" aria-hidden="true"><svg viewBox="0 0 400 200"><use href="#cumulus"/></svg></div>
@@ -574,30 +590,18 @@
   </div>
 
   <div class="cloud-edge is-hero" aria-hidden="true">
-    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <g fill="#fff" opacity=".5" filter="url(#softCloud)">
-        <ellipse cx="120" cy="150" rx="220" ry="62"/>
-        <ellipse cx="380" cy="162" rx="200" ry="54"/>
-        <ellipse cx="640" cy="146" rx="230" ry="66"/>
-        <ellipse cx="910" cy="164" rx="210" ry="56"/>
-        <ellipse cx="1170" cy="148" rx="220" ry="64"/>
-        <ellipse cx="1400" cy="164" rx="180" ry="52"/>
-      </g>
-      <g fill="url(#bandFade)">
-        <ellipse cx="60" cy="182" rx="190" ry="52"/>
-        <ellipse cx="300" cy="190" rx="180" ry="46"/>
-        <ellipse cx="560" cy="180" rx="200" ry="56"/>
-        <ellipse cx="830" cy="192" rx="190" ry="48"/>
-        <ellipse cx="1090" cy="182" rx="200" ry="58"/>
-        <ellipse cx="1350" cy="190" rx="180" ry="50"/>
-        <rect x="0" y="192" width="1440" height="28" fill="url(#bandFade)"/>
-      </g>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 96 C80 60 170 54 260 70 C350 86 430 92 520 78 C610 64 700 56 790 72 C880 88 960 94 1050 80 C1140 66 1230 58 1320 74 C1370 83 1410 88 1440 86 L1440 200 L0 200 Z" fill="url(#waveA)"/>
+      <path d="M0 134 C90 108 180 100 280 114 C380 128 470 136 570 124 C670 112 760 100 860 114 C960 128 1050 136 1150 124 C1250 112 1340 104 1440 118 L1440 200 L0 200 Z" fill="url(#waveB)"/>
+      <path d="M0 164 C100 150 200 146 310 156 C420 166 520 170 630 162 C740 154 840 148 950 158 C1060 168 1160 170 1270 162 C1350 156 1400 156 1440 158 L1440 200 L0 200 Z" fill="url(#waveC)"/>
     </svg>
+    <svg class="edge-cloud edge-cloud-right" viewBox="0 0 400 200"><use href="#cumulus"/></svg>
   </div>
 </section>
 
 <!-- ── 담임목사 인사 · 교회 소개 ─────────────────── -->
 <section class="section" id="about">
+  <div class="cloud cloud-d" aria-hidden="true"><svg viewBox="0 0 400 200"><use href="#cumulus"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Welcome</p>
@@ -664,23 +668,10 @@
   </div>
 
   <div class="cloud-edge" aria-hidden="true">
-    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <g fill="#fff" opacity=".45" filter="url(#softCloud)">
-        <ellipse cx="90" cy="150" rx="210" ry="58"/>
-        <ellipse cx="360" cy="164" rx="200" ry="52"/>
-        <ellipse cx="640" cy="148" rx="230" ry="62"/>
-        <ellipse cx="920" cy="166" rx="210" ry="54"/>
-        <ellipse cx="1200" cy="150" rx="220" ry="60"/>
-        <ellipse cx="1430" cy="166" rx="180" ry="50"/>
-      </g>
-      <g fill="url(#bandFade)">
-        <ellipse cx="40" cy="186" rx="200" ry="50"/>
-        <ellipse cx="320" cy="194" rx="190" ry="46"/>
-        <ellipse cx="610" cy="184" rx="210" ry="54"/>
-        <ellipse cx="900" cy="196" rx="200" ry="46"/>
-        <ellipse cx="1190" cy="186" rx="210" ry="56"/>
-        <ellipse cx="1430" cy="194" rx="170" ry="48"/>
-      </g>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 96 C80 60 170 54 260 70 C350 86 430 92 520 78 C610 64 700 56 790 72 C880 88 960 94 1050 80 C1140 66 1230 58 1320 74 C1370 83 1410 88 1440 86 L1440 200 L0 200 Z" fill="url(#waveA)"/>
+      <path d="M0 134 C90 108 180 100 280 114 C380 128 470 136 570 124 C670 112 760 100 860 114 C960 128 1050 136 1150 124 C1250 112 1340 104 1440 118 L1440 200 L0 200 Z" fill="url(#waveB)"/>
+      <path d="M0 164 C100 150 200 146 310 156 C420 166 520 170 630 162 C740 154 840 148 950 158 C1060 168 1160 170 1270 162 C1350 156 1400 156 1440 158 L1440 200 L0 200 Z" fill="url(#waveC)"/>
     </svg>
   </div>
 </section>
@@ -760,27 +751,17 @@
   </div>
 
   <div class="cloud-edge" aria-hidden="true">
-    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <g fill="#fff" opacity=".45" filter="url(#softCloud)">
-        <ellipse cx="140" cy="152" rx="220" ry="60"/>
-        <ellipse cx="420" cy="166" rx="200" ry="52"/>
-        <ellipse cx="700" cy="150" rx="230" ry="64"/>
-        <ellipse cx="980" cy="168" rx="210" ry="54"/>
-        <ellipse cx="1260" cy="152" rx="220" ry="62"/>
-      </g>
-      <g fill="url(#bandFade)">
-        <ellipse cx="80" cy="188" rx="200" ry="50"/>
-        <ellipse cx="360" cy="196" rx="190" ry="46"/>
-        <ellipse cx="650" cy="186" rx="210" ry="54"/>
-        <ellipse cx="940" cy="198" rx="200" ry="46"/>
-        <ellipse cx="1230" cy="188" rx="210" ry="56"/>
-      </g>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 96 C80 60 170 54 260 70 C350 86 430 92 520 78 C610 64 700 56 790 72 C880 88 960 94 1050 80 C1140 66 1230 58 1320 74 C1370 83 1410 88 1440 86 L1440 200 L0 200 Z" fill="url(#waveA)"/>
+      <path d="M0 134 C90 108 180 100 280 114 C380 128 470 136 570 124 C670 112 760 100 860 114 C960 128 1050 136 1150 124 C1250 112 1340 104 1440 118 L1440 200 L0 200 Z" fill="url(#waveB)"/>
+      <path d="M0 164 C100 150 200 146 310 156 C420 166 520 170 630 162 C740 154 840 148 950 158 C1060 168 1160 170 1270 162 C1350 156 1400 156 1440 158 L1440 200 L0 200 Z" fill="url(#waveC)"/>
     </svg>
   </div>
 </section>
 
 <!-- ── 새가족 안내 ──────────────────────────────── -->
 <section class="section" id="welcome">
+  <div class="cloud cloud-e" aria-hidden="true"><svg viewBox="0 0 400 200"><use href="#cumulus"/></svg></div>
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">New Family</p>
@@ -821,22 +802,12 @@
   </div>
 
   <div class="cloud-edge" aria-hidden="true">
-    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <g fill="#fff" opacity=".45" filter="url(#softCloud)">
-        <ellipse cx="120" cy="150" rx="210" ry="58"/>
-        <ellipse cx="400" cy="164" rx="200" ry="52"/>
-        <ellipse cx="690" cy="148" rx="230" ry="64"/>
-        <ellipse cx="980" cy="166" rx="210" ry="54"/>
-        <ellipse cx="1250" cy="150" rx="220" ry="60"/>
-      </g>
-      <g fill="url(#bandFade)">
-        <ellipse cx="60" cy="186" rx="200" ry="50"/>
-        <ellipse cx="350" cy="194" rx="190" ry="46"/>
-        <ellipse cx="640" cy="184" rx="210" ry="54"/>
-        <ellipse cx="930" cy="196" rx="200" ry="46"/>
-        <ellipse cx="1220" cy="186" rx="210" ry="56"/>
-      </g>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 96 C80 60 170 54 260 70 C350 86 430 92 520 78 C610 64 700 56 790 72 C880 88 960 94 1050 80 C1140 66 1230 58 1320 74 C1370 83 1410 88 1440 86 L1440 200 L0 200 Z" fill="url(#waveA)"/>
+      <path d="M0 134 C90 108 180 100 280 114 C380 128 470 136 570 124 C670 112 760 100 860 114 C960 128 1050 136 1150 124 C1250 112 1340 104 1440 118 L1440 200 L0 200 Z" fill="url(#waveB)"/>
+      <path d="M0 164 C100 150 200 146 310 156 C420 166 520 170 630 162 C740 154 840 148 950 158 C1060 168 1160 170 1270 162 C1350 156 1400 156 1440 158 L1440 200 L0 200 Z" fill="url(#waveC)"/>
     </svg>
+    <svg class="edge-cloud edge-cloud-left" viewBox="0 0 400 200"><use href="#cumulus"/></svg>
   </div>
 </section>
 
@@ -933,11 +904,11 @@
           <path d="M470 -10 508 410" stroke="#d7dcd4" stroke-width="54"/>
           <path d="M470 -10 508 410" stroke="#eceee8" stroke-width="44"/>
           <path d="M470 -10 508 410" stroke="#cdd3ca" stroke-width="3" stroke-dasharray="14 10"/>
-          <text x="488" y="96" font-family="Pretendard, sans-serif" font-size="10.5" fill="#7d8a80" transform="rotate(84 488 96)" text-anchor="middle" letter-spacing=".08em">고가도로</text>
+          <text x="488" y="96" font-family="Pretendard, sans-serif" font-size="11.5" fill="#78867d" transform="rotate(84 488 96)" text-anchor="middle" letter-spacing=".08em">고가도로</text>
 
           <!-- 도보 경로 -->
           <path d="M258 292h100a12 12 0 0 0 12-12v-118" stroke="#2a74c8" stroke-width="3.4" stroke-dasharray="7 7" stroke-linecap="round" fill="none" opacity=".9"/>
-          <path d="M370 178l-10 6 10 6" stroke="#2a74c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"/>
+          <path d="M387 132l7-10 7 10" stroke="#2a74c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".95"/>
 
           <!-- 정류장 -->
           <g>
@@ -945,11 +916,11 @@
             <rect x="208" y="278" width="22" height="10.5" rx="2.4" fill="#fff" opacity=".92"/>
             <circle cx="213" cy="290" r="2.4" fill="#2a74c8"/>
             <circle cx="226" cy="290" r="2.4" fill="#2a74c8"/>
-            <text x="282" y="287" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10.5" font-weight="700" fill="#fff" letter-spacing=".04em">14·36</text>
+            <text x="282" y="287.5" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#fff" letter-spacing=".03em">14·36</text>
           </g>
           <g text-anchor="middle" font-family="Pretendard, sans-serif">
-            <text x="258" y="322" font-size="12" font-weight="700" fill="#243b50">금호어울림(HM 팰리스 앞)</text>
-            <text x="258" y="338" font-size="10.5" fill="#6b7b89">버스 정류장</text>
+            <text x="258" y="324" font-size="13.5" font-weight="700" fill="#243b50">금호어울림(HM 팰리스 앞)</text>
+            <text x="258" y="341" font-size="11.5" fill="#63737f">버스 정류장</text>
           </g>
 
           <!-- 새소망교회 핀 -->
@@ -961,28 +932,28 @@
           </g>
           <g>
             <rect x="318" y="134" width="152" height="46" rx="10" fill="#ffffff" stroke="#dfe6e0"/>
-            <text x="394" y="154" text-anchor="middle" font-family="Hahmlet, Pretendard, serif" font-size="14" font-weight="600" fill="#132638">새소망교회</text>
-            <text x="394" y="170" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10.5" fill="#5c6f7e">매소홀로53번길 14</text>
+            <text x="394" y="155" text-anchor="middle" font-family="Hahmlet, Pretendard, serif" font-size="15.5" font-weight="600" fill="#132638">새소망교회</text>
+            <text x="394" y="172" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" fill="#54697a">매소홀로53번길 14</text>
           </g>
 
           <!-- 길 이름 -->
           <g font-family="Pretendard, sans-serif" fill="#5f7182" letter-spacing=".04em">
-            <text x="34" y="124" font-size="11" fill="#7b8b96">용현동</text>
-            <text x="218" y="76" font-size="10.5" text-anchor="middle" transform="rotate(90 218 76)">매소홀로53번길</text>
-            <text x="24" y="282" font-size="10.5">매소홀로</text>
-            <text x="384" y="252" font-size="10.5" text-anchor="middle" transform="rotate(-90 384 252)">고가 옆 골목</text>
+            <text x="34" y="126" font-size="12" fill="#788997">용현동</text>
+            <text x="218" y="76" font-size="11.5" text-anchor="middle" transform="rotate(90 218 76)">매소홀로53번길</text>
+            <text x="24" y="283" font-size="11.5">매소홀로</text>
+            <text x="379" y="236" font-size="11.5" text-anchor="middle" transform="rotate(-90 379 236)">고가 옆 골목</text>
           </g>
 
           <!-- 축척 · 방위 -->
           <g font-family="Pretendard, sans-serif" font-size="9.5" fill="#7c8b95">
             <path d="M24 380h44" stroke="#8a99a3" stroke-width="2"/>
             <path d="M24 375v10M68 375v10" stroke="#8a99a3" stroke-width="1.4"/>
-            <text x="74" y="384">50m</text>
+            <text x="74" y="384" font-size="10.5">50m</text>
           </g>
           <g>
             <circle cx="528" cy="48" r="15" fill="#ffffff" opacity=".92" stroke="#e2e8e1"/>
             <path d="M528 38l5 14-5-3-5 3 5-14Z" fill="#2a74c8"/>
-            <text x="528" y="70" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9" fill="#7c8b95">N</text>
+            <text x="528" y="70" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" fill="#7c8b95">N</text>
           </g>
 
           <!-- 네이버 지도 약도 배지 -->
@@ -990,7 +961,7 @@
             <rect x="18" y="16" width="118" height="26" rx="13" fill="#ffffff" stroke="#e2e8e1"/>
             <circle cx="34" cy="29" r="8" fill="#03c75a"/>
             <text x="34" y="33" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" font-weight="800" fill="#ffffff">N</text>
-            <text x="48" y="33" font-family="Pretendard, sans-serif" font-size="10.5" font-weight="600" fill="#25414f">네이버 지도 약도</text>
+            <text x="48" y="33" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="600" fill="#25414f">네이버 지도 약도</text>
           </g>
         </svg>
         <span class="map-hint">
@@ -1004,44 +975,16 @@
     </div>
   </div>
 
-  <div class="cloud-edge" aria-hidden="true">
-    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <g fill="#fff" opacity=".5" filter="url(#softCloud)">
-        <ellipse cx="150" cy="150" rx="220" ry="60"/>
-        <ellipse cx="430" cy="164" rx="200" ry="52"/>
-        <ellipse cx="710" cy="148" rx="230" ry="64"/>
-        <ellipse cx="990" cy="166" rx="210" ry="54"/>
-        <ellipse cx="1270" cy="150" rx="220" ry="62"/>
-      </g>
-      <g fill="url(#bandFade)">
-        <ellipse cx="90" cy="186" rx="200" ry="50"/>
-        <ellipse cx="380" cy="194" rx="190" ry="46"/>
-        <ellipse cx="670" cy="184" rx="210" ry="54"/>
-        <ellipse cx="960" cy="196" rx="200" ry="46"/>
-        <ellipse cx="1250" cy="186" rx="210" ry="56"/>
-      </g>
-    </svg>
-  </div>
+  
 </section>
 
 <!-- ── 푸터 ─────────────────────────────────────── -->
 <footer class="footer">
   <div class="cloud-edge is-footer" aria-hidden="true">
-    <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <g fill="#fff" opacity=".45" filter="url(#softCloud)">
-        <ellipse cx="130" cy="146" rx="210" ry="56"/>
-        <ellipse cx="420" cy="158" rx="200" ry="50"/>
-        <ellipse cx="710" cy="144" rx="230" ry="62"/>
-        <ellipse cx="1000" cy="158" rx="210" ry="52"/>
-        <ellipse cx="1280" cy="146" rx="220" ry="58"/>
-      </g>
-      <g fill="url(#bandFade)">
-        <ellipse cx="70" cy="186" rx="200" ry="48"/>
-        <ellipse cx="360" cy="194" rx="190" ry="44"/>
-        <ellipse cx="650" cy="184" rx="210" ry="52"/>
-        <ellipse cx="940" cy="194" rx="200" ry="44"/>
-        <ellipse cx="1230" cy="184" rx="210" ry="54"/>
-      </g>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 96 C80 60 170 54 260 70 C350 86 430 92 520 78 C610 64 700 56 790 72 C880 88 960 94 1050 80 C1140 66 1230 58 1320 74 C1370 83 1410 88 1440 86 L1440 200 L0 200 Z" fill="url(#waveA)"/>
+      <path d="M0 134 C90 108 180 100 280 114 C380 128 470 136 570 124 C670 112 760 100 860 114 C960 128 1050 136 1150 124 C1250 112 1340 104 1440 118 L1440 200 L0 200 Z" fill="url(#waveB)"/>
+      <path d="M0 164 C100 150 200 146 310 156 C420 166 520 170 630 162 C740 154 840 148 950 158 C1060 168 1160 170 1270 162 C1350 156 1400 156 1440 158 L1440 200 L0 200 Z" fill="url(#waveC)"/>
     </svg>
   </div>
 
