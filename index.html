@@ -146,7 +146,7 @@
     padding:clamp(64px,11vw,120px) 0 clamp(58px,9vw,96px);}
   .hero::after{
     content:""; position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(90% 60% at 18% 100%, rgba(0,0,0,.28), rgba(0,0,0,0) 70%);
+    background:radial-gradient(90% 60% at 18% 100%, rgba(176,139,79,.10), rgba(176,139,79,0) 70%);
   }
   .hero-art{
     position:absolute; top:-8%; right:-14%; width:min(760px,86vw); height:auto;
@@ -157,29 +157,28 @@
   .hero-eyebrow{
     display:inline-flex; align-items:center; gap:10px;
     font-size:12px; letter-spacing:.22em; text-transform:uppercase;
-    color:rgba(246,241,228,.82);
+    color:var(--accent);
   }
   .hero-eyebrow b{width:5px; height:5px; border-radius:50%; background:var(--brass-bg); display:block}
   .hero h1{
     margin:22px 0 0;
     font-size:clamp(35px,5.6vw,64px);
     line-height:1.22; letter-spacing:-.03em;
-    color:#fbf7ec;
-    text-shadow:0 1px 30px rgba(0,0,0,.18);
+    color:var(--hero-text);
   }
-  .hero h1 .hl{color:#e3c48c}
+  .hero h1 .hl{color:var(--accent)}
   .hero-lede{
     margin-top:24px; max-width:36em;
     font-size:clamp(15px,1.55vw,17px); line-height:1.85;
     color:var(--hero-soft);
   }
-  .hero-chips{display:flex; flex-wrap:wrap; align-items:center; gap:8px 0; margin-top:30px; font-size:13.5px; color:rgba(246,241,228,.9)}
+  .hero-chips{display:flex; flex-wrap:wrap; align-items:center; gap:8px 0; margin-top:30px; font-size:13.5px; color:var(--hero-soft)}
   .hero-chips span{padding:0 16px; border-right:1px solid var(--hero-line); white-space:nowrap}
   .hero-chips span:first-child{padding-left:0}
   .hero-chips span:last-child{border-right:0; padding-right:0}
-  .hero-chips b{font-weight:600; color:#e3c48c; margin-right:6px; font-size:12px; letter-spacing:.04em}
-  .hero-addr{display:flex; align-items:center; gap:8px; margin-top:16px; font-size:13px; color:rgba(246,241,228,.62)}
-  .hero-addr svg{width:14px; height:14px; flex:none; color:#e3c48c}
+  .hero-chips b{font-weight:600; color:var(--accent); margin-right:6px; font-size:12px; letter-spacing:.04em}
+  .hero-addr{display:flex; align-items:center; gap:8px; margin-top:16px; font-size:13px; color:var(--text-mute)}
+  .hero-addr svg{width:14px; height:14px; flex:none; color:var(--accent)}
   .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:38px}
 
   .btn{
@@ -193,7 +192,7 @@
   .btn-brass{background:var(--brass-bg); color:var(--brass-ink); box-shadow:0 10px 26px -12px rgba(0,0,0,.55)}
   .btn-brass:hover{background:#c09a5a}
   .btn-ghost{background:#ffffff; color:var(--brand); border-color:#cbd5d0}
-  .btn-ghost:hover{background:rgba(246,241,228,.14); border-color:rgba(246,241,228,.55)}
+  .btn-ghost:hover{background:var(--accent-soft); border-color:var(--accent)}
   .btn-primary{background:var(--brand); color:#f8f3e6}
   .btn-primary:hover{background:var(--brand-deep)}
   .btn-outline{background:transparent; border-color:var(--rule); color:var(--text); font-weight:500}
@@ -454,16 +453,16 @@
       <circle cx="470" cy="250" r="232"/>
       <circle cx="470" cy="250" r="164"/>
     </g>
-    <g stroke="#f6f1e4" stroke-width="1" opacity=".22">
+    <g stroke="#8f6c33" stroke-width="1" opacity=".22">
       <path d="M470 40v420M260 250h420"/>
     </g>
     <g stroke="#e3c48c" stroke-width="2.4" opacity=".75" stroke-linecap="round">
       <path d="M470 138v224M416 190h108"/>
     </g>
-    <g stroke="#f6f1e4" stroke-width="1" opacity=".16">
+    <g stroke="#8f6c33" stroke-width="1" opacity=".16">
       <path d="M0 520h760M0 570h760M0 620h760"/>
     </g>
-    <path d="M120 640c70-34 128-50 196-50s132 18 200 50" stroke="#f6f1e4" stroke-width="1.2" opacity=".18"/>
+    <path d="M120 640c70-34 128-50 196-50s132 18 200 50" stroke="#8f6c33" stroke-width="1.2" opacity=".18"/>
   </svg>
 
   <div class="wrap hero-inner">
