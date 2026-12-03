@@ -157,7 +157,6 @@
       linear-gradient(100deg,rgba(5,20,36,.93) 0%,rgba(7,26,46,.8) 32%,rgba(8,30,54,.48) 62%,rgba(8,30,54,.2) 100%),
       linear-gradient(180deg,rgba(5,20,36,.5) 0%,rgba(5,20,36,0) 34%,rgba(5,20,36,.42) 100%);
   }
-  .hero-emblem{position:absolute;z-index:-1;right:-70px;bottom:-90px;width:min(460px,48vw);opacity:.1;pointer-events:none;--w1:#fff;--w2:#fff;--cross:transparent}
   .hero-inner{position:relative;padding:clamp(64px,8vw,108px) 0 clamp(96px,10vw,140px);max-width:830px}
 
   .hero-eyebrow{
@@ -329,7 +328,7 @@
   .welcome-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px);align-items:center;margin-top:clamp(32px,4.5vw,56px)}
   .photo-card{position:relative;overflow:hidden;border-radius:20px;box-shadow:var(--shadow-2);background:#e8eef4}
   .photo-card img{width:100%;height:clamp(320px,42vw,470px);object-fit:cover}
-  .photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,40,0) 42%,rgba(6,22,40,.78) 100%)}
+  .photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,42,74,.16) 0%,rgba(13,42,74,0) 38%,rgba(6,22,40,.82) 100%)}
   .photo-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(22px,3vw,30px);color:#fff}
   .photo-cap small{display:block;font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
   .photo-cap p{font-family:"Hahmlet",serif;font-size:clamp(18px,2.1vw,22px);line-height:1.55;letter-spacing:-.02em}
@@ -375,7 +374,8 @@
 
   .map-card{display:block;position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow-2);background:#f3f5f0}
   .map-card svg{width:100%;height:auto;display:block}
-  .map-card svg text{paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:2.4px;stroke-linejoin:round}
+  .map-card svg text{paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:1.1px;stroke-linejoin:round}
+  .map-card svg text.halo{stroke-width:1.6px}
   .map-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:#fff;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
   .map-hint b{font-size:13px;font-weight:600;color:var(--navy)}
   .map-open{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(3,199,90,.14);color:#0a7a3c;font-weight:700;font-size:12.5px;white-space:nowrap;transition:background .2s,color .2s}
@@ -490,7 +490,7 @@
         <path d="M11 10 L41 16 L41 80 L11 87 Z" fill="var(--w1,#0077b3)" stroke="var(--w1,#0077b3)"/>
         <path d="M89 10 L59 16 L59 80 L89 87 Z" fill="var(--w2,#468829)" stroke="var(--w2,#468829)"/>
       </g>
-      <rect x="41" y="14" width="18" height="66" fill="var(--cross,#ffffff)"/>
+      <rect x="41" y="16" width="18" height="64" fill="var(--cross,#ffffff)"/>
       <rect x="20" y="33" width="60" height="14" fill="var(--cross,#ffffff)"/>
     </symbol>
   </defs>
@@ -548,8 +548,6 @@
   <section class="hero" id="top">
     <img class="hero-bg" src="hero-church.jpg" alt="맑은 푸른 하늘과 부드러운 구름, 따뜻한 햇살" width="1920" height="900">
     <div class="hero-veil" aria-hidden="true"></div>
-    <svg class="hero-emblem" viewBox="0 0 100 100" aria-hidden="true"><use href="#gapck"/></svg>
-
     <div class="wrap">
       <div class="hero-inner">
         <p class="hero-eyebrow"><i></i>대한예수교장로회(합동) · 인천 미추홀구 용현동</p>
