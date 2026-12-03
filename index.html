@@ -80,12 +80,12 @@
     margin:0;
     background:linear-gradient(180deg,
       #cfe9ff 0%,
-      #dcefff 12%,
-      #e8f4ff 30%,
-      #f5faff 50%,
-      #eaf5ff 68%,
-      #e3f1ff 84%,
-      #d9ecff 100%);
+      #dcefff 10%,
+      #e8f4ff 26%,
+      #f1f9ff 42%,
+      #e6f2ff 58%,
+      #e3f1ff 76%,
+      #d6eaff 100%);
     background-repeat:no-repeat;
     color:var(--ink);
     font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -178,8 +178,8 @@
       radial-gradient(46% 40% at 12% 88%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 70%);
   }
   .hero-emblem{
-    position:absolute; z-index:-1; top:-6%; right:-6%;
-    width:min(560px,68vw); height:auto; opacity:.5; pointer-events:none;
+    position:absolute; z-index:-1; bottom:2%; right:1%;
+    width:min(420px,52vw); height:auto; opacity:.08; pointer-events:none;
   }
   .hero-inner{position:relative; z-index:2; max-width:760px}
   .hero-eyebrow{
@@ -357,8 +357,8 @@
     box-shadow:var(--shadow);
   }
   .welcome-panel::after{
-    content:""; position:absolute; right:-50px; bottom:-60px; width:220px; height:220px; border-radius:50%;
-    background:radial-gradient(circle,rgba(120,180,240,.22),rgba(120,180,240,0) 70%);
+    content:""; position:absolute; right:-40px; bottom:-50px; width:190px; height:190px; border-radius:50%;
+    background:radial-gradient(circle,rgba(120,180,240,.10),rgba(120,180,240,0) 70%);
   }
   .welcome-panel .eyebrow{color:var(--blue)}
   .welcome-panel h3{font-size:clamp(22px,2.6vw,27px); margin-top:14px; line-height:1.5}
@@ -411,7 +411,7 @@
   .map-open svg{width:13px;height:13px}
 
   /* ── 푸터 ────────────────────────────────────── */
-  .footer{position:relative; background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(214,235,255,.9) 42%, rgba(198,226,252,.95)); padding-top:clamp(30px,4vw,48px); color:var(--ink-soft); overflow:hidden}
+  .footer{position:relative; background:linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(228,243,255,.9) 34%, rgba(206,231,253,.96) 100%); padding-top:0; color:var(--ink-soft); overflow:hidden}
   .footer-grid{display:grid; grid-template-columns:1.2fr .9fr .9fr; gap:32px; padding-bottom:36px; position:relative; z-index:2}
   .footer .brand-kr{color:var(--ink)}
   .footer .brand-en{color:var(--ink-mute)}
@@ -497,8 +497,8 @@
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="waveC" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff" stop-opacity=".98"/>
-      <stop offset=".7" stop-color="#fff" stop-opacity=".92"/>
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".97"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <filter id="softCloud" x="-10%" y="-40%" width="120%" height="200%">
@@ -550,9 +550,9 @@
 <!-- ── 히어로 ────────────────────────────────────── -->
 <section class="hero" id="top">
   <svg class="hero-emblem" viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke-linejoin="round">
-    <path d="M60 110 160 78v216l-100-30V110Z" stroke="#1e5aa8" stroke-width="1.6" stroke-opacity=".35"/>
-    <path d="M300 110 200 78v216l100-30V110Z" stroke="#1d7a4c" stroke-width="1.6" stroke-opacity=".35"/>
-    <path d="M170 44h20v78h62v20h-62v176h-20V142h-62v-20h62V44Z" stroke="#2a74c8" stroke-width="1.6" stroke-opacity=".28"/>
+    <path d="M60 110 160 78v216l-100-30V110Z" fill="#1e5aa8"/>
+    <path d="M300 110 200 78v216l100-30V110Z" fill="#1d7a4c"/>
+    <path d="M170 44h20v78h62v20h-62v176h-20V142h-62v-20h62V44Z" fill="#132638"/>
   </svg>
 
   <div class="cloud cloud-a" aria-hidden="true"><svg viewBox="0 0 400 200"><use href="#cumulus"/></svg></div>
@@ -668,6 +668,7 @@
   </div>
 
   <div class="cloud-edge" aria-hidden="true">
+    <svg class="edge-cloud edge-cloud-left" viewBox="0 0 400 200"><use href="#cumulus"/></svg>
     <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
       <path d="M0 96 C80 60 170 54 260 70 C350 86 430 92 520 78 C610 64 700 56 790 72 C880 88 960 94 1050 80 C1140 66 1230 58 1320 74 C1370 83 1410 88 1440 86 L1440 200 L0 200 Z" fill="url(#waveA)"/>
       <path d="M0 134 C90 108 180 100 280 114 C380 128 470 136 570 124 C670 112 760 100 860 114 C960 128 1050 136 1150 124 C1250 112 1340 104 1440 118 L1440 200 L0 200 Z" fill="url(#waveB)"/>
@@ -751,6 +752,7 @@
   </div>
 
   <div class="cloud-edge" aria-hidden="true">
+    <svg class="edge-cloud edge-cloud-left" viewBox="0 0 400 200"><use href="#cumulus"/></svg>
     <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
       <path d="M0 96 C80 60 170 54 260 70 C350 86 430 92 520 78 C610 64 700 56 790 72 C880 88 960 94 1050 80 C1140 66 1230 58 1320 74 C1370 83 1410 88 1440 86 L1440 200 L0 200 Z" fill="url(#waveA)"/>
       <path d="M0 134 C90 108 180 100 280 114 C380 128 470 136 570 124 C670 112 760 100 860 114 C960 128 1050 136 1150 124 C1250 112 1340 104 1440 118 L1440 200 L0 200 Z" fill="url(#waveB)"/>
@@ -904,7 +906,7 @@
           <path d="M470 -10 508 410" stroke="#d7dcd4" stroke-width="54"/>
           <path d="M470 -10 508 410" stroke="#eceee8" stroke-width="44"/>
           <path d="M470 -10 508 410" stroke="#cdd3ca" stroke-width="3" stroke-dasharray="14 10"/>
-          <text x="488" y="96" font-family="Pretendard, sans-serif" font-size="11.5" fill="#78867d" transform="rotate(84 488 96)" text-anchor="middle" letter-spacing=".08em">고가도로</text>
+          <text x="492" y="230" font-family="Pretendard, sans-serif" font-size="11.5" fill="#78867d" transform="rotate(84 492 230)" text-anchor="middle" letter-spacing=".08em">고가도로</text>
 
           <!-- 도보 경로 -->
           <path d="M258 292h100a12 12 0 0 0 12-12v-118" stroke="#2a74c8" stroke-width="3.4" stroke-dasharray="7 7" stroke-linecap="round" fill="none" opacity=".9"/>
@@ -939,7 +941,7 @@
           <!-- 길 이름 -->
           <g font-family="Pretendard, sans-serif" fill="#5f7182" letter-spacing=".04em">
             <text x="34" y="126" font-size="12" fill="#788997">용현동</text>
-            <text x="218" y="76" font-size="11.5" text-anchor="middle" transform="rotate(90 218 76)">매소홀로53번길</text>
+            <text x="220" y="170" font-size="11.5" text-anchor="middle" transform="rotate(90 220 170)">매소홀로53번길</text>
             <text x="24" y="283" font-size="11.5">매소홀로</text>
             <text x="379" y="236" font-size="11.5" text-anchor="middle" transform="rotate(-90 379 236)">고가 옆 골목</text>
           </g>
