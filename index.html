@@ -121,9 +121,11 @@
   .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
   .brand-mark{width:38px;height:38px;flex:none;--w1:#0077b3;--w2:#468829;--cross:#fff}
   @media (max-width:860px){ .brand-mark{width:35px;height:35px} }
+  .brand-denom{display:flex;flex-direction:column;justify-content:center;font-family:"Pretendard",sans-serif;font-size:10.5px;font-weight:600;line-height:1.18;color:var(--ink-2);letter-spacing:-.02em;margin-right:-2px}
+  .brand-denom .denom-bot{display:flex;justify-content:space-between}
   .brand-text{display:flex;flex-direction:column;line-height:1.1}
-  .brand-kr{font-family:"Song Myung","Noto Serif KR",serif;font-size:23px;font-weight:400;letter-spacing:-.01em;color:var(--navy)}
-  @media (max-width:860px){ .brand-kr{font-size:22px} }
+  .brand-kr{font-family:"Song Myung","Noto Serif KR",serif;font-size:25px;font-weight:400;letter-spacing:-.01em;color:var(--navy);line-height:1}
+  @media (max-width:860px){ .brand-denom{font-size:9.5px} .brand-kr{font-size:23px} }
   .brand-en{font-size:8.5px;letter-spacing:.3em;color:var(--ink-3);margin-top:4px;text-transform:uppercase}
   .nav-links{display:flex;align-items:center;gap:32px}
   .nav-links a{position:relative;font-size:14.5px;color:var(--ink-2);padding:6px 0;transition:color .2s}
@@ -562,11 +564,14 @@
 <!-- ── 내비게이션 ───────────────────────────────── -->
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="새소망교회 홈으로">
+    <a class="brand" href="#top" aria-label="대한예수교장로회 새소망교회 홈으로">
       <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#gapck"/></svg>
+      <span class="brand-denom" aria-hidden="true">
+        <span>대한예수교</span>
+        <span class="denom-bot"><span>장</span><span>로</span><span>회</span></span>
+      </span>
       <span class="brand-text">
         <span class="brand-kr">새소망교회</span>
-        <span class="brand-en">Saesomang Church</span>
       </span>
     </a>
 
