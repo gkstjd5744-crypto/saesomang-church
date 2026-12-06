@@ -218,6 +218,18 @@
   .hero-card dd{margin:0;font-family:"Hahmlet",serif;font-size:15.5px;color:#fff}
   @media (max-width:1080px){ .hero-card{display:none} }
 
+  /* ── 히어로 오른쪽 지향 문구 ─────────────────── */
+  .hero-vision{
+    position:absolute;right:max(24px,calc((100vw - 1180px)/2));
+    bottom:calc(clamp(96px,9vw,124px) + 190px);
+    width:266px;color:#fff;text-align:left;
+  }
+  .hero-vision .hv-t{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin:0 0 12px}
+  .hero-vision ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:hv}
+  .hero-vision li{counter-increment:hv;display:flex;align-items:baseline;gap:10px;font-family:"Hahmlet",serif;font-size:15.5px;color:rgba(255,255,255,.94);text-shadow:0 2px 14px rgba(4,18,34,.45)}
+  .hero-vision li::before{content:counter(hv);font-family:inherit;font-size:12.5px;color:var(--gold-2);opacity:.95}
+  @media (max-width:1080px){ .hero-vision{display:none} }
+
   /* ── 퀵 메뉴 바 ──────────────────────────────── */
   .quick{position:relative;z-index:8;margin-top:-56px}
   .quick-inner{
@@ -578,6 +590,15 @@
         </p>
       </div>
     </div>
+
+    <aside class="hero-vision" aria-label="새소망교회가 지향하는 교회">
+      <p class="hv-t">우리가 지향하는 교회</p>
+      <ol>
+        <li>복음을 전파하는 교회</li>
+        <li>선교사를 파송하는 교회</li>
+        <li>헌신하는 교회</li>
+      </ol>
+    </aside>
 
     <aside class="hero-card" aria-label="이번 주 예배 시간">
       <p class="hc-t">This Week</p>
