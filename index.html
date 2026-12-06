@@ -230,6 +230,15 @@
   .hero-vision li::before{content:counter(hv);font-family:inherit;font-size:12.5px;color:var(--gold-2);opacity:.95}
   @media (max-width:1080px){ .hero-vision{display:none} }
 
+  /* ── 사역 파트너 목록 ────────────────────────── */
+  .partner{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,22px);margin-top:clamp(24px,3vw,34px)}
+  .partner-col{background:#fbfdff;border:1px solid var(--line);border-radius:16px;padding:26px 24px 24px;box-shadow:var(--shadow-1)}
+  .partner-col h3{margin:0 0 16px;font-size:17px}
+  .partner-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .partner-col li{position:relative;padding-left:15px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+  .partner-col li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+  @media (max-width:720px){ .partner{grid-template-columns:1fr} }
+
   /* ── 퀵 메뉴 바 ──────────────────────────────── */
   .quick{position:relative;z-index:8;margin-top:-56px}
   .quick-inner{
@@ -822,6 +831,33 @@
           <p>어려운 이웃 곁에 서는 손길입니다. 형편이 어려운 가정과 소외된 이웃을 찾아가 함께 나누고, 필요한 것을 채우는 일을 이어갑니다.</p>
         </li>
       </ul>
+
+      <div class="partner">
+        <div class="partner-col">
+          <h3>선교하는 교회와 기관</h3>
+          <ul>
+            <li>중국연합신학교(김순남)</li>
+            <li>구원의빛 교회(미얀마)</li>
+            <li>부동교회(장흥)</li>
+            <li>목양 선교회(제주)</li>
+            <li>캄보디아신학교(김*호)</li>
+            <li>용천노회 자립위원회</li>
+            <li>아세아 선교회</li>
+            <li>필리핀(김*승) 선교사</li>
+            <li>캄보디아 신학생 2명</li>
+          </ul>
+        </div>
+        <div class="partner-col">
+          <h3>구제하는 단체와 이웃</h3>
+          <ul>
+            <li>새소망교회 4명</li>
+            <li>국제기아대책기구</li>
+            <li>금마교회(진안)</li>
+            <li>인천중앙교회(계양)</li>
+            <li>소청교회(소청)</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
