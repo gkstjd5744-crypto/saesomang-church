@@ -248,6 +248,9 @@
   .dept td{text-align:right;font-family:"Hahmlet",serif;color:var(--navy);white-space:nowrap}
   .dept tr:last-child th,.dept tr:last-child td{border-bottom:0;padding-bottom:6px}
   @media (max-width:520px){ .dept td{white-space:normal} }
+  .w-place{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:.02em;color:var(--ink-3)}
+  .dept thead th{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--ink-3);padding-bottom:8px}
+  .dept thead th:not(:first-child){text-align:right}
 
   /* ── 퀵 메뉴 바 ──────────────────────────────── */
   .quick{position:relative;z-index:8;margin-top:-56px}
@@ -751,6 +754,7 @@
           <p class="w-day">Sunday · 1부 <i>주일</i></p>
           <h3>주일오전예배</h3>
           <p class="w-time"><em>오전</em>9:00</p>
+          <p class="w-place">장소 · 본당</p>
           <p class="w-note">온 세대가 함께 드리는 1부 예배입니다.</p>
         </article>
 
@@ -758,6 +762,7 @@
           <p class="w-day">Sunday · 2부 <i>주일</i></p>
           <h3>주일오전예배</h3>
           <p class="w-time"><em>오전</em>11:00</p>
+          <p class="w-place">장소 · 본당</p>
           <p class="w-note">말씀과 찬양으로 함께 드리는 2부 예배입니다.</p>
         </article>
 
@@ -765,6 +770,7 @@
           <p class="w-day">Sunday · 오후 <i>주일</i></p>
           <h3>주일오후예배</h3>
           <p class="w-time"><em>오후</em>3:00</p>
+          <p class="w-place">장소 · 본당</p>
           <p class="w-note">오후에 이어지는 예배로 한 주를 마무리합니다.</p>
         </article>
 
@@ -772,6 +778,7 @@
           <p class="w-day">Wednesday</p>
           <h3>수요저녁예배</h3>
           <p class="w-time"><em>저녁</em>7:30</p>
+          <p class="w-place">장소 · 교육관</p>
           <p class="w-note">한 주의 한가운데서 기도로 다시 중심을 잡습니다.</p>
         </article>
 
@@ -779,6 +786,7 @@
           <p class="w-day">Friday</p>
           <h3>금요철야기도회</h3>
           <p class="w-time"><em>밤</em>9:00</p>
+          <p class="w-place">장소 · 교육관</p>
           <p class="w-note">금요일 밤, 기도로 한 주를 마무리합니다.</p>
         </article>
 
@@ -786,6 +794,7 @@
           <p class="w-day">Dawn · 주일~금</p>
           <h3>새벽기도회</h3>
           <p class="w-time"><em>새벽</em>5:00</p>
+          <p class="w-place">장소 · 교육관</p>
           <p class="w-note">주일부터 금요일까지, 하루를 기도로 열어갑니다.</p>
         </article>
       </div>
@@ -793,14 +802,17 @@
       <div class="dept">
         <h3>부서별 모임</h3>
         <table>
+          <thead>
+            <tr><th scope="col">부서·모임</th><th scope="col">시간</th><th scope="col">장소</th></tr>
+          </thead>
           <tbody>
-            <tr><th scope="row">유아·유치부</th><td>주일 오전 10:30</td></tr>
-            <tr><th scope="row">유·초등부</th><td>주일 오전 10:30</td></tr>
-            <tr><th scope="row">중·고학생부</th><td>주일 오후 2:00</td></tr>
-            <tr><th scope="row">청년부</th><td>주일 오후 4:30</td></tr>
-            <tr><th scope="row">목요전도 모임</th><td>목요 오후 2:00</td></tr>
-            <tr><th scope="row">구역장 모임</th><td>주일 오후 4:00</td></tr>
-            <tr><th scope="row">매일 전도</th><td>매일</td></tr>
+            <tr><th scope="row">유아·유치부</th><td>주일 오전 10:30</td><td>교육관</td></tr>
+            <tr><th scope="row">유·초등부</th><td>주일 오전 10:30</td><td>교육관</td></tr>
+            <tr><th scope="row">중·고학생부</th><td>주일 오후 2:00</td><td>교육관</td></tr>
+            <tr><th scope="row">청년부</th><td>주일 오후 4:30</td><td>청년부실</td></tr>
+            <tr><th scope="row">목요전도 모임</th><td>목요 오후 2:00</td><td>—</td></tr>
+            <tr><th scope="row">구역장 모임</th><td>주일 오후 4:00</td><td>—</td></tr>
+            <tr><th scope="row">매일 전도</th><td>매일</td><td>—</td></tr>
           </tbody>
         </table>
       </div>
