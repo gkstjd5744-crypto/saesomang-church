@@ -414,6 +414,10 @@
   .map-open{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(250,225,0,.28);color:#5c4b00;font-weight:700;font-size:12.5px;white-space:nowrap;transition:background .2s,color .2s}
   .map-open svg{width:13px;height:13px}
   .map-card:hover .map-open{background:#fae100;color:#191919}
+  .kakao-map-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-2);background:#fff}
+  .kakao-map-wrap .root_daum_roughmap{width:100%!important;padding:0!important;border:0!important}
+  .kakao-map-wrap .root_daum_roughmap .wrap_map{width:100%!important;height:380px!important}
+  @media (max-width:640px){.kakao-map-wrap .root_daum_roughmap .wrap_map{height:320px!important}}
 
   /* ── 마지막 초대 ─────────────────────────────── */
   .cta{padding:0 0 clamp(56px,8vw,96px)}
@@ -985,119 +989,18 @@
           </p>
         </div>
 
-        <a class="map-card" href="https://place.map.kakao.com/17592778" target="_blank" rel="noopener" aria-label="카카오맵에서 새소망교회 위치 보기">
-          <svg viewBox="0 0 560 400" role="img" aria-label="새소망교회 주변 약도. 매소홀로53번길 14, 금호어울림(HM 팰리스 앞) 정류장에서 14번·36번 버스 하차, 고가 옆 골목으로 진입">
-            <rect width="560" height="400" fill="#f3f5f0"/>
-
-            <!-- 블록 -->
-            <g fill="#e6ebe3">
-              <rect x="20" y="24" width="150" height="96" rx="7"/>
-              <rect x="20" y="140" width="150" height="108" rx="7"/>
-              <rect x="20" y="332" width="150" height="52" rx="7"/>
-              <rect x="232" y="24" width="126" height="84" rx="7"/>
-              <rect x="232" y="128" width="126" height="120" rx="7"/>
-              <rect x="232" y="332" width="126" height="52" rx="7"/>
-              <rect x="418" y="40" width="46" height="112" rx="7"/>
-              <rect x="418" y="172" width="46" height="84" rx="7"/>
-              <rect x="486" y="24" width="60" height="240" rx="7"/>
-              <rect x="418" y="332" width="128" height="52" rx="7"/>
-            </g>
-            <g fill="#dde6de">
-              <rect x="36" y="40" width="58" height="40" rx="4"/>
-              <rect x="106" y="52" width="48" height="52" rx="4"/>
-              <rect x="36" y="156" width="52" height="44" rx="4"/>
-              <rect x="100" y="170" width="54" height="62" rx="4"/>
-              <rect x="248" y="40" width="44" height="52" rx="4"/>
-              <rect x="304" y="40" width="38" height="52" rx="4"/>
-              <rect x="248" y="146" width="94" height="40" rx="4"/>
-              <rect x="248" y="200" width="42" height="32" rx="4"/>
-            </g>
-
-            <!-- 매소홀로53번길 (세로) -->
-            <path d="M202 0v322" stroke="#e2e7df" stroke-width="24"/>
-            <path d="M202 0v322" stroke="#ffffff" stroke-width="18"/>
-
-            <!-- 고가 옆 골목 (세로, 좁은 길) -->
-            <path d="M394 108v214" stroke="#e6eae2" stroke-width="18"/>
-            <path d="M394 108v214" stroke="#ffffff" stroke-width="12"/>
-
-            <!-- 매소홀로 (가로) -->
-            <path d="M0 296h560" stroke="#e0e5dd" stroke-width="44"/>
-            <path d="M0 296h560" stroke="#ffffff" stroke-width="36"/>
-            <path d="M0 296h560" stroke="#eef1ea" stroke-width="2" stroke-dasharray="16 12"/>
-
-            <!-- 고가도로 -->
-            <path d="M470 -10 508 410" stroke="#d7dcd4" stroke-width="54"/>
-            <path d="M470 -10 508 410" stroke="#eceee8" stroke-width="44"/>
-            <path d="M470 -10 508 410" stroke="#cdd3ca" stroke-width="3" stroke-dasharray="14 10"/>
-            <text x="492" y="230" font-family="Pretendard, sans-serif" font-size="11.5" fill="#78867d" transform="rotate(84 492 230)" text-anchor="middle" letter-spacing=".08em">고가도로</text>
-
-            <!-- 도보 경로 -->
-            <path d="M262 292h120a12 12 0 0 0 12-12V138" stroke="#2a74c8" stroke-width="3.4" stroke-dasharray="7 7" stroke-linecap="round" fill="none" opacity=".9"/>
-            <path d="M387 132l7-10 7 10" stroke="#2a74c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".95"/>
-
-            <!-- 정류장 -->
-            <g>
-              <rect x="196" y="270" width="124" height="26" rx="13" fill="#2a74c8"/>
-              <rect x="208" y="278" width="22" height="10.5" rx="2.4" fill="#fff" opacity=".92"/>
-              <circle cx="213" cy="290" r="2.4" fill="#2a74c8"/>
-              <circle cx="226" cy="290" r="2.4" fill="#2a74c8"/>
-              <text x="282" y="287.5" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#fff" letter-spacing=".03em">14·36</text>
-            </g>
-            <g text-anchor="middle" font-family="Pretendard, sans-serif">
-              <text x="258" y="324" font-size="13.5" font-weight="700" fill="#243b50">금호어울림(HM 팰리스 앞)</text>
-              <text x="258" y="341" font-size="11.5" fill="#63737f">버스 정류장</text>
-            </g>
-
-            <!-- 새소망교회 핀 -->
-            <g>
-              <ellipse cx="394" cy="118" rx="26" ry="8" fill="#132638" opacity=".14"/>
-              <path d="M394 52c-15 0-27 12-27 26.6 0 19.4 27 43.4 27 43.4s27-24 27-43.4C421 64 409 52 394 52Z" fill="#1e6de8"/>
-              <circle cx="394" cy="79" r="15" fill="#fff"/>
-              <path d="M392.5 68h3v7h7v3h-7v13h-3V78h-7v-3h7v-7Z" fill="#1e6de8"/>
-            </g>
-            <g>
-              <rect x="318" y="134" width="152" height="46" rx="10" fill="#ffffff" stroke="#dfe6e0"/>
-              <text x="394" y="155" text-anchor="middle" font-family="Hahmlet, Pretendard, serif" font-size="15.5" font-weight="600" fill="#132638">새소망교회</text>
-              <text x="394" y="172" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" fill="#54697a">매소홀로53번길 14</text>
-            </g>
-
-            <!-- 길 이름 -->
-            <g font-family="Pretendard, sans-serif" fill="#5f7182" letter-spacing=".04em">
-              <text x="34" y="126" font-size="12" fill="#788997">용현동</text>
-              <text x="220" y="170" font-size="11.5" text-anchor="middle" transform="rotate(90 220 170)">매소홀로53번길</text>
-              <text x="24" y="283" font-size="11.5">매소홀로</text>
-              <text x="412" y="236" font-size="11.5" text-anchor="middle" transform="rotate(-90 412 236)">고가 옆 골목</text>
-            </g>
-
-            <!-- 축척 · 방위 -->
-            <g font-family="Pretendard, sans-serif" font-size="9.5" fill="#7c8b95">
-              <path d="M24 380h44" stroke="#8a99a3" stroke-width="2"/>
-              <path d="M24 375v10M68 375v10" stroke="#8a99a3" stroke-width="1.4"/>
-              <text x="74" y="384" font-size="10.5">50m</text>
-            </g>
-            <g>
-              <circle cx="528" cy="48" r="15" fill="#ffffff" opacity=".92" stroke="#e2e8e1"/>
-              <path d="M528 38l5 14-5-3-5 3 5-14Z" fill="#2a74c8"/>
-              <text x="528" y="70" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" fill="#7c8b95">N</text>
-            </g>
-
-            <!-- 카카오맵 약도 배지 -->
-            <g>
-              <rect x="18" y="16" width="118" height="26" rx="13" fill="#ffffff" stroke="#e2e8e1"/>
-              <circle cx="34" cy="29" r="8" fill="#fae100"/>
-              <text x="34" y="33" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" font-weight="800" fill="#191919">K</text>
-              <text x="48" y="33" font-family="Pretendard, sans-serif" font-size="11.5" font-weight="600" fill="#25414f">카카오맵 약도</text>
-            </g>
-          </svg>
-          <span class="map-hint">
-            <b>카카오맵에서 보기</b>
-            <span class="map-open">
-              길찾기
-              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </span>
-        </a>
+        <div class="kakao-map-wrap">
+          <div id="daumRoughmapContainer1796571269082" class="root_daum_roughmap root_daum_roughmap_landing" style="width:100%"></div>
+          <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+          <script charset="UTF-8">
+            new daum.roughmap.Lander({
+              "timestamp" : "1796571269082",
+              "key" : "69vcvxppbr6",
+              "mapWidth" : "640",
+              "mapHeight" : "380"
+            }).render();
+          </script>
+        </div>
       </div>
     </div>
   </section>
