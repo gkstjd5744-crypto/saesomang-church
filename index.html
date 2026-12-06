@@ -239,6 +239,16 @@
   .partner-col li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
   @media (max-width:720px){ .partner{grid-template-columns:1fr} }
 
+  /* ── 부서별 모임 ─────────────────────────────── */
+  .dept{margin-top:clamp(24px,3vw,34px);background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 26px 18px;box-shadow:var(--shadow-1)}
+  .dept h3{margin:0 0 12px;font-size:17px}
+  .dept table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .dept th,.dept td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+  .dept th{text-align:left;font-weight:500;color:var(--ink-2)}
+  .dept td{text-align:right;font-family:"Hahmlet",serif;color:var(--navy);white-space:nowrap}
+  .dept tr:last-child th,.dept tr:last-child td{border-bottom:0;padding-bottom:6px}
+  @media (max-width:520px){ .dept td{white-space:normal} }
+
   /* ── 퀵 메뉴 바 ──────────────────────────────── */
   .quick{position:relative;z-index:8;margin-top:-56px}
   .quick-inner{
@@ -778,6 +788,21 @@
           <p class="w-time"><em>새벽</em>5:00</p>
           <p class="w-note">주일부터 금요일까지, 하루를 기도로 열어갑니다.</p>
         </article>
+      </div>
+
+      <div class="dept">
+        <h3>부서별 모임</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">유아·유치부</th><td>주일 오전 10:30</td></tr>
+            <tr><th scope="row">유·초등부</th><td>주일 오전 10:30</td></tr>
+            <tr><th scope="row">중·고학생부</th><td>주일 오후 2:00</td></tr>
+            <tr><th scope="row">청년부</th><td>주일 오후 4:30</td></tr>
+            <tr><th scope="row">목요전도 모임</th><td>목요 오후 2:00</td></tr>
+            <tr><th scope="row">구역장 모임</th><td>주일 오후 4:00</td></tr>
+            <tr><th scope="row">매일 전도</th><td>매일</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="worship-foot">
