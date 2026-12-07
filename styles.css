@@ -130,7 +130,7 @@
   /* ── 히어로 ──────────────────────────────────── */
   .hero{position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:var(--navy);min-height:clamp(540px,74vh,700px)}
   .hero picture{display:contents}
-  .hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+  .hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:rotate(-2.5deg) scale(1.1);transform-origin:50% 55%}
   .hero-veil{
     position:absolute;inset:0;z-index:-2;
     background:
