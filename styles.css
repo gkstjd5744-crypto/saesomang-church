@@ -132,13 +132,13 @@
   .to-top{
     position:fixed;right:22px;bottom:24px;z-index:70;width:48px;height:48px;border-radius:50%;
     display:grid;place-items:center;color:#fff;
-    background:rgba(13,42,74,.92);border:1px solid rgba(255,255,255,.16);
-    box-shadow:0 16px 34px -18px rgba(6,26,46,.8);
+    background:#fff;color:var(--navy);border:1px solid var(--line-2);
+    box-shadow:0 16px 34px -18px rgba(6,26,46,.55);
     opacity:0;transform:translateY(10px);pointer-events:none;
     transition:opacity .25s ease, transform .25s ease, background .2s ease;
   }
   .to-top.is-on{opacity:1;transform:none;pointer-events:auto}
-  .to-top:hover{background:var(--navy-2)}
+  .to-top:hover{background:var(--blue-soft);border-color:rgba(42,116,200,.45)}
   .to-top svg{width:19px;height:19px}
   @media (max-width:560px){ .to-top{right:14px;bottom:18px;width:44px;height:44px} }
 
