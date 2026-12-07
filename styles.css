@@ -44,12 +44,6 @@
   @media (max-width:560px){ .wrap{width:calc(100% - 36px)} }
 
   /* ── 상단 안내 띠 ────────────────────────────── */
-  .topbar{background:var(--navy-deep);color:rgba(255,255,255,.66);font-size:11.5px;letter-spacing:.05em}
-  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:36px}
-  .topbar b{color:var(--gold-2);font-weight:600}
-  .topbar .tb-right{display:flex;align-items:center;gap:22px}
-  .topbar .tb-right a{color:rgba(255,255,255,.82)}
-  @media (max-width:980px){ .topbar{display:none} }
 
   /* ── 내비게이션 ──────────────────────────────── */
   .nav{
@@ -169,11 +163,19 @@
   .hero{position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#08203a 0%,#0d2a4a 58%,#123a5e 100%);min-height:clamp(540px,74vh,700px)}
   .hero picture{display:contents}
   .hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
-  @media (min-width:861px){
-    /* 넓은 화면: 사진이 화면 왼쪽 26% 지점까지 넓게 깔리고, 글은 왼쪽에 얹힌다 */
-    .hero-bg{inset:0 0 0 auto;width:74%;object-position:50% 46%;
-      -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 7%,rgba(0,0,0,.92) 16%,#000 26%);
-      mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 7%,rgba(0,0,0,.92) 16%,#000 26%)}
+  @media (min-width:861px) and (max-width:1080px){
+    /* 좁은 데스크톱: 사진은 오른쪽, 좌측 글영역은 고정 px 기준으로 어둡게 */
+    .hero-bg{inset:0 0 0 auto;width:58%;object-position:50% 52%}
+    .hero-veil{background:
+      linear-gradient(90deg,rgba(6,23,40,.99) 0px,rgba(6,23,40,.96) 340px,rgba(6,23,40,.86) 480px,rgba(6,23,40,.58) 610px,rgba(6,23,40,.24) 740px,rgba(6,23,40,0) 870px),
+      linear-gradient(180deg,rgba(5,20,36,.16) 0%,rgba(5,20,36,0) 45%,rgba(5,20,36,.12) 100%)}
+    .hero-inner{max-width:560px}
+  }
+  @media (min-width:1081px){
+    /* 넓은 화면: 사진은 높이에 맞춰 건물과 간판이 온전히 보이게 오른쪽에 */
+    .hero-bg{inset:0 0 0 auto;width:auto;height:100%;min-width:44%;max-width:74%;object-fit:cover;object-position:100% 100%;
+      -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 55px,rgba(0,0,0,.94) 130px,#000 210px);
+      mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 55px,rgba(0,0,0,.94) 130px,#000 210px)}
     .hero-veil{background:
       linear-gradient(90deg,rgba(6,23,40,.99) 0%,rgba(6,23,40,.98) 18%,rgba(6,23,40,.93) 28%,rgba(6,23,40,.84) 35%,rgba(6,23,40,.7) 41%,rgba(6,23,40,.52) 47%,rgba(6,23,40,.3) 54%,rgba(6,23,40,.1) 60%,rgba(6,23,40,0) 66%),
       linear-gradient(90deg,rgba(4,16,30,0) 62%,rgba(4,16,30,.3) 82%,rgba(4,16,30,.42) 100%),
@@ -198,7 +200,7 @@
   .hero-eyebrow i{display:block;width:5px;height:5px;border-radius:50%;background:var(--gold-2)}
 
   .hero h1{
-    margin-top:26px;color:#fff;font-size:clamp(34px,5.3vw,62px);
+    margin-top:0;color:#fff;font-size:clamp(34px,5.3vw,62px);
     line-height:1.18;letter-spacing:-.035em;
     text-shadow:0 2px 34px rgba(3,14,27,.35);
   }
