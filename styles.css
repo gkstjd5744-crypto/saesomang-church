@@ -94,13 +94,13 @@
   @media (max-width:860px){ .brand-denom{font-size:10.5px} .brand-kr{font-size:27px} }
   .brand-en{font-size:8.5px;letter-spacing:.3em;color:var(--ink-3);margin-top:4px;text-transform:uppercase}
   .nav-links{display:flex;align-items:center;gap:32px}
-  .nav-links a{position:relative;font-size:14.5px;color:var(--ink-2);padding:6px 0;transition:color .2s}
+  .nav-links a{position:relative;font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:500;letter-spacing:.005em;color:#2b4257;padding:6px 0;transition:color .2s}
   .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .24s ease}
   .nav-links a:hover{color:var(--navy)}
   .nav-links a:hover::after{transform:scaleX(1)}
   .nav-tel{
-    display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:999px;
-    border:1px solid var(--line-2);font-size:13.5px;font-weight:600;color:var(--navy);white-space:nowrap;
+    display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;
+    border:1px solid var(--line-2);font-family:"Noto Serif KR",Georgia,serif;font-size:13.5px;font-weight:600;letter-spacing:.01em;color:var(--navy);white-space:nowrap;
     transition:border-color .2s, background .2s;
   }
   .nav-tel svg{width:14px;height:14px;color:var(--gold)}
@@ -527,7 +527,7 @@
     body.nav-over-hero .nav:not(.is-scrolled) .nav-links a{color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(6,26,46,.55)}
     body.nav-over-hero .nav:not(.is-scrolled) .nav-links a::after{background:#fff}
     .nav-links::-webkit-scrollbar{display:none}
-    .nav-links a{white-space:nowrap;flex:none;font-size:14px;font-weight:500;padding:11px 2px}
+    .nav-links a{white-space:nowrap;flex:none;font-size:14px;font-weight:500;padding:11px 2px;letter-spacing:0}
   }
   @media (max-width:640px){
     .hero{min-height:min(88vh,620px)}
