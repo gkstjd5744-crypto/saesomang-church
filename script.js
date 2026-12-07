@@ -5,6 +5,14 @@
     var onScroll=function(){ nav.classList.toggle('is-scrolled', window.scrollY>8); };
     window.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
+    /* 배너가 메뉴 높이까지 덮도록 실제 높이를 넘겨준다 */
+    var setNavH=function(){
+      document.documentElement.style.setProperty('--nav-real', nav.offsetHeight + 'px');
+    };
+    setNavH();
+    window.addEventListener('resize', setNavH);
+    window.addEventListener('load', setNavH);
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(setNavH); }
   }
   document.querySelectorAll('.menu-panel a').forEach(function(a){
     a.addEventListener('click', function(){
