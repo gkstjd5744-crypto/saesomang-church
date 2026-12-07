@@ -55,12 +55,13 @@
   .nav{
     position:sticky;top:0;z-index:60;
     background:
-      linear-gradient(180deg,rgba(255,255,255,.84),rgba(255,255,255,.90)),
+      linear-gradient(180deg,rgba(232,244,255,.88),rgba(214,235,253,.92)),
       url("nav-sky.jpg?v=1") center 38%/cover no-repeat,
-      #fff;
+      #e9f3fd;
     -webkit-backdrop-filter:saturate(150%) blur(14px);
     backdrop-filter:saturate(150%) blur(14px);
-    border-bottom:1px solid var(--line);
+    border-bottom:1px solid rgba(16,42,66,.13);
+    box-shadow:0 10px 26px -24px rgba(9,30,52,.55);
     transition:box-shadow .25s ease;
   }
   .nav.is-scrolled{box-shadow:0 14px 34px -28px rgba(9,30,52,.7)}
