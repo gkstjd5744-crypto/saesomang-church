@@ -177,7 +177,7 @@
       -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 60px,rgba(0,0,0,.95) 150px,#000 240px,#000 calc(100% - 130px),rgba(0,0,0,.5) calc(100% - 55px),rgba(0,0,0,0) 100%);
       mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 60px,rgba(0,0,0,.95) 150px,#000 240px,#000 calc(100% - 130px),rgba(0,0,0,.5) calc(100% - 55px),rgba(0,0,0,0) 100%)}
     .hero-veil{background:
-      linear-gradient(90deg,rgba(22,70,126,.58) 0%,rgba(22,70,126,.62) 10%,rgba(23,74,132,.7) 18%,rgba(24,78,140,.78) 26%,rgba(25,82,148,.8) 32%,rgba(26,86,156,.68) 37%,rgba(27,89,162,.44) 41%,rgba(28,93,170,.2) 45%,rgba(30,97,178,.04) 48%,rgba(30,100,180,0) 51%),
+      linear-gradient(90deg,rgba(22,70,126,.58) 0%,rgba(22,70,126,.62) 10%,rgba(23,74,132,.7) 18%,rgba(24,78,140,.78) 26%,rgba(25,82,148,.8) 31%,rgba(26,86,156,.64) 35%,rgba(27,89,162,.38) 39%,rgba(28,93,170,.16) 43%,rgba(30,97,178,.03) 46%,rgba(30,100,180,0) 49%),
       linear-gradient(180deg,rgba(16,60,112,.1) 0%,rgba(16,60,112,0) 45%,rgba(16,60,112,.08) 100%)}
     .hero-inner{max-width:560px}
     .hero-vision{left:auto;right:max(24px,calc((100vw - 1180px)/2))}
