@@ -64,7 +64,7 @@
   }
   body.nav-over-hero .hero::before{
     content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--nav-real, var(--nav-h)) + 96px);z-index:-2;pointer-events:none;
-    background:linear-gradient(180deg,rgba(16,60,112,.4),rgba(16,60,112,.14) 62%,rgba(16,60,112,0));
+    background:linear-gradient(180deg,rgba(16,60,112,.32),rgba(16,60,112,.1) 62%,rgba(16,60,112,0));
   }
   body.nav-over-hero .nav:not(.is-scrolled) .brand-kr{color:#fff;text-shadow:0 1px 10px rgba(6,26,46,.45)}
   body.nav-over-hero .nav:not(.is-scrolled) .brand-en{color:rgba(255,255,255,.82)}
@@ -177,9 +177,8 @@
       -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 60px,rgba(0,0,0,.95) 150px,#000 240px,#000 calc(100% - 130px),rgba(0,0,0,.5) calc(100% - 55px),rgba(0,0,0,0) 100%);
       mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 60px,rgba(0,0,0,.95) 150px,#000 240px,#000 calc(100% - 130px),rgba(0,0,0,.5) calc(100% - 55px),rgba(0,0,0,0) 100%)}
     .hero-veil{background:
-      linear-gradient(90deg,rgba(22,70,126,.62) 0%,rgba(22,70,126,.66) 12%,rgba(23,73,132,.74) 22%,rgba(24,78,140,.82) 30%,rgba(25,82,148,.82) 36%,rgba(26,86,156,.68) 42%,rgba(28,92,166,.48) 48%,rgba(30,99,176,.26) 54%,rgba(32,106,186,.08) 60%,rgba(34,112,194,0) 66%),
-      linear-gradient(90deg,rgba(24,78,140,0) 62%,rgba(24,78,140,.22) 82%,rgba(24,78,140,.32) 100%),
-      linear-gradient(180deg,rgba(16,60,112,.12) 0%,rgba(16,60,112,0) 45%,rgba(16,60,112,.1) 100%)}
+      linear-gradient(90deg,rgba(22,70,126,.58) 0%,rgba(22,70,126,.62) 10%,rgba(23,74,132,.7) 18%,rgba(24,78,140,.78) 26%,rgba(25,82,148,.8) 32%,rgba(26,86,156,.68) 37%,rgba(27,89,162,.44) 41%,rgba(28,93,170,.2) 45%,rgba(30,97,178,.04) 48%,rgba(30,100,180,0) 51%),
+      linear-gradient(180deg,rgba(16,60,112,.1) 0%,rgba(16,60,112,0) 45%,rgba(16,60,112,.08) 100%)}
     .hero-inner{max-width:560px}
     .hero-vision{left:auto;right:max(24px,calc((100vw - 1180px)/2))}
   }
