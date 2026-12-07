@@ -332,8 +332,9 @@
   .sign{display:flex;align-items:center;gap:14px;margin-top:28px}
   .sign .line{width:36px;height:1px;background:rgba(185,149,79,.7)}
   .sign b{font-family:"Hahmlet",serif;font-size:17px;font-weight:600;color:var(--navy)}
-  .sign-names{display:flex;flex-direction:column;gap:3px}
-  .sign-names b:first-child{font-size:16px;color:var(--ink-2)}
+  .sign-names{display:flex;flex-direction:column;gap:2px}
+  .sign-names b{font-size:17px;font-weight:600;color:var(--navy);font-family:"Hahmlet",serif}
+  .sign-names b:first-child{font-size:17px;color:var(--navy)}
   .sign em{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--ink-3)}
 
   .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:clamp(44px,6vw,72px)}
