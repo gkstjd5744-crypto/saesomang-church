@@ -14,6 +14,16 @@
     window.addEventListener('load', setNavH);
     if(document.fonts && document.fonts.ready){ document.fonts.ready.then(setNavH); }
   }
+  var toTop=document.getElementById('toTop');
+  if(toTop){
+    var onScrollTop=function(){ toTop.classList.toggle('is-on', window.scrollY>420); };
+    window.addEventListener('scroll', onScrollTop, {passive:true});
+    onScrollTop();
+    toTop.addEventListener('click', function(e){
+      e.preventDefault();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
   document.querySelectorAll('.menu-panel a').forEach(function(a){
     a.addEventListener('click', function(){
       var d=a.closest('details'); if(d) d.removeAttribute('open');
