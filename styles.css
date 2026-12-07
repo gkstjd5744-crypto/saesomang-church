@@ -150,8 +150,8 @@
     /* 넓은 화면: 사진은 오른쪽에 온전히, 글은 왼쪽에 */
     .hero-bg{inset:0 0 0 auto;width:58%;object-position:50% 52%}
     .hero-veil{background:
-      linear-gradient(90deg,rgba(6,23,40,.98) 0%,rgba(6,23,40,.96) 28%,rgba(6,23,40,.78) 44%,rgba(6,23,40,.34) 56%,rgba(6,23,40,0) 68%),
-      linear-gradient(180deg,rgba(5,20,36,.30) 0%,rgba(5,20,36,0) 42%,rgba(5,20,36,.22) 100%)}
+      linear-gradient(90deg,rgba(6,23,40,.99) 0%,rgba(6,23,40,.97) 26%,rgba(6,23,40,.82) 39%,rgba(6,23,40,.36) 48%,rgba(6,23,40,0) 58%),
+      linear-gradient(180deg,rgba(5,20,36,.16) 0%,rgba(5,20,36,0) 45%,rgba(5,20,36,.12) 100%)}
     .hero-inner{max-width:620px}
     .hero-vision{right:auto;left:min(600px,46vw)}
   }
