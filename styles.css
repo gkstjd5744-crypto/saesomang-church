@@ -90,14 +90,14 @@
   }
   .nav-inner{display:flex;align-items:center;gap:26px;min-height:var(--nav-h)}
   .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
-  .brand-mark{width:28px;height:40px;flex:none;--w1:#0098E1;--w2:#5CB531;--cross:#fff}
-  @media (max-width:860px){ .brand-mark{width:25px;height:36px} }
+  .brand-mark{width:32px;height:46px;flex:none;--w1:#0098E1;--w2:#5CB531;--cross:#fff}
+  @media (max-width:860px){ .brand-mark{width:28px;height:41px} }
   @media (max-width:860px){ .hero-bg{object-position:50% 50%} }
-  .brand-denom{display:flex;flex-direction:column;justify-content:center;font-family:"Pretendard",sans-serif;font-size:10.5px;font-weight:600;line-height:1.18;color:var(--ink-2);letter-spacing:-.02em;margin-right:-2px}
+  .brand-denom{display:flex;flex-direction:column;justify-content:center;font-family:"Pretendard",sans-serif;font-size:11.5px;font-weight:600;line-height:1.18;color:var(--ink-2);letter-spacing:-.02em;margin-right:-2px}
   .brand-denom .denom-bot{display:flex;justify-content:space-between}
   .brand-text{display:flex;flex-direction:column;line-height:1.1}
-  .brand-kr{font-family:"Song Myung","Noto Serif KR",serif;font-size:25px;font-weight:400;letter-spacing:-.01em;color:var(--navy);line-height:1}
-  @media (max-width:860px){ .brand-denom{font-size:9.5px} .brand-kr{font-size:23px} }
+  .brand-kr{font-family:"Song Myung","Noto Serif KR",serif;font-size:30px;font-weight:400;letter-spacing:-.01em;color:var(--navy);line-height:1}
+  @media (max-width:860px){ .brand-denom{font-size:10.5px} .brand-kr{font-size:27px} }
   .brand-en{font-size:8.5px;letter-spacing:.3em;color:var(--ink-3);margin-top:4px;text-transform:uppercase}
   .nav-links{display:flex;align-items:center;gap:32px}
   .nav-links a{position:relative;font-size:14.5px;color:var(--ink-2);padding:6px 0;transition:color .2s}
