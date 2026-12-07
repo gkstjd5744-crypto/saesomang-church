@@ -142,6 +142,20 @@
   .to-top svg{width:19px;height:19px}
   @media (max-width:560px){ .to-top{right:14px;bottom:18px;width:44px;height:44px} }
 
+
+  /* ── 교회앨범 ────────────────────────────────── */
+  .album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(12px,1.6vw,18px);margin-top:clamp(26px,3.6vw,40px)}
+  .album-item{position:relative;overflow:hidden;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-1)}
+  .album-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s ease}
+  .album-item:hover img{transform:scale(1.04)}
+  .album-item figcaption{display:flex;flex-direction:column;gap:3px;padding:14px 16px 16px}
+  .album-item figcaption b{font-family:"Hahmlet",serif;font-size:15.5px;color:var(--navy)}
+  .album-item figcaption span{font-size:13px;color:var(--ink-3)}
+  .album-item.album-wide{grid-column:span 2}
+  .album-item.album-wide img{aspect-ratio:16/9}
+  @media (max-width:640px){ .album-item.album-wide{grid-column:span 1} .album-item.album-wide img{aspect-ratio:4/3} }
+  .album-note{margin-top:22px;font-size:14px;color:var(--ink-3)}
+
   /* ── 히어로 ──────────────────────────────────── */
   .hero{position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#08203a 0%,#0d2a4a 58%,#123a5e 100%);min-height:clamp(540px,74vh,700px)}
   .hero picture{display:contents}
