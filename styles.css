@@ -493,9 +493,9 @@
     position:relative;overflow:hidden;isolation:isolate;
     padding:clamp(32px,4.2vw,50px) 0 clamp(24px,3vw,34px);
     background:
-      radial-gradient(58% 92% at 84% 4%,rgba(255,255,255,.95),rgba(255,255,255,0) 64%),
-      radial-gradient(46% 82% at 8% -6%,rgba(255,255,255,.9),rgba(255,255,255,0) 62%),
-      linear-gradient(178deg,#e7f1fc 0%,#f4f9ff 56%,#ffffff 100%);
+      radial-gradient(58% 92% at 84% 4%,rgba(255,255,255,.9),rgba(255,255,255,0) 64%),
+      radial-gradient(46% 82% at 8% -6%,rgba(255,255,255,.82),rgba(255,255,255,0) 62%),
+      linear-gradient(178deg,#dbeeff 0%,#e9f4ff 54%,#f4f9ff 100%);
     border-bottom:1px solid var(--line);
   }
   .page-head::before{
