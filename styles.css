@@ -156,6 +156,15 @@
   @media (max-width:640px){ .album-item.album-wide{grid-column:span 1} .album-item.album-wide img{aspect-ratio:4/3} }
   .album-note{margin-top:22px;font-size:14px;color:var(--ink-3)}
 
+  .album-empty{
+    display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+    margin-top:clamp(26px,3.6vw,40px);padding:clamp(48px,7vw,76px) 24px;
+    background:#fff;border:1px dashed var(--line-2);border-radius:18px;
+  }
+  .album-empty svg{width:38px;height:38px;color:rgba(42,116,200,.55)}
+  .album-empty p{font-family:"Hahmlet",serif;font-size:17px;color:var(--navy)}
+  .album-empty span{font-size:13.5px;color:var(--ink-3)}
+
   /* ── 히어로 ──────────────────────────────────── */
   .hero{position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#08203a 0%,#0d2a4a 58%,#123a5e 100%);min-height:clamp(540px,74vh,700px)}
   .hero picture{display:contents}
