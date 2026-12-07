@@ -172,10 +172,10 @@
     .hero-inner{max-width:560px}
   }
   @media (min-width:1081px){
-    /* 넓은 화면: 사진은 높이에 맞춰 건물과 간판이 온전히 보이게 오른쪽에 */
-    .hero-bg{inset:0 0 0 auto;width:auto;height:100%;min-width:44%;max-width:74%;object-fit:cover;object-position:100% 100%;
-      -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 55px,rgba(0,0,0,.94) 130px,#000 210px);
-      mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 55px,rgba(0,0,0,.94) 130px,#000 210px)}
+    /* 넓은 화면: 사진은 화면 가운데에 온전히 보이게, 좌우 가장자리는 배경으로 부드럽게 */
+    .hero-bg{inset:0;margin:auto;width:auto;height:100%;max-width:74%;object-fit:cover;object-position:50% 100%;
+      -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 60px,rgba(0,0,0,.95) 150px,#000 240px,#000 calc(100% - 130px),rgba(0,0,0,.5) calc(100% - 55px),rgba(0,0,0,0) 100%);
+      mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0px,rgba(0,0,0,.55) 60px,rgba(0,0,0,.95) 150px,#000 240px,#000 calc(100% - 130px),rgba(0,0,0,.5) calc(100% - 55px),rgba(0,0,0,0) 100%)}
     .hero-veil{background:
       linear-gradient(90deg,rgba(6,23,40,.99) 0%,rgba(6,23,40,.98) 18%,rgba(6,23,40,.93) 28%,rgba(6,23,40,.84) 35%,rgba(6,23,40,.7) 41%,rgba(6,23,40,.52) 47%,rgba(6,23,40,.3) 54%,rgba(6,23,40,.1) 60%,rgba(6,23,40,0) 66%),
       linear-gradient(90deg,rgba(4,16,30,0) 62%,rgba(4,16,30,.3) 82%,rgba(4,16,30,.42) 100%),
@@ -252,7 +252,7 @@
   /* ── 히어로 오른쪽 지향 문구 ─────────────────── */
   .hero-vision{
     position:absolute;right:max(24px,calc((100vw - 1180px)/2));
-    bottom:calc(clamp(96px,9vw,124px) + 128px);
+    top:calc(var(--nav-real,74px) + clamp(26px,3.2vw,50px));
     width:266px;color:#fff;text-align:left;
   }
   .hero-vision .hv-t{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin:0 0 12px}
