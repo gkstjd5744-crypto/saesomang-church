@@ -55,16 +55,32 @@
   .nav{
     position:sticky;top:0;z-index:60;
     background:
-      linear-gradient(180deg,rgba(232,244,255,.88),rgba(214,235,253,.92)),
+      linear-gradient(180deg,rgba(232,244,255,.90),rgba(214,235,253,.94)),
       url("nav-sky.jpg?v=1") center 38%/cover no-repeat,
       #e9f3fd;
+    border-bottom:0;
+    transition:background .25s ease, box-shadow .25s ease;
+  }
+
+  /* 배너 사진 위에 메뉴가 얹히는 첫 화면 */
+  body.nav-over-hero .nav{background:transparent;box-shadow:none}
+  body.nav-over-hero .hero{margin-top:calc(var(--nav-h) * -1);padding-top:var(--nav-h)}
+  body.nav-over-hero .nav:not(.is-scrolled) .brand-kr{color:#fff;text-shadow:0 1px 10px rgba(6,26,46,.45)}
+  body.nav-over-hero .nav:not(.is-scrolled) .brand-en{color:rgba(255,255,255,.82)}
+  body.nav-over-hero .nav:not(.is-scrolled) .brand-denom{color:rgba(255,255,255,.9)}
+  body.nav-over-hero .nav:not(.is-scrolled) .brand-mark{--cross:#fff}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-links a{color:rgba(255,255,255,.93);text-shadow:0 1px 10px rgba(6,26,46,.5)}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-links a:hover{color:#fff}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-tel{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
+  body.nav-over-hero .nav:not(.is-scrolled) .menu summary{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
+  body.nav-over-hero .nav:not(.is-scrolled) .menu summary span{background:#fff}
+
+  .nav.is-scrolled{
     -webkit-backdrop-filter:saturate(150%) blur(14px);
     backdrop-filter:saturate(150%) blur(14px);
-    border-bottom:1px solid rgba(16,42,66,.13);
-    box-shadow:0 10px 26px -24px rgba(9,30,52,.55);
-    transition:box-shadow .25s ease;
+    background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(236,246,255,.96));
+    box-shadow:0 18px 38px -32px rgba(9,30,52,.75);
   }
-  .nav.is-scrolled{box-shadow:0 14px 34px -28px rgba(9,30,52,.7)}
   .nav-inner{display:flex;align-items:center;gap:26px;min-height:var(--nav-h)}
   .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
   .brand-mark{width:28px;height:40px;flex:none;--w1:#0098E1;--w2:#5CB531;--cross:#fff}
