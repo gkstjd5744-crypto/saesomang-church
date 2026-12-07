@@ -170,13 +170,13 @@
   .hero picture{display:contents}
   .hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
   @media (min-width:861px){
-    /* 넓은 화면: 사진은 오른쪽에 온전히, 글은 왼쪽에 */
-    .hero-bg{inset:0 0 0 auto;width:58%;object-position:50% 52%}
+    /* 넓은 화면: 사진이 화면 왼쪽 26% 지점까지 넓게 깔리고, 글은 왼쪽에 얹힌다 */
+    .hero-bg{inset:0 0 0 auto;width:74%;object-position:50% 46%}
     .hero-veil{background:
-      linear-gradient(90deg,rgba(6,23,40,.99) 0%,rgba(6,23,40,.97) 26%,rgba(6,23,40,.82) 39%,rgba(6,23,40,.36) 48%,rgba(6,23,40,0) 58%),
+      linear-gradient(90deg,rgba(6,23,40,.99) 0%,rgba(6,23,40,.97) 15%,rgba(6,23,40,.93) 25%,rgba(6,23,40,.85) 32%,rgba(6,23,40,.7) 38%,rgba(6,23,40,.45) 44%,rgba(6,23,40,.16) 51%,rgba(6,23,40,0) 58%),
       linear-gradient(180deg,rgba(5,20,36,.16) 0%,rgba(5,20,36,0) 45%,rgba(5,20,36,.12) 100%)}
-    .hero-inner{max-width:620px}
-    .hero-vision{right:auto;left:min(600px,46vw)}
+    .hero-inner{max-width:560px}
+    .hero-vision{left:auto;right:max(24px,calc((100vw - 1180px)/2))}
   }
   .hero-veil{
     position:absolute;inset:0;z-index:-2;
@@ -204,7 +204,7 @@
     content:"";position:absolute;left:0;right:0;bottom:.02em;height:.085em;
     background:linear-gradient(90deg,var(--gold-2),rgba(223,196,140,0));
   }
-  .hero-lede{margin-top:24px;max-width:33em;color:rgba(255,255,255,.86);font-size:clamp(15px,1.55vw,17.5px);line-height:1.92}
+  .hero-lede{margin:24px 0 0;max-width:30em;color:rgba(255,255,255,.9);font-family:"Hahmlet",Georgia,"Nanum Myeongjo",serif;font-size:17px;font-weight:400;line-height:1.84;letter-spacing:-.01em;text-shadow:0 1px 18px rgba(3,14,27,.4)}
   .hero-lede strong{color:#fff;font-weight:600}
   .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
   .hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-size:12.5px;letter-spacing:.02em;color:rgba(255,255,255,.72)}
@@ -252,7 +252,7 @@
   }
   .hero-vision .hv-t{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin:0 0 12px}
   .hero-vision ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:hv}
-  .hero-vision li{counter-increment:hv;display:flex;align-items:baseline;gap:10px;font-family:"Hahmlet",serif;font-size:15.5px;color:rgba(255,255,255,.94);text-shadow:0 2px 14px rgba(4,18,34,.45)}
+  .hero-vision li{counter-increment:hv;display:flex;align-items:baseline;gap:10px;font-family:"Hahmlet",serif;font-size:15.5px;color:rgba(255,255,255,.96);text-shadow:0 1px 2px rgba(2,12,24,.6),0 2px 16px rgba(2,12,24,.8)}
   .hero-vision li::before{content:counter(hv);font-family:inherit;font-size:12.5px;color:var(--gold-2);opacity:.95}
   @media (max-width:1080px){ .hero-vision{display:none} }
 
@@ -525,7 +525,7 @@
     .hero-inner{padding:56px 0 88px}
     .hero h1{font-size:clamp(31px,8.6vw,40px)}
     .hero h1 em{white-space:normal}
-    .hero-lede{font-size:14.5px;line-height:1.85}
+    .hero-lede{font-size:15px;line-height:1.85}
     .hero-actions{margin-top:28px}
     .hero-actions .btn{flex:1 1 100%}
     .hero-meta{font-size:11.5px;gap:6px 18px;margin-top:24px}
