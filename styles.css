@@ -462,9 +462,9 @@
     .nav-links{
       order:3;flex:0 0 calc(100% + 48px);margin:0 -24px;padding:0 20px;
       gap:20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-      border-top:1px solid var(--line);background:rgba(255,255,255,.96);
+      border-top:0;background:transparent;
     }
-    body.nav-over-hero .nav:not(.is-scrolled) .nav-links{background:transparent;border-top-color:rgba(255,255,255,.22)}
+    body.nav-over-hero .nav:not(.is-scrolled) .nav-links{background:transparent}
     body.nav-over-hero .nav:not(.is-scrolled) .nav-links a{color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(6,26,46,.55)}
     body.nav-over-hero .nav:not(.is-scrolled) .nav-links a::after{background:#fff}
     .nav-links::-webkit-scrollbar{display:none}
