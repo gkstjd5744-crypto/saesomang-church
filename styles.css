@@ -358,13 +358,13 @@
   .greeting p{margin-top:18px;font-family:"Noto Serif KR",Georgia,serif;color:#24394f;font-size:16px;font-weight:500;line-height:1.92;letter-spacing:-.002em}
   .greeting p strong{color:var(--navy);font-weight:600}
   .denom{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .denom span{font-family:"Noto Serif KR",Georgia,serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;padding:6px 14px;border-radius:999px;border:1px solid var(--line-2);color:#29405a;background:#fff}
+  .denom span{font-family:"Noto Serif KR",Georgia,serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;padding:6px 14px;border-radius:999px;border:1px solid var(--line-2);color:#24394f;background:#fff;white-space:nowrap}
   .denom span:first-child{color:var(--navy);border-color:rgba(185,149,79,.5);background:rgba(185,149,79,.07)}
-  .sign{display:flex;align-items:center;gap:14px;margin-top:28px}
+  .sign{display:flex;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap}
   .sign .line{width:36px;height:1px;background:rgba(185,149,79,.7)}
   .sign b{font-family:"Noto Serif KR",Georgia,serif;font-size:17px;font-weight:600;color:var(--navy)}
   .sign-names{display:flex;flex-direction:column;gap:2px}
-  .sign-names b{font-size:17px;font-weight:600;color:var(--navy);font-family:"Noto Serif KR",Georgia,serif;letter-spacing:-.01em}
+  .sign-names b{font-size:17px;font-weight:600;color:var(--navy);font-family:"Noto Serif KR",Georgia,serif;letter-spacing:-.01em;white-space:nowrap}
   .sign-names b:first-child{font-size:17px;color:var(--navy)}
   .sign em{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--ink-3)}
 
