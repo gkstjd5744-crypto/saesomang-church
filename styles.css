@@ -520,6 +520,15 @@
     .nav-links::-webkit-scrollbar{display:none}
     .nav-links a{white-space:nowrap;flex:none;font-size:14px;font-weight:500;padding:11px 2px;letter-spacing:0}
   }
+  /* 좁은 폰(600px 이하): 메뉴 여섯 항목이 한 줄 폭에 다 들어가지 않아 오른쪽 '오시는 길'이
+     잘리므로, 세 칸씩 두 줄로 나눠 가로 스크롤 없이 모두 보이게 한다. */
+  @media (max-width:600px){
+    .nav-links{
+      display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;
+      flex:0 0 100%;margin:0;padding:0;gap:0;overflow:visible;
+    }
+    .nav-links a{padding:8px 2px}
+  }
   @media (max-width:640px){
     .hero{min-height:min(88vh,620px)}
     .hero-inner{padding:56px 0 88px}
