@@ -13,7 +13,7 @@ create table if not exists public.admins (
   created_at timestamptz not null default now()
 );
 
-insert into public.admins (email) values ('admin@saesomang.local')
+insert into public.admins (email) values ('admin@saesomang.kr')
   on conflict (email) do nothing;
 --  ▲▲ 이 한 줄의 주소를 바꾸세요. ▲▲
 
