@@ -140,7 +140,7 @@
   /* 메뉴와 패널 사이 12px 빈틈에서 마우스가 빠져나가지 않도록 */
   .nav-sub::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
   .nav-item.is-open .nav-sub{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%)}
-  .nav-sub a{display:block;padding:10px 14px;border-radius:10px;font-family:"Noto Serif KR",Georgia,serif;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap;text-align:left}
+  .nav-sub a{display:block;padding:10px 14px;border-radius:10px;font-family:"Noto Serif KR",Georgia,serif;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap;text-align:left;transition:background-color .18s ease}
   .nav-sub a::after{display:none}
   .nav-sub a:hover{background:var(--blue-soft);color:var(--navy)}
   .nav-sub a[aria-current="page"]{background:var(--blue-soft);color:var(--navy);font-weight:600}
@@ -149,9 +149,9 @@
   body.nav-over-hero .nav:not(.is-scrolled) .nav-toggle{color:rgba(255,255,255,.93);text-shadow:0 1px 10px rgba(6,26,46,.5)}
   body.nav-over-hero .nav:not(.is-scrolled) .nav-toggle:hover{color:#fff}
   body.nav-over-hero .nav:not(.is-scrolled) .nav-toggle::after{background:#fff}
-  body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a{color:var(--ink-2);text-shadow:none}
-  body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a:hover,
-  body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a[aria-current="page"]{color:var(--navy)}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-item .nav-sub a{color:var(--ink-2);text-shadow:none}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-item .nav-sub a:hover,
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-item .nav-sub a[aria-current="page"]{color:var(--navy)}
 
 
   /* ── 맨 위로 버튼 ────────────────────────────── */
@@ -593,9 +593,9 @@
     .nav-sub::before{display:none}
     .nav-sub a{display:block;padding:13px 15px;font-size:15px;white-space:normal;text-align:left}
     /* 첫 화면 사진 위에서도 하위 메뉴 글자는 흰 카드에 맞는 진한 색 */
-    body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a{color:var(--ink-2);text-shadow:none}
-    body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a:hover,
-    body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a[aria-current="page"]{color:var(--navy)}
+    body.nav-over-hero .nav:not(.is-scrolled) .nav-item .nav-sub a{color:var(--ink-2);text-shadow:none}
+    body.nav-over-hero .nav:not(.is-scrolled) .nav-item .nav-sub a:hover,
+    body.nav-over-hero .nav:not(.is-scrolled) .nav-item .nav-sub a[aria-current="page"]{color:var(--navy)}
   }
   /* 좁은 폰(600px 이하): 메뉴 여섯 항목이 한 줄 폭에 다 들어가지 않아 오른쪽 '오시는 길'이
      잘리므로, 세 칸씩 두 줄로 나눠 가로 스크롤 없이 모두 보이게 한다. */
