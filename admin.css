@@ -83,6 +83,7 @@
 
   .btn-sm{padding:9px 16px !important;font-size:13px !important;border-radius:999px}
   .btn.is-busy{opacity:.62;pointer-events:none}
+  .btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
 
   /* ── 로그인 후 관리 화면 ─────────────────────── */
   .admin-app{margin-top:22px}
