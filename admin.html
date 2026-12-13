@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=46">
-<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="styles.css?v=47">
+<link rel="stylesheet" href="admin.css?v=5">
 </head>
 <body class="admin" style="color-scheme:only light;background:#ffffff">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -144,10 +144,20 @@
           <button class="btn btn-sm" type="button" id="btnLogout" hidden>로그아웃</button>
         </div>
 
+        <!-- 모든 메뉴 수정 바로가기 -->
+        <div class="cms-launch">
+          <div class="cl-text">
+            <b>모든 메뉴 수정</b>
+            <p>교회소개·예배 시간·주보·교회사역·새가족·교회앨범·오시는 길의 제목과 안내 글을 메뉴별로 고칩니다.</p>
+          </div>
+          <button class="btn btn-sm btn-navy" type="button" id="btnGoPages">수정 화면 열기</button>
+        </div>
+
         <div class="admin-tabs" role="tablist" aria-label="관리 항목">
           <button class="admin-tab is-on" type="button" role="tab" id="tab-bulletin" aria-selected="true" aria-controls="panel-bulletin" data-tab="bulletin">주보 등록</button>
           <button class="admin-tab" type="button" role="tab" id="tab-notice" aria-selected="false" aria-controls="panel-notice" data-tab="notice">교회 소식(공지)</button>
           <button class="admin-tab" type="button" role="tab" id="tab-album" aria-selected="false" aria-controls="panel-album" data-tab="album">교회 앨범</button>
+          <button class="admin-tab" type="button" role="tab" id="tab-pages" aria-selected="false" aria-controls="panel-pages" data-tab="pages">모든 메뉴 수정</button>
         </div>
 
         <!-- 1) 주보 등록 -->
@@ -247,6 +257,15 @@
           </div>
           <ul class="admin-list" id="listAlbum"></ul>
         </section>
+
+        <!-- 4) 모든 메뉴 수정 -->
+        <section class="admin-panel" id="panel-pages" role="tabpanel" aria-labelledby="tab-pages">
+          <h3>모든 메뉴 수정</h3>
+          <p class="ap-note">홈페이지 각 메뉴의 제목과 안내 글을 이곳에서 고칩니다. 고칠 메뉴를 고르면 그 페이지의 글만 모아 보여 주고, <b>저장</b>을 누르면 홈페이지에 바로 반영됩니다. <b>기본값으로 되돌리기</b>를 누르면 처음에 만들어 둔 글로 돌아갑니다.</p>
+          <p class="cms-alert" id="cmsAlert" hidden></p>
+          <div class="cms-filters" id="cmsFilters" role="group" aria-label="고칠 메뉴 선택"></div>
+          <div class="cms-groups" id="cmsGroups"></div>
+        </section>
       </div>
 
     </div>
@@ -304,6 +323,7 @@
 
 <script src="script.js?v=8"></script>
 <script src="supabase-config.js?v=20261213"></script>
-<script type="module" src="admin.js?v=4"></script>
+<script src="cms-fields.js?v=1"></script>
+<script type="module" src="admin.js?v=5"></script>
 </body>
 </html>

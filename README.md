@@ -32,11 +32,13 @@
 - `welcome.html` — 새가족(처음 오신 분을 위한 세 걸음)
 - `album.html` — 교회앨범(예배와 일상 사진)
 - `visit.html` — 오시는 길(약도, 주소·전화·팩스, 수양관, 대중교통)
-- `admin.html` — 관리자 페이지(주보·교회 소식·앨범 등록). 상단 메뉴에는 넣지 않고 푸터 맨 아래 작은 '관리자' 링크와 `/admin.html` 주소로만 들어간다.
+- `admin.html` — 관리자 페이지(주보·교회 소식·앨범 등록, 모든 메뉴 글 수정). 상단 메뉴에는 넣지 않고 각 페이지 하단 '이 페이지 내용 수정' 링크, 푸터 맨 아래 '관리자 · 수정' 링크, `/admin.html` 주소로 들어간다.
 - `admin.css`, `admin.js` — 관리자 페이지 전용 스타일·스크립트
+- `cms-fields.js` — '모든 메뉴 수정'에서 고칠 수 있는 항목과 기본 글 목록(HTML의 `data-cms` 값과 짝)
 - `supabase-config.js` — 저장소(Supabase) Project URL·anon key를 적는 파일(비어 있으면 '준비 중' 상태 유지)
-- `content-loader.js`, `content.css` — 주보·앨범 페이지가 저장소의 글·사진을 불러와 그리는 코드
+- `content-loader.js`, `content.css` — `data-cms` 요소에 저장소의 글을 넣고, 주보·앨범 목록을 불러와 그리는 코드
 - `docs/supabase-setup.sql` — Supabase SQL Editor에 붙여 넣을 표·버킷·권한 설정 스크립트
+- `docs/supabase-cms-patch.sql` — 이미 만든 프로젝트에 '모든 메뉴 수정' 표(`site_contents`)만 따로 추가하는 스크립트
 - `styles.css`, `script.js` — 모든 페이지가 함께 쓰는 공통 스타일·스크립트
 - `robots.txt`, `sitemap.xml` — 네이버 서치어드바이저·구글 서치콘솔 등록용(관리자 페이지는 수집 제외)
 - `og-image.png` — 카카오톡·네이버 공유 미리보기 이미지(1200×630)
@@ -60,7 +62,16 @@
 → ③ Project Settings → API 의 `Project URL`·`anon public` 키를 `supabase-config.js` 두 칸에 붙여 넣기
 → ④ Authentication → Users 에 관리자 계정 추가 → ⑤ `/admin.html` 로그인.
 
-내용 수정은 해당 페이지의 html 파일을 고쳐서 커밋하면 몇 분 안에 사이트에 반영됩니다.
+내용 수정은 두 가지 방법이 있습니다.
+
+1. **관리자 페이지에서 바로 고치기(권장)** — 각 메뉴 페이지 맨 아래 **[이 페이지 내용 수정]** 을 누르면
+   `admin.html?page=about` 처럼 그 메뉴만 골라진 수정 화면이 열립니다. 로그인 후 글을 고치고 **[저장]** 을 누르면
+   저장소(`site_contents`)에 쌓여 사이트에 바로 보이고, **[기본값으로 되돌리기]** 를 누르면 처음 HTML에 적힌 글로 돌아갑니다.
+   저장소가 연결되지 않았거나 `site_contents` 표가 없으면 사이트는 HTML 기본 글을 그대로 보여 줍니다.
+   (이미 쓰던 프로젝트는 `docs/supabase-cms-patch.sql` 을 한 번 실행하세요.)
+2. **HTML 파일 직접 고치기** — 글자 자체를 바꾸거나 새 항목을 넣을 때. 커밋하면 몇 분 안에 사이트에 반영됩니다.
+
+홈(첫 화면, `index.html`)은 일부러 수정 대상에서 뺐습니다. 푸터와 마지막 초대 문구도 모든 페이지에 함께 쓰이므로 고정입니다.
 상단 메뉴·푸터는 페이지마다 같은 마크업을 쓰므로, 메뉴를 바꿀 때는 여덟 개 공개 html과 `admin.html`의 머리말을 함께 고친다.
 
 ## 새 페이지를 만들 때

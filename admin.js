@@ -44,7 +44,7 @@ function setMsg(el, text, kind) {
 function lockApp(locked, reason) {
   if (!els.app) return;
   els.app.classList.toggle('is-locked', locked);
-  els.app.querySelectorAll('.admin-panel input, .admin-panel textarea, .admin-panel button[type="submit"]').forEach((el) => {
+  els.app.querySelectorAll('.admin-panel input, .admin-panel textarea, .admin-panel button').forEach((el) => {
     el.disabled = locked;
   });
   if (els.btnLogout) els.btnLogout.hidden = locked;
@@ -468,6 +468,7 @@ async function doLogin(e) {
   els.loginPassword.value = '';
   applySession();
   await loadAll();
+  await loadCmsValues();
 }
 
 async function doLogout() {
@@ -485,6 +486,8 @@ function applySession() {
 }
 
 /* ── 탭 ────────────────────────────────────── */
+let activateTab = function () {};
+
 function setupTabs() {
   const tabs = Array.from(document.querySelectorAll('.admin-tab'));
   const panels = Array.from(document.querySelectorAll('.admin-panel'));
@@ -498,6 +501,7 @@ function setupTabs() {
       p.classList.toggle('is-on', p.id === 'panel-' + key);
     });
   };
+  activateTab = activate;
   tabs.forEach((t) => t.addEventListener('click', () => activate(t.dataset.tab)));
   tabs.forEach((t, i) => {
     t.addEventListener('keydown', (e) => {
@@ -508,6 +512,312 @@ function setupTabs() {
       activate(next.dataset.tab);
     });
   });
+}
+
+/* ── 모든 메뉴 수정 (site_contents) ─────────── */
+const CMS_GROUPS = (window.SAESOMANG_CMS && Array.isArray(window.SAESOMANG_CMS.groups)) ? window.SAESOMANG_CMS.groups : [];
+const CMS_PATCH_FILE = 'docs/supabase-cms-patch.sql';
+const cmsState = { saved: new Map(), inputs: new Map(), active: 'all', tableReady: false, loaded: false };
+
+function cmsNorm(v) {
+  return String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '').trim();
+}
+
+function cmsTableMissing(err) {
+  const m = (err && (err.message || err.error_description)) || String(err || '');
+  return /does not exist|Could not find the table|schema cache|not find the table/i.test(m);
+}
+
+function cmsEl(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function showCmsAlert(kind, text, withLink) {
+  const box = $('cmsAlert');
+  if (!box) return;
+  box.textContent = '';
+  box.hidden = false;
+  box.className = 'cms-alert' + (kind ? ' is-' + kind : '');
+  box.appendChild(cmsEl('p', '', text));
+  if (withLink) {
+    const a = cmsEl('a', 'cms-link', 'docs/supabase-cms-patch.sql 열기');
+    a.href = CMS_PATCH_FILE;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    box.appendChild(a);
+  }
+}
+
+function buildCmsField(group, field) {
+  const wrap = cmsEl('label', 'cms-field');
+  wrap.dataset.key = field.key;
+  wrap.appendChild(cmsEl('span', 'cf-label', field.label));
+
+  let input;
+  if (field.type === 'text') {
+    input = document.createElement('input');
+    input.type = 'text';
+  } else {
+    input = document.createElement('textarea');
+    const lines = String(field.def || '').split('\n').length;
+    input.rows = field.type === 'list' ? 6 : Math.min(6, Math.max(3, lines + 1));
+  }
+  input.className = 'cms-input';
+  input.value = field.def || '';
+  input.dataset.cmsKey = field.key;
+  input.setAttribute('aria-label', group.label + ' · ' + field.label);
+  input.addEventListener('input', () => {
+    wrap.classList.toggle('is-changed', cmsNorm(input.value) !== cmsNorm(field.def));
+    syncGroupDirty(group.id);
+  });
+  wrap.appendChild(input);
+
+  if (field.type === 'list') {
+    wrap.appendChild(cmsEl('small', 'cf-hint', '한 줄에 하나씩 적으면 목록으로 나타납니다.'));
+  }
+  cmsState.inputs.set(field.key, input);
+  return wrap;
+}
+
+function buildCmsGroup(group) {
+  const box = cmsEl('section', 'cms-group');
+  box.dataset.group = group.id;
+
+  const head = cmsEl('div', 'cms-group-head');
+  head.appendChild(cmsEl('h4', '', group.label));
+  if (group.page) {
+    const a = cmsEl('a', 'cms-view', '페이지 보기');
+    a.href = group.page;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    head.appendChild(a);
+  }
+  box.appendChild(head);
+  if (group.note) box.appendChild(cmsEl('p', 'cms-group-note', group.note));
+
+  const order = [];
+  const bySection = new Map();
+  group.fields.forEach((f) => {
+    if (!bySection.has(f.section)) {
+      bySection.set(f.section, []);
+      order.push(f.section);
+    }
+    bySection.get(f.section).push(f);
+  });
+  order.forEach((name, i) => {
+    const details = document.createElement('details');
+    details.className = 'cms-sec';
+    if (i === 0) details.open = true;
+    details.appendChild(cmsEl('summary', '', name));
+    const fields = cmsEl('div', 'cms-fields');
+    bySection.get(name).forEach((f) => fields.appendChild(buildCmsField(group, f)));
+    details.appendChild(fields);
+    box.appendChild(details);
+  });
+
+  const acts = cmsEl('div', 'cms-actions');
+  const save = cmsEl('button', 'btn btn-navy btn-sm', '저장');
+  save.type = 'button';
+  save.addEventListener('click', () => saveCmsGroup(group.id));
+  const reset = cmsEl('button', 'btn btn-sm', '기본값으로 되돌리기');
+  reset.type = 'button';
+  reset.addEventListener('click', () => resetCmsGroup(group.id));
+  const msg = cmsEl('p', 'admin-msg', '');
+  msg.dataset.cmsMsg = group.id;
+  msg.setAttribute('role', 'status');
+  msg.setAttribute('aria-live', 'polite');
+  acts.append(save, reset, msg);
+  box.appendChild(acts);
+  return box;
+}
+
+function renderCms() {
+  const filters = $('cmsFilters');
+  const host = $('cmsGroups');
+  if (!filters || !host || !CMS_GROUPS.length) return;
+  filters.textContent = '';
+  host.textContent = '';
+
+  const chip = (id, label) => {
+    const b = cmsEl('button', 'cms-chip', label);
+    b.type = 'button';
+    b.dataset.filter = id;
+    b.setAttribute('aria-pressed', 'false');
+    const count = cmsEl('span', 'cf-count', '');
+    count.hidden = true;
+    b.appendChild(count);
+    b.addEventListener('click', () => setCmsFilter(id));
+    filters.appendChild(b);
+  };
+  chip('all', '전체');
+  CMS_GROUPS.forEach((g) => chip(g.id, g.label));
+  CMS_GROUPS.forEach((g) => host.appendChild(buildCmsGroup(g)));
+  setCmsFilter(cmsState.active);
+}
+
+function setCmsFilter(id) {
+  cmsState.active = id;
+  document.querySelectorAll('.cms-chip').forEach((c) => {
+    const on = c.dataset.filter === id;
+    c.classList.toggle('is-on', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.cms-group').forEach((g) => {
+    g.hidden = !(id === 'all' || g.dataset.group === id);
+  });
+}
+
+function groupChangedCount(gid) {
+  const g = CMS_GROUPS.find((x) => x.id === gid);
+  if (!g) return 0;
+  let n = 0;
+  g.fields.forEach((f) => {
+    const input = cmsState.inputs.get(f.key);
+    if (input && cmsNorm(input.value) !== cmsNorm(f.def)) n += 1;
+  });
+  return n;
+}
+
+function syncGroupDirty(gid) {
+  const n = groupChangedCount(gid);
+  const badge = document.querySelector('.cms-chip[data-filter="' + gid + '"] .cf-count');
+  if (badge) {
+    badge.textContent = n ? n + '곳' : '';
+    badge.hidden = !n;
+  }
+}
+
+function applySavedToInputs() {
+  CMS_GROUPS.forEach((g) => {
+    g.fields.forEach((f) => {
+      const input = cmsState.inputs.get(f.key);
+      if (!input) return;
+      input.value = cmsState.saved.has(f.key) ? cmsState.saved.get(f.key) : (f.def || '');
+      input.closest('.cms-field').classList.toggle('is-changed', cmsState.saved.has(f.key));
+    });
+    syncGroupDirty(g.id);
+  });
+}
+
+async function loadCmsValues() {
+  if (!client || !CMS_GROUPS.length) return;
+  try {
+    const { data, error } = await client.from('site_contents').select('key,value');
+    if (error) throw error;
+    cmsState.tableReady = true;
+    cmsState.saved = new Map((data || []).filter((r) => r && r.key).map((r) => [r.key, String(r.value == null ? '' : r.value)]));
+    cmsState.loaded = true;
+    applySavedToInputs();
+    const n = cmsState.saved.size;
+    showCmsAlert('ok', n
+      ? '저장된 수정 내용 ' + n + '곳을 불러왔습니다. 고칠 메뉴를 고른 뒤 글을 고치고 [저장]을 눌러 주세요.'
+      : '아직 저장해 둔 수정 내용이 없습니다. 홈페이지에 적힌 기본 글이 그대로 보입니다.');
+  } catch (err) {
+    cmsState.tableReady = false;
+    if (cmsTableMissing(err)) {
+      showCmsAlert('warn', '아직 ‘페이지 수정’ 표(site_contents)가 없습니다. Supabase SQL Editor에서 아래 파일을 한 번 실행하면 이 화면에서 저장할 수 있습니다. 그전에는 홈페이지에 기본 글이 그대로 보입니다.', true);
+    } else {
+      showCmsAlert('err', '저장된 수정 내용을 불러오지 못했습니다. ' + describeError(err));
+    }
+  }
+}
+
+async function saveCmsGroup(gid) {
+  const group = CMS_GROUPS.find((x) => x.id === gid);
+  const msg = document.querySelector('[data-cms-msg="' + gid + '"]');
+  if (!group) return;
+  if (!client) return setMsg(msg, '저장소 연결을 확인해 주세요.', 'err');
+  if (!session || !session.user) return setMsg(msg, '로그인해야 저장할 수 있습니다.', 'err');
+
+  const upserts = [];
+  const deletes = [];
+  group.fields.forEach((f) => {
+    const input = cmsState.inputs.get(f.key);
+    if (!input) return;
+    const value = input.value.replace(/\r\n?/g, '\n');
+    if (cmsNorm(value) === cmsNorm(f.def)) {
+      if (cmsState.saved.has(f.key)) deletes.push(f.key);
+    } else {
+      upserts.push({ key: f.key, page: group.id, label: f.label, value: value, updated_at: new Date().toISOString() });
+    }
+  });
+
+  if (!upserts.length && !deletes.length) return setMsg(msg, '바뀐 내용이 없습니다.', 'info');
+
+  setMsg(msg, '저장하는 중…', 'info');
+  try {
+    if (deletes.length) {
+      const { error } = await client.from('site_contents').delete().in('key', deletes);
+      if (error) throw error;
+    }
+    if (upserts.length) {
+      const { error } = await client.from('site_contents').upsert(upserts, { onConflict: 'key' });
+      if (error) throw error;
+    }
+    upserts.forEach((r) => cmsState.saved.set(r.key, r.value));
+    deletes.forEach((k) => cmsState.saved.delete(k));
+    group.fields.forEach((f) => {
+      const input = cmsState.inputs.get(f.key);
+      if (input) input.closest('.cms-field').classList.toggle('is-changed', cmsNorm(input.value) !== cmsNorm(f.def));
+    });
+    cmsState.tableReady = true;
+    syncGroupDirty(gid);
+    showCmsAlert('ok', '저장했습니다. 홈페이지 ‘' + group.label + '’ 메뉴에 바로 보입니다.');
+    setMsg(msg, '저장했습니다. 홈페이지에 바로 보입니다.', 'ok');
+  } catch (err) {
+    if (cmsTableMissing(err)) {
+      showCmsAlert('warn', '‘페이지 수정’ 표(site_contents)가 없어 저장하지 못했습니다. Supabase SQL Editor에서 docs/supabase-cms-patch.sql 을 먼저 실행해 주세요.', true);
+      setMsg(msg, '표가 없어 저장하지 못했습니다. docs/supabase-cms-patch.sql 을 먼저 실행해 주세요.', 'err');
+    } else {
+      setMsg(msg, describeError(err), 'err');
+    }
+  }
+}
+
+async function resetCmsGroup(gid) {
+  const group = CMS_GROUPS.find((x) => x.id === gid);
+  const msg = document.querySelector('[data-cms-msg="' + gid + '"]');
+  if (!group) return;
+  if (!session || !session.user) return setMsg(msg, '로그인해야 되돌릴 수 있습니다.', 'err');
+  if (!window.confirm('‘' + group.label + '’ 메뉴를 처음 만들었을 때의 글로 되돌릴까요?\n저장해 둔 수정 내용이 지워집니다.')) return;
+
+  setMsg(msg, '되돌리는 중…', 'info');
+  try {
+    if (cmsState.saved.size) {
+      const { error } = await client.from('site_contents').delete().in('key', group.fields.map((f) => f.key));
+      if (error) throw error;
+    }
+    group.fields.forEach((f) => {
+      cmsState.saved.delete(f.key);
+      const input = cmsState.inputs.get(f.key);
+      if (!input) return;
+      input.value = f.def || '';
+      input.closest('.cms-field').classList.remove('is-changed');
+    });
+    syncGroupDirty(gid);
+    setMsg(msg, '기본값으로 되돌렸습니다. 홈페이지에도 처음 글이 보입니다.', 'ok');
+  } catch (err) {
+    setMsg(msg, describeError(err), 'err');
+  }
+}
+
+function setupCmsNav() {
+  const go = $('btnGoPages');
+  const openPages = () => {
+    activateTab('pages');
+    const panel = $('panel-pages');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  if (go) go.addEventListener('click', openPages);
+
+  const page = new URLSearchParams(window.location.search).get('page');
+  if (page && CMS_GROUPS.some((g) => g.id === page)) {
+    setCmsFilter(page);
+    openPages();
+  }
 }
 
 /* ── 시작 ──────────────────────────────────── */
@@ -527,6 +837,8 @@ function initDates() {
 
 async function init() {
   setupTabs();
+  renderCms();
+  setupCmsNav();
   initDates();
 
   /* 암호화되지 않은 http 주소에서는 비밀번호 입력 전에 알려 준다 */
@@ -563,6 +875,7 @@ async function init() {
 
   setMsg(els.msgLogin, '', '');
   applySession();
+  await loadCmsValues();
 
   els.btnLogout.addEventListener('click', doLogout);
 

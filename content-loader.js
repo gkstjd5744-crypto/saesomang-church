@@ -1,7 +1,9 @@
 /* ──────────────────────────────────────────────────────────────
-   새소망교회 — 주보(bulletin.html) · 교회앨범(album.html) 자동 불러오기
-   supabase-config.js 의 url·anonKey 가 채워져 있고, 저장소에 글이 있을 때만
-   목록을 그립니다. 비어 있으면 기존 '준비 중' 안내를 그대로 둡니다.
+   새소망교회 — 저장소(Supabase)에서 글 불러오기
+   · data-cms="page.field" 가 붙은 요소에 site_contents 의 저장값을 넣습니다.
+   · 주보(bulletin.html) · 교회앨범(album.html) 목록도 함께 불러옵니다.
+   · 저장소가 연결되지 않았거나 표가 없거나 값이 비면 HTML에 적힌 기본 글이
+     그대로 보입니다. (오류가 나도 화면은 절대 비우지 않습니다)
    ────────────────────────────────────────────────────────────── */
 
 const CFG = window.SAESOMANG_SUPABASE || {};
@@ -10,7 +12,7 @@ const CONFIGURED = Boolean((CFG.SUPABASE_URL || '').trim() && (CFG.SUPABASE_ANON
 
 if (CONFIGURED) {
   boot().catch((err) => {
-    console.warn('[새소망교회] 저장소에서 목록을 불러오지 못했습니다.', err);
+    console.warn('[새소망교회] 저장소에서 내용을 불러오지 못했습니다.', err);
   });
 }
 
@@ -19,9 +21,74 @@ async function boot() {
   const sb = createClient(CFG.SUPABASE_URL.trim(), CFG.SUPABASE_ANON_KEY.trim(), {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
+  await applyContents(sb);
   const kind = document.body.dataset.feed;
   if (kind === 'bulletin') await loadBulletins(sb);
   else if (kind === 'album') await loadPhotos(sb);
+}
+
+/* ── 페이지 글 갈아 끼우기 ─────────────────── */
+
+/* **강조**, 줄바꿈만 지원하는 안전한 글자 처리 (HTML 을 그대로 넣지 않습니다) */
+function renderRich(el, value) {
+  const lines = String(value).replace(/\r\n?/g, '\n').split('\n');
+  const frag = document.createDocumentFragment();
+  lines.forEach((line, i) => {
+    if (i) frag.appendChild(document.createElement('br'));
+    line.split(/\*\*(.+?)\*\*/g).forEach((part, idx) => {
+      if (!part) return;
+      if (idx % 2 === 1) {
+        const em = document.createElement('em');
+        em.textContent = part;
+        frag.appendChild(em);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+  });
+  el.textContent = '';
+  el.appendChild(frag);
+}
+
+/* 한 줄에 하나씩 → 목록(<li>)으로 */
+function renderList(el, value) {
+  const frag = document.createDocumentFragment();
+  String(value)
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .forEach((line) => {
+      const li = document.createElement('li');
+      li.textContent = line;
+      frag.appendChild(li);
+    });
+  el.textContent = '';
+  el.appendChild(frag);
+}
+
+async function applyContents(sb) {
+  const nodes = Array.from(document.querySelectorAll('[data-cms]'));
+  if (!nodes.length) return;
+  let rows;
+  try {
+    const { data, error } = await sb.from('site_contents').select('key,value');
+    if (error) throw error;
+    rows = data || [];
+  } catch (err) {
+    /* 표가 아직 없거나 권한이 없어도 기본 글을 그대로 둡니다 */
+    console.warn('[새소망교회] 페이지 글은 기본 내용으로 보입니다.', err && err.message ? err.message : err);
+    return;
+  }
+  const saved = new Map();
+  rows.forEach((row) => {
+    if (row && typeof row.key === 'string' && typeof row.value === 'string') saved.set(row.key, row.value);
+  });
+  nodes.forEach((el) => {
+    const value = saved.get(el.getAttribute('data-cms'));
+    if (value === undefined || !String(value).trim()) return;
+    if (el.hasAttribute('data-cms-list')) renderList(el, value);
+    else renderRich(el, value);
+  });
 }
 
 function publicUrl(sb, bucket, path) {

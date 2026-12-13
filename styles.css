@@ -412,7 +412,7 @@
   .greeting .quote-mark{font-family:"Hahmlet",serif;font-size:60px;line-height:.6;color:var(--gold);opacity:.42;height:30px}
   .greeting h3{font-size:clamp(21px,2.5vw,27px);line-height:1.55;margin-top:12px;letter-spacing:-.02em}
   .greeting p{margin-top:18px;font-family:"Noto Serif KR",Georgia,serif;color:#24394f;font-size:16px;font-weight:500;line-height:1.92;letter-spacing:-.002em}
-  .greeting p strong{color:var(--navy);font-weight:600}
+  .greeting p strong,.greeting p em{color:var(--navy);font-weight:600;font-style:normal}
   .denom{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
   .denom span{font-family:"Noto Serif KR",Georgia,serif;font-size:12.5px;font-weight:500;letter-spacing:.02em;padding:6px 14px;border-radius:999px;border:1px solid var(--line-2);color:#24394f;background:#fff;white-space:nowrap}
   .denom span:first-child{color:var(--navy);border-color:rgba(185,149,79,.5);background:rgba(185,149,79,.07)}
@@ -441,7 +441,7 @@
   .w-card:hover{transform:translateY(-3px);box-shadow:0 26px 50px -34px rgba(9,30,52,.55);border-color:var(--line-2)}
   .w-card.sun::before{content:"";position:absolute;top:0;left:26px;right:26px;height:2px;background:linear-gradient(90deg,var(--gold),rgba(185,149,79,0))}
   .w-day{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
-  .w-day i{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--gold);padding:3px 9px;border-radius:999px;background:rgba(185,149,79,.09)}
+  .w-day i,.w-day em{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--gold);padding:3px 9px;border-radius:999px;background:rgba(185,149,79,.09)}
   .w-card h3{margin-top:14px;font-size:19px;letter-spacing:-.01em}
   .w-time{margin-top:16px;display:flex;align-items:baseline;gap:8px;font-family:"Hahmlet",serif;font-size:clamp(26px,2.6vw,32px);line-height:1;color:var(--navy);letter-spacing:-.01em}
   .w-time em{font-style:normal;font-family:"Pretendard",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--ink-3)}
@@ -533,6 +533,32 @@
   .cta-card h2{color:#fff;font-size:clamp(23px,3vw,32px)}
   .cta-card p{margin-top:12px;font-size:14.5px;color:rgba(255,255,255,.74)}
   .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* ── 페이지 하단 수정 막대 (교회 관리자용) ───── */
+  .edit-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    margin-top:clamp(18px,3vw,28px);margin-bottom:clamp(30px,4vw,44px);
+    padding:13px 18px;border-radius:14px;border:1px dashed var(--line-2);
+    background:rgba(255,255,255,.72);
+  }
+  .edit-bar p{margin:0;display:flex;align-items:center;gap:9px;font-size:12.8px;color:var(--ink-3);line-height:1.5}
+  .edit-bar .eb-tag{
+    flex:none;font-family:"Pretendard",sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;
+    color:var(--gold);border:1px solid rgba(185,149,79,.4);border-radius:999px;padding:3px 8px;background:#fdf9ee;
+  }
+  .edit-bar .eb-link{
+    display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;
+    border:1px solid var(--line-2);background:#fff;color:var(--navy);
+    font-family:"Pretendard",sans-serif;font-size:13px;font-weight:600;
+    transition:border-color .18s, background .18s, color .18s;
+  }
+  .edit-bar .eb-link:hover{border-color:rgba(185,149,79,.6);background:#fdfbf6;color:#8a6b2c}
+  .edit-bar .eb-link svg{width:14px;height:14px}
+  @media (max-width:560px){
+    .edit-bar{padding:12px 14px}
+    .edit-bar p{font-size:12.2px}
+    .edit-bar .eb-link{width:100%;justify-content:center}
+  }
 
   /* ── 푸터 ────────────────────────────────────── */
   .footer{position:relative;overflow:hidden;background:var(--navy-deep);color:rgba(255,255,255,.58);padding:clamp(46px,6vw,66px) 0 0}
@@ -637,7 +663,7 @@
     .slede-serif{font-size:16.5px;line-height:1.88;letter-spacing:-.002em}
     .w-card{padding:20px 16px}
     .w-day{font-size:9px;letter-spacing:.1em}
-    .w-day i{font-size:8.5px;padding:2px 7px}
+    .w-day i,.w-day em{font-size:8.5px;padding:2px 7px}
     .w-card h3{font-size:16px}
     .w-time{font-size:22px;margin-top:14px;flex-direction:column;gap:4px;align-items:flex-start}
     .w-note{font-size:11.5px;line-height:1.65}

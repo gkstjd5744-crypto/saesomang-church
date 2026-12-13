@@ -194,9 +194,37 @@ create policy "관리자만 파일 지우기"
   to authenticated
   using (bucket_id in ('bulletins', 'album') and public.is_admin());
 
--- 6) 스키마·테이블 기본 접근 권한 ───────────────────────────────
+-- 6) 메뉴 수정(모든 메뉴 글 고치기) ─────────────────────────────
+--   관리자 페이지의 '모든 메뉴 수정'에서 저장한 글을 담아 두는 표입니다.
+--   (이 부분만 따로 실행하려면 docs/supabase-cms-patch.sql 을 쓰세요)
+create table if not exists public.site_contents (
+  key        text primary key,
+  page       text not null,
+  label      text not null,
+  value      text not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.site_contents enable row level security;
+
+drop policy if exists "사이트 내용은 누구나 보기" on public.site_contents;
+create policy "사이트 내용은 누구나 보기" on public.site_contents for select to anon, authenticated using (true);
+
+drop policy if exists "관리자만 사이트 내용 수정" on public.site_contents;
+create policy "관리자만 사이트 내용 수정" on public.site_contents for insert to authenticated with check (public.is_admin());
+
+drop policy if exists "관리자만 사이트 내용 갱신" on public.site_contents;
+create policy "관리자만 사이트 내용 갱신" on public.site_contents for update to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "관리자만 사이트 내용 삭제" on public.site_contents;
+create policy "관리자만 사이트 내용 삭제" on public.site_contents for delete to authenticated using (public.is_admin());
+
+grant select on public.site_contents to anon, authenticated;
+grant insert, update, delete on public.site_contents to authenticated;
+
+-- 7) 스키마·테이블 기본 접근 권한 ───────────────────────────────
 grant usage on schema public to anon, authenticated;
-grant select on public.bulletins, public.notices, public.album_photos to anon, authenticated;
+grant select on public.bulletins, public.notices, public.album_photos, public.site_contents to anon, authenticated;
 grant select on public.admins to authenticated;
 grant insert, update, delete on public.bulletins, public.notices, public.album_photos to authenticated;
 

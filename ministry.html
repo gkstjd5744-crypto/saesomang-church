@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=46">
+<link rel="stylesheet" href="styles.css?v=47">
 </head>
 <body style="color-scheme:only light;background:#ffffff">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -96,7 +96,7 @@
   <section class="page-head">
     <svg class="ph-mark" viewBox="0 0 101 144" aria-hidden="true"><use href="#gapck"/></svg>
     <div class="wrap">
-      <h1>교회사역</h1>
+      <h1 data-cms="ministry.title">교회사역</h1>
     </div>
   </section>
 
@@ -105,8 +105,8 @@
     <div class="wrap">
       <div class="shead">
         <p class="slabel">Ministry</p>
-        <h2>교회사역</h2>
-        <p class="slede slede-serif">
+        <h2 data-cms="ministry.intro.title">교회사역</h2>
+        <p class="slede slede-serif" data-cms="ministry.intro.lede">
           새소망교회는 예배당 안에 머무르지 않고, 국내와 해외, 그리고 우리 곁의 이웃에게
           복음과 사랑을 전하는 일에 함께하고 있습니다.
         </p>
@@ -115,25 +115,25 @@
       <ul class="pillars">
         <li>
           <span class="num">01</span>
-          <h3>국내사역</h3>
-          <p>우리 곁의 교회와 이웃을 세우는 일에 함께합니다. 지역 사회를 섬기고, 다음 세대가 믿음 안에서 자라도록 기도와 물질로 돕습니다.</p>
+          <h3 data-cms="ministry.pillar1.title">국내사역</h3>
+          <p data-cms="ministry.pillar1.text">우리 곁의 교회와 이웃을 세우는 일에 함께합니다. 지역 사회를 섬기고, 다음 세대가 믿음 안에서 자라도록 기도와 물질로 돕습니다.</p>
         </li>
         <li>
           <span class="num">02</span>
-          <h3>해외사역</h3>
-          <p>땅 끝까지 복음이 닿도록 선교사를 파송하고 후원합니다. 먼 곳에서 사역하는 이들의 기도 제목을 함께 나누고, 필요를 채우는 일에 동참합니다.</p>
+          <h3 data-cms="ministry.pillar2.title">해외사역</h3>
+          <p data-cms="ministry.pillar2.text">땅 끝까지 복음이 닿도록 선교사를 파송하고 후원합니다. 먼 곳에서 사역하는 이들의 기도 제목을 함께 나누고, 필요를 채우는 일에 동참합니다.</p>
         </li>
         <li>
           <span class="num">03</span>
-          <h3>구제사역</h3>
-          <p>어려운 이웃 곁에 서는 손길입니다. 형편이 어려운 가정과 소외된 이웃을 찾아가 함께 나누고, 필요한 것을 채우는 일을 이어갑니다.</p>
+          <h3 data-cms="ministry.pillar3.title">구제사역</h3>
+          <p data-cms="ministry.pillar3.text">어려운 이웃 곁에 서는 손길입니다. 형편이 어려운 가정과 소외된 이웃을 찾아가 함께 나누고, 필요한 것을 채우는 일을 이어갑니다.</p>
         </li>
       </ul>
 
       <div class="partner">
         <div class="partner-col">
-          <h3>선교하는 교회와 기관</h3>
-          <ul>
+          <h3 data-cms="ministry.partner1.title">선교하는 교회와 기관</h3>
+          <ul data-cms="ministry.partner1.items" data-cms-list>
             <li>음탱구교회(아프리카)</li>
             <li>중국연합신학교(김순남)</li>
             <li>구원의빛 교회(미얀마)</li>
@@ -148,8 +148,8 @@
           </ul>
         </div>
         <div class="partner-col">
-          <h3>구제하는 단체와 이웃</h3>
-          <ul>
+          <h3 data-cms="ministry.partner2.title">구제하는 단체와 이웃</h3>
+          <ul data-cms="ministry.partner2.items" data-cms-list>
             <li>새소망교회 4명</li>
             <li>국제기아대책기구</li>
             <li>금마교회(진안)</li>
@@ -177,6 +177,15 @@
       </div>
     </div>
   </section>
+
+  <!-- ── 이 페이지 내용 수정 (교회 관리자용) ───────── -->
+  <div class="wrap edit-bar">
+    <p><span class="eb-tag">관리자용</span>이 페이지의 글을 직접 고칠 수 있습니다.</p>
+    <a class="eb-link" href="admin.html?page=ministry">
+      이 페이지 내용 수정
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
 
 </main>
 
@@ -220,7 +229,7 @@
   </div>
 
   <div class="wrap footer-base">
-    <span>© 2026 새소망교회. All rights reserved. · <a href="admin.html" style="color:inherit;opacity:.7;font-size:12.5px">관리자</a></span>
+    <span>© 2026 새소망교회. All rights reserved. · <a href="admin.html" style="color:inherit;opacity:.7;font-size:12.5px">관리자 · 수정</a></span>
     <span class="ver">SAESOMANG CHURCH · INCHEON</span>
   </div>
 </footer>
@@ -230,5 +239,7 @@
 </a>
 
 <script src="script.js?v=8"></script>
+<script src="supabase-config.js?v=20261213"></script>
+<script type="module" src="content-loader.js?v=3"></script>
 </body>
 </html>
