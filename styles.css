@@ -112,6 +112,47 @@
   .menu-panel a{display:block;padding:12px 15px;border-radius:10px;font-size:14px;color:var(--ink-2)}
   .menu-panel a:hover{background:var(--blue-soft);color:var(--navy)}
 
+  /* ── 예배안내 하위 메뉴 (예배 시간 / 주보) ───── */
+  .nav-item{position:relative;display:flex;align-items:center}
+  .nav-toggle{
+    position:relative;display:inline-flex;align-items:center;gap:5px;
+    font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:500;letter-spacing:.005em;
+    color:#2b4257;background:none;border:0;padding:6px 0;cursor:pointer;line-height:inherit;
+    transition:color .2s;
+  }
+  .nav-toggle::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .24s ease}
+  .nav-toggle:hover{color:var(--navy)}
+  .nav-toggle:hover::after{transform:scaleX(1)}
+  .nav-toggle .caret{display:inline-flex;align-items:center;transition:transform .2s ease}
+  .nav-toggle .caret svg{width:11px;height:11px;color:currentColor;opacity:.72}
+  .nav-item.is-open .nav-toggle .caret{transform:rotate(180deg)}
+  .nav-item.is-active .nav-toggle{color:var(--navy);font-weight:600}
+  .nav-item.is-active .nav-toggle::after{transform:scaleX(1)}
+
+  .nav-sub{
+    position:absolute;left:50%;top:calc(100% + 12px);z-index:5;
+    min-width:186px;padding:8px;border-radius:16px;background:#fff;border:1px solid var(--line);
+    box-shadow:var(--shadow-2);
+    transform:translateX(-50%) translateY(-6px);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .16s ease, transform .16s ease, visibility .16s;
+  }
+  /* 메뉴와 패널 사이 12px 빈틈에서 마우스가 빠져나가지 않도록 */
+  .nav-sub::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+  .nav-item.is-open .nav-sub{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%)}
+  .nav-sub a{display:block;padding:10px 14px;border-radius:10px;font-family:"Noto Serif KR",Georgia,serif;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap;text-align:left}
+  .nav-sub a::after{display:none}
+  .nav-sub a:hover{background:var(--blue-soft);color:var(--navy)}
+  .nav-sub a[aria-current="page"]{background:var(--blue-soft);color:var(--navy);font-weight:600}
+
+  /* 첫 화면(사진 위 투명 메뉴)에서도 하위 메뉴는 흰 카드 그대로 */
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-toggle{color:rgba(255,255,255,.93);text-shadow:0 1px 10px rgba(6,26,46,.5)}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-toggle:hover{color:#fff}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-toggle::after{background:#fff}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a{color:var(--ink-2);text-shadow:none}
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a:hover,
+  body.nav-over-hero .nav:not(.is-scrolled) .nav-sub a[aria-current="page"]{color:var(--navy)}
+
 
   /* ── 맨 위로 버튼 ────────────────────────────── */
   .to-top{
@@ -149,6 +190,27 @@
   .album-empty svg{width:38px;height:38px;color:rgba(42,116,200,.55)}
   .album-empty p{font-family:"Hahmlet",serif;font-size:17px;color:var(--navy)}
   .album-empty span{font-size:13.5px;color:var(--ink-3)}
+
+  /* ── 주보 ──────────────────────────────────────── */
+  .bulletin-empty{
+    display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;
+    margin-top:clamp(26px,3.6vw,40px);padding:clamp(44px,6.4vw,72px) 24px;
+    background:#fff;border:1px dashed var(--line-2);border-radius:18px;
+  }
+  .bulletin-empty svg{width:38px;height:38px;color:rgba(42,116,200,.55)}
+  .bulletin-empty p{font-family:"Hahmlet",serif;font-size:17px;color:var(--navy)}
+  .bulletin-empty span{max-width:31em;font-size:13.5px;line-height:1.75;color:var(--ink-3)}
+  .bulletin-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .bulletin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,20px);margin-top:clamp(20px,2.8vw,28px)}
+  .bulletin-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-shadow:var(--shadow-1)}
+  .bulletin-card .bnum{
+    display:inline-grid;place-items:center;width:30px;height:30px;margin-bottom:12px;border-radius:50%;
+    border:1px solid rgba(185,149,79,.5);background:rgba(185,149,79,.08);
+    font-family:"Hahmlet",serif;font-size:11.5px;color:var(--navy);
+  }
+  .bulletin-card h3{font-size:17px}
+  .bulletin-card p{margin-top:8px;font-family:"Noto Serif KR",Georgia,serif;font-size:15px;font-weight:500;line-height:1.88;letter-spacing:-.002em;color:#24394f}
+  @media (max-width:860px){ .bulletin-grid{grid-template-columns:1fr} }
 
   /* ── 히어로 ──────────────────────────────────── */
   .hero{position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#1c5ea8 0%,#2d7fd3 46%,#5ca8e6 100%);min-height:clamp(540px,74vh,700px)}
@@ -519,6 +581,17 @@
     body.nav-over-hero .nav:not(.is-scrolled) .nav-links a::after{background:#fff}
     .nav-links::-webkit-scrollbar{display:none}
     .nav-links a{white-space:nowrap;flex:none;font-size:14px;font-weight:500;padding:11px 2px;letter-spacing:0}
+    /* 모바일: 하위 메뉴는 격자 칸을 건드리지 않고 메뉴 바로 아래에 전폭 카드로 */
+    .nav-item{display:contents}
+    .nav-toggle{padding:11px 2px;font-size:14px;font-weight:500;letter-spacing:0;white-space:nowrap}
+    .nav-toggle .caret svg{width:10px;height:10px}
+    .nav-sub{
+      position:fixed;left:12px;right:12px;top:calc(var(--nav-real, var(--nav-h)) + 8px);
+      min-width:0;padding:8px;border-radius:16px;transform:translateY(-8px);
+    }
+    .nav-item.is-open .nav-sub{transform:none}
+    .nav-sub::before{display:none}
+    .nav-sub a{display:block;padding:13px 15px;font-size:15px;white-space:normal;text-align:left}
   }
   /* 좁은 폰(600px 이하): 메뉴 여섯 항목이 한 줄 폭에 다 들어가지 않아 오른쪽 '오시는 길'이
      잘리므로, 세 칸씩 두 줄로 나눠 가로 스크롤 없이 모두 보이게 한다. */
@@ -528,6 +601,7 @@
       flex:0 0 100%;margin:0;padding:0;gap:0;overflow:visible;
     }
     .nav-links a{padding:8px 2px}
+    .nav-toggle{padding:8px 2px}
   }
   @media (max-width:640px){
     .hero{min-height:min(88vh,620px)}

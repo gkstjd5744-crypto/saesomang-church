@@ -29,6 +29,41 @@
       var d=a.closest('details'); if(d) d.removeAttribute('open');
     });
   });
+
+  /* 예배안내 하위 메뉴 — 클릭하면 '예배 시간 / 주보'가 열린다 */
+  var subItem = document.querySelector('.nav-item.has-sub');
+  if(subItem){
+    var subBtn = subItem.querySelector('.nav-toggle');
+    var subPanel = subItem.querySelector('.nav-sub');
+    var isHover = window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)').matches;
+    var setSub = function(on){
+      subItem.classList.toggle('is-open', on);
+      if(subBtn) subBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    var subOpen = function(){ return subItem.classList.contains('is-open'); };
+    if(subBtn){
+      subBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        /* 마우스를 쓰는 PC에서는 올리기만 해도 열리므로 클릭은 '열기'로만 둔다 */
+        setSub(isHover ? true : !subOpen());
+      });
+    }
+    if(isHover){
+      subItem.addEventListener('mouseenter', function(){ setSub(true); });
+      subItem.addEventListener('mouseleave', function(){ setSub(false); });
+    }
+    if(subPanel){
+      subPanel.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){ setSub(false); });
+      });
+    }
+    document.addEventListener('click', function(e){
+      if(!subItem.contains(e.target)) setSub(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && subOpen()){ setSub(false); if(subBtn) subBtn.focus(); }
+    });
+  }
   /* 모바일 메뉴 패널 바깥을 누르면 닫기 */
   document.addEventListener('click', function(e){
     document.querySelectorAll('details.menu[open]').forEach(function(d){
