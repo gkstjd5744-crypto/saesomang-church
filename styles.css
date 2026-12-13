@@ -129,9 +129,12 @@
   .nav-item.is-active .nav-toggle{color:var(--navy);font-weight:600}
   .nav-item.is-active .nav-toggle::after{transform:scaleX(1)}
 
+  /* 하위 메뉴는 위아래로 쌓지 않고 좌우로 나란히 펼친다 (앞으로 다른 주 메뉴에
+     하위 메뉴를 추가해도 이 공통 규칙 그대로 가로 배치가 된다) */
   .nav-sub{
     position:absolute;left:50%;top:calc(100% + 12px);z-index:5;
-    min-width:186px;padding:8px;border-radius:16px;background:#fff;border:1px solid var(--line);
+    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;
+    width:max-content;padding:6px;border-radius:16px;background:#fff;border:1px solid var(--line);
     box-shadow:var(--shadow-2);
     transform:translateX(-50%) translateY(-6px);
     opacity:0;visibility:hidden;pointer-events:none;
@@ -140,7 +143,7 @@
   /* 메뉴와 패널 사이 12px 빈틈에서 마우스가 빠져나가지 않도록 */
   .nav-sub::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
   .nav-item.is-open .nav-sub{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%)}
-  .nav-sub a{display:block;padding:10px 14px;border-radius:10px;font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:600;color:#2b4257;white-space:nowrap;text-align:left;transition:background-color .18s ease}
+  .nav-sub a{display:block;padding:9px 15px;border-radius:10px;font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:600;color:#2b4257;white-space:nowrap;text-align:center;transition:background-color .18s ease}
   .nav-sub a::after{display:none}
   .nav-sub a:hover{background:var(--blue-soft);color:var(--navy)}
   .nav-sub a[aria-current="page"]{background:var(--blue-soft);color:var(--navy);font-weight:600}
@@ -587,11 +590,12 @@
     .nav-toggle .caret svg{width:10px;height:10px}
     .nav-sub{
       position:fixed;left:12px;right:12px;top:calc(var(--nav-real, var(--nav-h)) + 8px);
-      min-width:0;padding:8px;border-radius:16px;transform:translateY(-8px);
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;
+      width:auto;min-width:0;padding:8px;border-radius:16px;transform:translateY(-8px);
     }
     .nav-item.is-open .nav-sub{transform:none}
     .nav-sub::before{display:none}
-    .nav-sub a{display:block;padding:13px 15px;font-size:15px;white-space:normal;text-align:left}
+    .nav-sub a{display:block;padding:13px 12px;font-size:15px;white-space:nowrap;text-align:center}
     /* 첫 화면 사진 위에서도 하위 메뉴 글자는 흰 카드에 맞는 진한 색 */
     body.nav-over-hero .nav:not(.is-scrolled) .nav-item .nav-sub a{color:var(--ink-2);text-shadow:none}
     body.nav-over-hero .nav:not(.is-scrolled) .nav-item .nav-sub a:hover,

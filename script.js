@@ -30,38 +30,54 @@
     });
   });
 
-  /* 예배안내 하위 메뉴 — 클릭하면 '예배 시간 / 주보'가 열린다 */
-  var subItem = document.querySelector('.nav-item.has-sub');
-  if(subItem){
-    var subBtn = subItem.querySelector('.nav-toggle');
-    var subPanel = subItem.querySelector('.nav-sub');
+  /* 하위 메뉴 — 주 메뉴를 누르면 하위 메뉴가 가로로 펼쳐진다.
+     하위 메뉴가 있는 주 메뉴가 여럿이어도(앞으로 추가되더라도) 모두 같이 동작한다. */
+  var subItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item.has-sub'));
+  if(subItems.length){
     var isHover = window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)').matches;
-    var setSub = function(on){
-      subItem.classList.toggle('is-open', on);
-      if(subBtn) subBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var setSub = function(item, on){
+      item.classList.toggle('is-open', on);
+      var btn = item.querySelector('.nav-toggle');
+      if(btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     };
-    var subOpen = function(){ return subItem.classList.contains('is-open'); };
-    if(subBtn){
-      subBtn.addEventListener('click', function(e){
-        e.preventDefault();
-        /* 마우스를 쓰는 PC에서는 올리기만 해도 열리므로 클릭은 '열기'로만 둔다 */
-        setSub(isHover ? true : !subOpen());
-      });
-    }
-    if(isHover){
-      subItem.addEventListener('mouseenter', function(){ setSub(true); });
-      subItem.addEventListener('mouseleave', function(){ setSub(false); });
-    }
-    if(subPanel){
-      subPanel.querySelectorAll('a').forEach(function(a){
-        a.addEventListener('click', function(){ setSub(false); });
-      });
-    }
+    var closeAll = function(except){
+      subItems.forEach(function(item){ if(item !== except) setSub(item, false); });
+    };
+    subItems.forEach(function(item){
+      var btn = item.querySelector('.nav-toggle');
+      var panel = item.querySelector('.nav-sub');
+      if(btn){
+        btn.addEventListener('click', function(e){
+          e.preventDefault();
+          /* 마우스를 쓰는 PC에서는 올리기만 해도 열리므로 클릭은 '열기'로만 둔다 */
+          var willOpen = isHover ? true : !item.classList.contains('is-open');
+          closeAll(item);
+          setSub(item, willOpen);
+        });
+      }
+      if(isHover){
+        item.addEventListener('mouseenter', function(){ closeAll(item); setSub(item, true); });
+        item.addEventListener('mouseleave', function(){ setSub(item, false); });
+      }
+      if(panel){
+        panel.querySelectorAll('a').forEach(function(a){
+          a.addEventListener('click', function(){ setSub(item, false); });
+        });
+      }
+    });
     document.addEventListener('click', function(e){
-      if(!subItem.contains(e.target)) setSub(false);
+      subItems.forEach(function(item){
+        if(!item.contains(e.target)) setSub(item, false);
+      });
     });
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && subOpen()){ setSub(false); if(subBtn) subBtn.focus(); }
+      if(e.key !== 'Escape') return;
+      subItems.forEach(function(item){
+        if(!item.classList.contains('is-open')) return;
+        setSub(item, false);
+        var btn = item.querySelector('.nav-toggle');
+        if(btn) btn.focus();
+      });
     });
   }
   /* 모바일 메뉴 패널 바깥을 누르면 닫기 */
