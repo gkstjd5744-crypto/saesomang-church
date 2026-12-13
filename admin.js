@@ -483,6 +483,9 @@ function applySession() {
   const loggedIn = Boolean(session && session.user);
   if (els.loginCard) els.loginCard.hidden = loggedIn;
   lockApp(!loggedIn, CONFIGURED ? '로그인하면 등록할 수 있습니다.' : '저장소 연결 후 사용할 수 있습니다.');
+  if (!loggedIn && CMS_GROUPS.length) {
+    showCmsAlert('info', '로그인하면 이 화면에서 이 메뉴의 글을 고칠 수 있습니다. 위쪽 관리자 로그인에서 이메일·비밀번호로 로그인해 주세요.');
+  }
 }
 
 /* ── 탭 ────────────────────────────────────── */
@@ -518,6 +521,7 @@ function setupTabs() {
 const CMS_GROUPS = (window.SAESOMANG_CMS && Array.isArray(window.SAESOMANG_CMS.groups)) ? window.SAESOMANG_CMS.groups : [];
 const CMS_PATCH_FILE = 'docs/supabase-cms-patch.sql';
 const cmsState = { saved: new Map(), inputs: new Map(), active: 'all', tableReady: false, loaded: false };
+const cmsPhotos = new Map();
 
 function cmsNorm(v) {
   return String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '').trim();
@@ -552,6 +556,7 @@ function showCmsAlert(kind, text, withLink) {
 }
 
 function buildCmsField(group, field) {
+  if (field.type === 'photo') return buildCmsPhotoField(group, field);
   const wrap = cmsEl('label', 'cms-field');
   wrap.dataset.key = field.key;
   wrap.appendChild(cmsEl('span', 'cf-label', field.label));
@@ -579,6 +584,73 @@ function buildCmsField(group, field) {
     wrap.appendChild(cmsEl('small', 'cf-hint', '한 줄에 하나씩 적으면 목록으로 나타납니다.'));
   }
   cmsState.inputs.set(field.key, input);
+  return wrap;
+}
+
+/* 사진 항목 — 파일을 고르면 미리보기, 저장할 때 album 버킷에 올리고 주소를 저장합니다 */
+function setPhotoPreview(key) {
+  const st = cmsPhotos.get(key);
+  if (!st) return;
+  const savedUrl = cmsState.saved.get(key) || '';
+  let url = '';
+  if (st.file) url = URL.createObjectURL(st.file);
+  else if (!st.remove && savedUrl) url = savedUrl;
+  if (url) {
+    st.img.src = url;
+    st.prev.hidden = false;
+  } else {
+    st.img.removeAttribute('src');
+    st.prev.hidden = true;
+  }
+  st.removeBtn.hidden = !(st.file || (!st.remove && savedUrl));
+  st.wrap.classList.toggle('is-changed', Boolean(st.file || st.remove));
+}
+
+function buildCmsPhotoField(group, field) {
+  const wrap = cmsEl('div', 'cms-field cms-field-photo');
+  wrap.dataset.key = field.key;
+  wrap.appendChild(cmsEl('span', 'cf-label', field.label));
+
+  const box = cmsEl('div', 'cms-photo');
+  const prev = cmsEl('div', 'cms-photo-prev');
+  prev.hidden = true;
+  const img = document.createElement('img');
+  img.alt = '담임목사 사진 미리보기';
+  prev.appendChild(img);
+
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.className = 'cms-file';
+  input.setAttribute('aria-label', group.label + ' · ' + field.label);
+
+  const actions = cmsEl('div', 'cms-photo-actions');
+  actions.appendChild(cmsEl('span', 'cf-hint', 'JPG·PNG 사진 한 장, 20MB까지. 사진을 넣으면 아치 안의 교단 마크·이름 대신 사진이 꽉 차게 보이고, 아래 이름 줄은 그대로 남습니다.'));
+  const removeBtn = cmsEl('button', 'btn btn-sm', '사진 빼기');
+  removeBtn.type = 'button';
+  removeBtn.hidden = true;
+  actions.appendChild(removeBtn);
+
+  box.append(prev, input, actions);
+  wrap.appendChild(box);
+
+  cmsPhotos.set(field.key, { input, prev, img, removeBtn, file: null, remove: false, wrap });
+
+  input.addEventListener('change', () => {
+    const st = cmsPhotos.get(field.key);
+    st.file = input.files && input.files[0] ? input.files[0] : null;
+    if (st.file) st.remove = false;
+    setPhotoPreview(field.key);
+    syncGroupDirty(group.id);
+  });
+  removeBtn.addEventListener('click', () => {
+    const st = cmsPhotos.get(field.key);
+    st.file = null;
+    st.remove = true;
+    input.value = '';
+    setPhotoPreview(field.key);
+    syncGroupDirty(group.id);
+  });
   return wrap;
 }
 
@@ -675,6 +747,11 @@ function groupChangedCount(gid) {
   if (!g) return 0;
   let n = 0;
   g.fields.forEach((f) => {
+    if (f.type === 'photo') {
+      const st = cmsPhotos.get(f.key);
+      if (st && (st.file || st.remove)) n += 1;
+      return;
+    }
     const input = cmsState.inputs.get(f.key);
     if (input && cmsNorm(input.value) !== cmsNorm(f.def)) n += 1;
   });
@@ -693,6 +770,16 @@ function syncGroupDirty(gid) {
 function applySavedToInputs() {
   CMS_GROUPS.forEach((g) => {
     g.fields.forEach((f) => {
+      if (f.type === 'photo') {
+        const st = cmsPhotos.get(f.key);
+        if (st) {
+          st.file = null;
+          st.remove = false;
+          st.input.value = '';
+          setPhotoPreview(f.key);
+        }
+        return;
+      }
       const input = cmsState.inputs.get(f.key);
       if (!input) return;
       input.value = cmsState.saved.has(f.key) ? cmsState.saved.get(f.key) : (f.def || '');
@@ -700,6 +787,23 @@ function applySavedToInputs() {
     });
     syncGroupDirty(g.id);
   });
+}
+
+async function uploadCmsPhoto(file) {
+  const m = String(file.name || '').match(/\.(jpe?g|png|webp|gif)$/i);
+  const fallback = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : file.type === 'image/gif' ? 'gif' : 'jpg';
+  const ext = (m ? m[1] : fallback).toLowerCase();
+  const path = 'site/pastor-' + Date.now() + '.' + ext;
+  const { error } = await client.storage.from('album').upload(path, file, {
+    cacheControl: '3600',
+    upsert: false,
+    contentType: file.type || undefined
+  });
+  if (error) throw error;
+  const res = client.storage.from('album').getPublicUrl(path);
+  const url = (res && res.data && res.data.publicUrl) || '';
+  if (!url) throw new Error('사진 주소를 만들지 못했습니다.');
+  return url;
 }
 
 async function loadCmsValues() {
@@ -734,7 +838,15 @@ async function saveCmsGroup(gid) {
 
   const upserts = [];
   const deletes = [];
+  const photoJobs = [];
   group.fields.forEach((f) => {
+    if (f.type === 'photo') {
+      const st = cmsPhotos.get(f.key);
+      if (!st) return;
+      if (st.file) photoJobs.push({ field: f, state: st });
+      else if (st.remove && cmsState.saved.has(f.key)) deletes.push(f.key);
+      return;
+    }
     const input = cmsState.inputs.get(f.key);
     if (!input) return;
     const value = input.value.replace(/\r\n?/g, '\n');
@@ -745,10 +857,17 @@ async function saveCmsGroup(gid) {
     }
   });
 
-  if (!upserts.length && !deletes.length) return setMsg(msg, '바뀐 내용이 없습니다.', 'info');
+  if (!upserts.length && !deletes.length && !photoJobs.length) return setMsg(msg, '바뀐 내용이 없습니다.', 'info');
 
-  setMsg(msg, '저장하는 중…', 'info');
+  setMsg(msg, photoJobs.length ? '사진을 올리는 중…' : '저장하는 중…', 'info');
   try {
+    for (const job of photoJobs) {
+      const fileErr = checkFile(job.state.file, false);
+      if (fileErr) throw new Error(fileErr);
+      const url = await uploadCmsPhoto(job.state.file);
+      job.url = url;
+      upserts.push({ key: job.field.key, page: group.id, label: job.field.label, value: url, updated_at: new Date().toISOString() });
+    }
     if (deletes.length) {
       const { error } = await client.from('site_contents').delete().in('key', deletes);
       if (error) throw error;
@@ -760,6 +879,16 @@ async function saveCmsGroup(gid) {
     upserts.forEach((r) => cmsState.saved.set(r.key, r.value));
     deletes.forEach((k) => cmsState.saved.delete(k));
     group.fields.forEach((f) => {
+      if (f.type === 'photo') {
+        const st = cmsPhotos.get(f.key);
+        if (st) {
+          st.file = null;
+          st.remove = false;
+          st.input.value = '';
+          setPhotoPreview(f.key);
+        }
+        return;
+      }
       const input = cmsState.inputs.get(f.key);
       if (input) input.closest('.cms-field').classList.toggle('is-changed', cmsNorm(input.value) !== cmsNorm(f.def));
     });
@@ -792,6 +921,16 @@ async function resetCmsGroup(gid) {
     }
     group.fields.forEach((f) => {
       cmsState.saved.delete(f.key);
+      if (f.type === 'photo') {
+        const st = cmsPhotos.get(f.key);
+        if (st) {
+          st.file = null;
+          st.remove = false;
+          st.input.value = '';
+          setPhotoPreview(f.key);
+        }
+        return;
+      }
       const input = cmsState.inputs.get(f.key);
       if (!input) return;
       input.value = f.def || '';
@@ -875,17 +1014,20 @@ async function init() {
 
   setMsg(els.msgLogin, '', '');
   applySession();
-  await loadCmsValues();
 
   els.btnLogout.addEventListener('click', doLogout);
 
   if (session && session.user) {
     await loadAll();
+    await loadCmsValues();
   }
 
   client.auth.onAuthStateChange((event, s) => {
     session = s;
-    setTimeout(() => { applySession(); }, 0);
+    setTimeout(() => {
+      applySession();
+      if (s && s.user) loadCmsValues();
+    }, 0);
   });
 }
 

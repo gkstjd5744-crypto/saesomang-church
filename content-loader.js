@@ -68,7 +68,8 @@ function renderList(el, value) {
 
 async function applyContents(sb) {
   const nodes = Array.from(document.querySelectorAll('[data-cms]'));
-  if (!nodes.length) return;
+  const photoBoxes = Array.from(document.querySelectorAll('[data-cms-photo]'));
+  if (!nodes.length && !photoBoxes.length) return;
   let rows;
   try {
     const { data, error } = await sb.from('site_contents').select('key,value');
@@ -89,6 +90,22 @@ async function applyContents(sb) {
     if (el.hasAttribute('data-cms-list')) renderList(el, value);
     else renderRich(el, value);
   });
+  photoBoxes.forEach((box) => applyPhoto(box, saved.get(box.getAttribute('data-cms-photo'))));
+}
+
+/* 사진 칸 — 값이 있으면 사진을 채우고, 없으면 원래 디자인(교단 마크·이름)을 그대로 둡니다 */
+function applyPhoto(box, url) {
+  const img = box.querySelector('img');
+  if (!img) return;
+  if (url && String(url).trim()) {
+    img.src = String(url).trim();
+    img.hidden = false;
+    box.classList.add('has-photo');
+  } else {
+    img.removeAttribute('src');
+    img.hidden = true;
+    box.classList.remove('has-photo');
+  }
 }
 
 function publicUrl(sb, bucket, path) {

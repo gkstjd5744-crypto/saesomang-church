@@ -41,6 +41,13 @@ window.SAESOMANG_CMS = {
      "section": "목사님 카드"
     },
     {
+     "key": "about.pastor.photo",
+     "label": "담임목사 사진",
+     "type": "photo",
+     "def": "",
+     "section": "목사님 카드"
+    },
+    {
      "key": "about.pastor.role",
      "label": "직분 (카드)",
      "type": "text",
