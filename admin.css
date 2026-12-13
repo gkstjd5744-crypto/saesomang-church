@@ -47,6 +47,16 @@
     margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;
     box-shadow:var(--shadow-1);padding:26px 26px 24px;
   }
+  /* http(비암호화) 주소 안내 */
+  .admin-http-warn{
+    display:flex;gap:9px;align-items:flex-start;margin:0 0 18px;padding:12px 14px;border-radius:11px;
+    background:#fff8ee;border:1px solid rgba(185,149,79,.4);color:#7a5a22;
+    font-size:12.9px;line-height:1.62;
+  }
+  .admin-http-warn svg{width:15px;height:15px;flex:none;margin-top:2px;color:#a5802f}
+  .admin-http-warn b{font-weight:700}
+  body.admin .admin-http-warn[hidden]{display:none !important}
+
   .al-head h2{font-size:20px}
   .al-head p{margin-top:7px;font-size:13.8px;color:var(--ink-3);line-height:1.7}
   .admin-login form{margin-top:20px;display:grid;gap:14px}

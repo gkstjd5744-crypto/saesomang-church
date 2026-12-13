@@ -529,6 +529,10 @@ async function init() {
   setupTabs();
   initDates();
 
+  /* 암호화되지 않은 http 주소에서는 비밀번호 입력 전에 알려 준다 */
+  const httpWarn = $('httpWarn');
+  if (httpWarn && window.location.protocol === 'http:') httpWarn.hidden = false;
+
   els.forms.bulletin.addEventListener('submit', submitBulletin);
   els.forms.notice.addEventListener('submit', submitNotice);
   els.forms.album.addEventListener('submit', submitAlbum);
