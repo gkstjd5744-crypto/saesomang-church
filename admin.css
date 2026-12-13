@@ -4,6 +4,7 @@
    ────────────────────────────────────────────────────────────── */
 
   body.admin{background:#fff}
+  body.admin [hidden]{display:none !important}
 
   .admin-wrap{width:min(880px,calc(100% - 48px));margin-inline:auto}
   @media (max-width:560px){ .admin-wrap{width:calc(100% - 36px)} }
