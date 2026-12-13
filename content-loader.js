@@ -6,7 +6,7 @@
 
 const CFG = window.SAESOMANG_SUPABASE || {};
 const SDK_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const CONFIGURED = Boolean((CFG.url || '').trim() && (CFG.anonKey || '').trim());
+const CONFIGURED = Boolean((CFG.SUPABASE_URL || '').trim() && (CFG.SUPABASE_ANON_KEY || '').trim());
 
 if (CONFIGURED) {
   boot().catch((err) => {
@@ -16,7 +16,7 @@ if (CONFIGURED) {
 
 async function boot() {
   const { createClient } = await import(SDK_URL);
-  const sb = createClient(CFG.url.trim(), CFG.anonKey.trim(), {
+  const sb = createClient(CFG.SUPABASE_URL.trim(), CFG.SUPABASE_ANON_KEY.trim(), {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
   const kind = document.body.dataset.feed;

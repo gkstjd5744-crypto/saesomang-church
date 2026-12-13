@@ -5,7 +5,7 @@
    ────────────────────────────────────────────────────────────── */
 
 const CFG = window.SAESOMANG_SUPABASE || {};
-const CONFIGURED = Boolean((CFG.url || '').trim() && (CFG.anonKey || '').trim());
+const CONFIGURED = Boolean((CFG.SUPABASE_URL || '').trim() && (CFG.SUPABASE_ANON_KEY || '').trim());
 const SDK_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const MAX_BYTES = 20 * 1024 * 1024;
 
@@ -103,7 +103,7 @@ function describeError(err) {
 /* ── Supabase 연결 ─────────────────────────── */
 async function connect() {
   const mod = await import(SDK_URL);
-  client = mod.createClient(CFG.url.trim(), CFG.anonKey.trim(), {
+  client = mod.createClient(CFG.SUPABASE_URL.trim(), CFG.SUPABASE_ANON_KEY.trim(), {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
   });
   const { data } = await client.auth.getSession();

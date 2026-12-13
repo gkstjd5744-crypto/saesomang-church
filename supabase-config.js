@@ -4,9 +4,9 @@
    아래 두 칸만 채우면 관리자 페이지(admin.html)에서 주보·교회 소식·앨범
    사진을 올리고, bulletin.html · album.html 에 자동으로 표시됩니다.
 
-   1) url      : Supabase 프로젝트의 'Project URL'
-                 예) https://abcdefghijklmnop.supabase.co
-   2) anonKey  : Supabase 프로젝트의 'anon public' 키 (eyJ 로 시작하는 긴 문자열)
+   1) SUPABASE_URL       : Supabase 프로젝트의 'Project URL'
+                           예) https://abcdefghijklmnop.supabase.co
+   2) SUPABASE_ANON_KEY  : Supabase 프로젝트의 'anon public' 키 (eyJ 로 시작하는 긴 문자열)
 
    * anon key 는 '공개되어도 되는' 키입니다. 권한은 Supabase 안의 RLS(행 수준
      보안) 정책이 정하므로, 이 파일에 적어 사이트에 올려도 안전합니다.
@@ -15,6 +15,6 @@
      보여 주고, 관리자 페이지에는 연결 대기 안내가 뜹니다.
    ────────────────────────────────────────────────────────────── */
 window.SAESOMANG_SUPABASE = {
-  url: "",       // ← Project URL 을 여기에 붙여 넣으세요.
-  anonKey: ""    // ← anon public key 를 여기에 붙여 넣으세요.
+  SUPABASE_URL: "",       // ← Project URL 을 여기에 붙여 넣으세요.
+  SUPABASE_ANON_KEY: ""   // ← anon public key 를 여기에 붙여 넣으세요.
 };
