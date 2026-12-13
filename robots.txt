@@ -2,13 +2,16 @@
 
 User-agent: *
 Allow: /
+Disallow: /admin.html
 
 # 네이버 검색로봇 (Yeti)
 User-agent: Yeti
 Allow: /
+Disallow: /admin.html
 
 # 구글 검색로봇
 User-agent: Googlebot
 Allow: /
+Disallow: /admin.html
 
 Sitemap: https://gkstjd5744-crypto.github.io/saesomang-church/sitemap.xml

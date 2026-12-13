@@ -1,0 +1,40 @@
+/* ──────────────────────────────────────────────────────────────
+   새소망교회 — 주보·앨범 목록 표시용 (bulletin.html · album.html 전용)
+   저장소(Supabase)에 올린 글이 있을 때만 불러와 그립니다.
+   ────────────────────────────────────────────────────────────── */
+
+  /* ── 주보 목록 ───────────────────────────────── */
+  .bulletin-feed{display:grid;gap:10px;margin:0 0 clamp(22px,3vw,30px);padding:0;list-style:none}
+  .bulletin-feed[hidden]{display:none}
+  .bf-item{margin:0}
+  .bf-link{
+    display:flex;align-items:center;gap:16px;
+    padding:16px 20px;border-radius:14px;background:#fff;
+    border:1px solid var(--line);box-shadow:var(--shadow-1);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .bf-link:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 24px 46px -34px rgba(9,30,52,.5)}
+  .bf-date{
+    flex:none;font-family:"Noto Serif KR",Georgia,serif;font-size:13.5px;font-weight:600;
+    color:var(--gold);letter-spacing:.02em;min-width:5.6em;
+  }
+  .bf-title{
+    flex:1 1 auto;min-width:0;font-family:"Noto Serif KR",Georgia,serif;font-size:16px;font-weight:600;
+    color:var(--navy);line-height:1.5;overflow-wrap:anywhere;
+  }
+  .bf-kind{
+    flex:none;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:4px 10px;
+  }
+  .bf-arrow{flex:none;color:var(--ink-3);width:16px;height:16px}
+  @media (max-width:560px){
+    .bf-link{gap:10px;padding:14px 15px;flex-wrap:wrap}
+    .bf-date{min-width:0}
+    .bf-title{flex-basis:100%;order:3;font-size:15px}
+  }
+
+  /* ── 앨범 (기존 .album-grid·.album-item 스타일을 그대로 씀) ── */
+  .album-grid[hidden]{display:none}
+  .album-item a{display:block}
+  .album-empty[hidden]{display:none}
+  .bulletin-empty[hidden]{display:none}

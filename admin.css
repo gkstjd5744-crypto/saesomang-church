@@ -1,0 +1,151 @@
+/* ──────────────────────────────────────────────────────────────
+   새소망교회 — 관리자 페이지 전용 스타일 (admin.html 에서만 불러옵니다)
+   색·글꼴은 styles.css 의 값(--navy, --gold, Noto Serif KR)을 그대로 씁니다.
+   ────────────────────────────────────────────────────────────── */
+
+  body.admin{background:#fff}
+
+  .admin-wrap{width:min(880px,calc(100% - 48px));margin-inline:auto}
+  @media (max-width:560px){ .admin-wrap{width:calc(100% - 36px)} }
+
+  /* ── 저장소 연결 상태 배너 ───────────────────── */
+  .store-banner{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:18px 20px;border-radius:16px;
+    border:1px solid rgba(185,149,79,.38);
+    background:linear-gradient(180deg,#fdf9ee,#fbf3e1);
+    color:#5c4720;font-size:14px;line-height:1.66;
+  }
+  .store-banner .sb-ic{
+    flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:#fff;border:1px solid rgba(185,149,79,.35);color:#a5802f;
+  }
+  .store-banner .sb-ic svg{width:18px;height:18px}
+  .store-banner strong{display:block;font-family:"Noto Serif KR",Georgia,serif;font-size:15.5px;font-weight:700;color:#4a3716;margin-bottom:3px;line-height:1.5}
+  .store-banner p{margin:0}
+  .store-banner.is-on{border-color:rgba(29,122,76,.32);background:linear-gradient(180deg,#f2faf5,#eaf7ef);color:#1d5e3f}
+  .store-banner.is-on .sb-ic{background:#fff;border-color:rgba(29,122,76,.3);color:#1d7a4c}
+  .store-banner.is-on strong{color:#155237}
+
+  /* ── 안내 상자 ───────────────────────────────── */
+  .admin-help{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-1);overflow:hidden}
+  .admin-help summary{
+    list-style:none;cursor:pointer;padding:15px 18px;font-family:"Noto Serif KR",Georgia,serif;
+    font-size:14.5px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:8px;
+  }
+  .admin-help summary::-webkit-details-marker{display:none}
+  .admin-help summary::after{content:"";width:7px;height:7px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+  .admin-help[open] summary::after{transform:rotate(-135deg)}
+  .admin-help .ah-body{padding:0 20px 18px;font-size:13.8px;line-height:1.8;color:var(--ink-2)}
+  .admin-help ol{margin:0;padding-left:20px;list-style:decimal}
+  .admin-help ol li{margin:6px 0}
+  .admin-help code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.6px;background:var(--blue-soft);color:#173e63;padding:2px 6px;border-radius:6px;word-break:break-all}
+
+  /* ── 로그인 카드 ─────────────────────────────── */
+  .admin-login{
+    margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow-1);padding:26px 26px 24px;
+  }
+  .al-head h2{font-size:20px}
+  .al-head p{margin-top:7px;font-size:13.8px;color:var(--ink-3);line-height:1.7}
+  .admin-login form{margin-top:20px;display:grid;gap:14px}
+
+  /* ── 폼 공통 ─────────────────────────────────── */
+  .af-row{display:flex;gap:14px;flex-wrap:wrap}
+  .af-field{display:grid;gap:7px;min-width:0}
+  .af-field > span{font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--ink-2)}
+  .af-grow{flex:1 1 220px}
+  .af-field input[type="text"],.af-field input[type="email"],.af-field input[type="password"],
+  .af-field input[type="date"],.af-field textarea{
+    width:100%;min-width:0;padding:12px 14px;border-radius:11px;border:1px solid var(--line-2);
+    background:#fff;color:var(--ink);font:inherit;font-size:14.5px;line-height:1.5;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  .af-field textarea{min-height:120px;resize:vertical}
+  .af-field input:focus,.af-field textarea:focus{outline:none;border-color:rgba(42,116,200,.7);box-shadow:0 0 0 3px rgba(42,116,200,.12)}
+  .af-field input:disabled,.af-field textarea:disabled{background:#f6f8fb;color:var(--ink-3);cursor:not-allowed}
+  .af-field input[type="file"]{
+    width:100%;padding:11px 12px;border-radius:11px;border:1px dashed var(--line-2);
+    background:var(--mist);font-size:13.5px;color:var(--ink-2);cursor:pointer;
+  }
+  .af-field input[type="file"]::file-selector-button{
+    margin-right:10px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-2);
+    background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .af-hint{margin:0;font-size:12.6px;color:var(--ink-3)}
+  .af-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
+  .af-actions .btn{padding:12px 26px}
+  .admin-msg{margin:0;font-size:13.6px;line-height:1.55;min-height:1.2em;color:var(--ink-3)}
+  .admin-msg.is-err{color:#b03636}
+  .admin-msg.is-ok{color:#1d7a4c}
+  .admin-msg.is-info{color:var(--ink-2)}
+
+  .btn-sm{padding:9px 16px !important;font-size:13px !important;border-radius:999px}
+  .btn.is-busy{opacity:.62;pointer-events:none}
+
+  /* ── 로그인 후 관리 화면 ─────────────────────── */
+  .admin-app{margin-top:22px}
+  .admin-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:14px 18px;border-radius:14px;background:var(--navy);color:#fff;
+  }
+  .admin-bar .who{display:flex;align-items:center;gap:9px;font-size:13.6px;color:rgba(255,255,255,.92);min-width:0}
+  .admin-bar .who .dot{width:7px;height:7px;border-radius:50%;background:#5fc98b;flex:none}
+  .admin-bar .who b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .admin-bar .who #barText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} 
+  .admin-bar .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.34);color:#fff}
+  .admin-bar .btn:hover{background:rgba(255,255,255,.2)}
+
+  .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0;border-bottom:1px solid var(--line);padding-bottom:0}
+  .admin-tab{
+    appearance:none;border:0;background:none;cursor:pointer;
+    font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:600;color:var(--ink-3);
+    padding:12px 16px 13px;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;
+  }
+  .admin-tab:hover{color:var(--navy)}
+  .admin-tab.is-on{color:var(--navy);border-bottom-color:var(--gold)}
+  .admin-tab:disabled{opacity:.5;cursor:not-allowed}
+
+  .admin-panel{display:none;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:24px 24px 26px;box-shadow:var(--shadow-1)}
+  .admin-panel.is-on{display:block}
+  .admin-form{display:grid;gap:14px}
+
+  /* 로그인 전: 화면 구조는 보이되 등록은 잠금 */
+  .admin-app.is-locked .admin-panel{background:#fdfefe}
+  .admin-app.is-locked .admin-panel form{opacity:.62}
+  .admin-app.is-locked .admin-panel .admin-list-head,
+  .admin-app.is-locked .admin-panel .admin-list{opacity:.75}
+  .admin-app.is-locked .admin-bar{background:var(--navy-2)}
+  .admin-panel h3{font-size:16.5px;margin-bottom:2px}
+  .ap-note{margin:0 0 4px;font-size:13.2px;color:var(--ink-3);line-height:1.65}
+
+  /* ── 등록된 목록 ─────────────────────────────── */
+  .admin-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+  .admin-list-head h4{font-family:"Noto Serif KR",Georgia,serif;font-size:14px;font-weight:700;color:var(--navy)}
+  .admin-list-head span{font-size:12.4px;color:var(--ink-3)}
+  .admin-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+  .admin-list .is-empty{margin:0;font-size:13.4px;color:var(--ink-3);padding:14px 2px}
+  .admin-item{
+    display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--line);background:#fbfdff;
+  }
+  .admin-item .ai-thumb{flex:none;width:52px;height:52px;border-radius:9px;overflow:hidden;background:var(--blue-soft);display:grid;place-items:center;color:#7c9ab8}
+  .admin-item .ai-thumb img{width:100%;height:100%;object-fit:cover}
+  .admin-item .ai-thumb svg{width:20px;height:20px}
+  .admin-item .ai-main{min-width:0;flex:1 1 auto}
+  .admin-item .ai-main b{display:block;font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+  .admin-item .ai-main span{display:block;margin-top:3px;font-size:12.4px;color:var(--ink-3)}
+  .admin-item .ai-actions{display:flex;gap:7px;flex:none;align-items:center}
+  .admin-item .ai-actions a,.admin-item .ai-actions button{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:8px 13px;border-radius:999px;border:1px solid var(--line-2);background:#fff;
+    font:inherit;font-size:12.6px;font-weight:600;color:var(--navy);cursor:pointer;white-space:nowrap;
+  }
+  .admin-item .ai-actions a:hover{border-color:rgba(185,149,79,.6);background:#fdfbf6}
+  .admin-item .ai-actions button:hover{border-color:rgba(176,54,54,.45);color:#b03636;background:#fff7f7}
+  @media (max-width:560px){
+    .admin-login{padding:22px 18px}
+    .admin-panel{padding:20px 16px 22px}
+    .admin-item{flex-wrap:wrap}
+    .admin-item .ai-actions{width:100%;justify-content:flex-end}
+  }
