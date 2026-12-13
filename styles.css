@@ -140,7 +140,7 @@
   /* 메뉴와 패널 사이 12px 빈틈에서 마우스가 빠져나가지 않도록 */
   .nav-sub::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
   .nav-item.is-open .nav-sub{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%)}
-  .nav-sub a{display:block;padding:10px 14px;border-radius:10px;font-family:"Noto Serif KR",Georgia,serif;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap;text-align:left;transition:background-color .18s ease}
+  .nav-sub a{display:block;padding:10px 14px;border-radius:10px;font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:600;color:#2b4257;white-space:nowrap;text-align:left;transition:background-color .18s ease}
   .nav-sub a::after{display:none}
   .nav-sub a:hover{background:var(--blue-soft);color:var(--navy)}
   .nav-sub a[aria-current="page"]{background:var(--blue-soft);color:var(--navy);font-weight:600}
