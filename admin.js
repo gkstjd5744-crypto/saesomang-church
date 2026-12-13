@@ -44,7 +44,7 @@ function setMsg(el, text, kind) {
 function lockApp(locked, reason) {
   if (!els.app) return;
   els.app.classList.toggle('is-locked', locked);
-  els.app.querySelectorAll('.admin-panel input, .admin-panel textarea, .admin-panel button').forEach((el) => {
+  els.app.querySelectorAll('.admin-panel input, .admin-panel textarea, .admin-panel button:not(.cms-chip)').forEach((el) => {
     el.disabled = locked;
   });
   if (els.btnLogout) els.btnLogout.hidden = locked;
