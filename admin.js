@@ -545,6 +545,7 @@ async function init() {
 
   setBanner(true);
   if (els.help) els.help.hidden = true;
+  [els.loginEmail, els.loginPassword, els.loginSubmit].forEach((el) => { if (el) el.disabled = false; });
   lockApp(true, '로그인 중…');
   setMsg(els.msgLogin, '저장소에 연결하는 중…', 'info');
 
