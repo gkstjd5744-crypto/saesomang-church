@@ -194,6 +194,12 @@ create policy "관리자만 파일 지우기"
   to authenticated
   using (bucket_id in ('bulletins', 'album') and public.is_admin());
 
+-- 6) 스키마·테이블 기본 접근 권한 ───────────────────────────────
+grant usage on schema public to anon, authenticated;
+grant select on public.bulletins, public.notices, public.album_photos to anon, authenticated;
+grant select on public.admins to authenticated;
+grant insert, update, delete on public.bulletins, public.notices, public.album_photos to authenticated;
+
 -- ─────────────────────────────────────────────────────────────
 --  끝났습니다. 이제
 --   ① Project Settings → API 에서 Project URL · anon public 키 복사
