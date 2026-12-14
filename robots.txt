@@ -14,4 +14,4 @@ User-agent: Googlebot
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://gkstjd5744-crypto.github.io/saesomang-church/sitemap.xml
+Sitemap: http://incheonsaesomang.kr/sitemap.xml
