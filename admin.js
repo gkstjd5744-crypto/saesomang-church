@@ -44,7 +44,7 @@ function setMsg(el, text, kind) {
 function lockApp(locked, reason) {
   if (!els.app) return;
   els.app.classList.toggle('is-locked', locked);
-  els.app.querySelectorAll('.admin-panel input, .admin-panel textarea, .admin-panel button:not(.cms-chip)').forEach((el) => {
+  els.app.querySelectorAll('.admin-panel input, .admin-panel textarea, .admin-panel button').forEach((el) => {
     el.disabled = locked;
   });
   if (els.btnLogout) els.btnLogout.hidden = locked;
@@ -62,8 +62,8 @@ function setBanner(on) {
   const strong = els.banner.querySelector('strong');
   const p = els.banner.querySelector('p');
   if (on) {
-    if (strong) strong.textContent = '저장소 연결됨 (주보·소식·앨범을 바로 올릴 수 있습니다)';
-    if (p) p.textContent = 'Supabase 저장소가 연결되어 있습니다. 관리자 계정으로 로그인해 주세요.';
+    if (strong) strong.textContent = '저장소 연결됨';
+    if (p) p.textContent = '';
   } else {
     if (strong) strong.textContent = '저장소 연결 대기 중 (Supabase 연결 후 바로 업로드 가능)';
     if (p) p.textContent = '글과 사진이 저장될 무료 저장소가 아직 연결되지 않았습니다. 연결이 끝나면 이 화면에서 바로 주보·소식·앨범을 올릴 수 있습니다. 아래 ‘저장소(Supabase) 연결 방법’을 펴면 순서를 볼 수 있습니다.';
@@ -106,8 +106,8 @@ async function connect() {
   client = mod.createClient(CFG.SUPABASE_URL.trim(), CFG.SUPABASE_ANON_KEY.trim(), {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
   });
-  const { data } = await client.auth.getSession();
-  session = data ? data.session : null;
+  const { error } = await client.auth.getSession();
+  if (error) throw error;
 }
 
 /* ── 목록 렌더 ─────────────────────────────── */
@@ -451,32 +451,70 @@ async function submitAlbum(e) {
 /* ── 로그인 / 로그아웃 ─────────────────────── */
 async function doLogin(e) {
   e.preventDefault();
-  if (!client) return;
-  const email = $('loginEmail').value.trim();
-  const pw = $('loginPassword').value;
-  if (!email || !pw) return setMsg(els.msgLogin, '이메일과 비밀번호를 모두 적어 주세요.', 'err');
+  if (!client || els.loginSubmit.disabled) return;
+  const email = els.loginEmail.value.trim();
+  const password = els.loginPassword.value;
+  if (!email || !password) return setMsg(els.msgLogin, '이메일과 비밀번호를 모두 적어 주세요.', 'err');
 
-  els.loginSubmit.classList.add('is-busy');
+  els.loginSubmit.disabled = true;
   setMsg(els.msgLogin, '로그인하는 중…', 'info');
-  const { data, error } = await client.auth.signInWithPassword({ email: email, password: pw });
-  els.loginSubmit.classList.remove('is-busy');
-
-  if (error) return setMsg(els.msgLogin, describeError(error), 'err');
-
-  session = data.session;
-  setMsg(els.msgLogin, '', '');
-  els.loginPassword.value = '';
-  applySession();
-  await loadAll();
-  await loadCmsValues();
+  try {
+    // 실제 로그인과 세션 복원 모두 아래의 관리자 명단 확인을 거칩니다.
+    const { error } = await client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+  } catch (err) {
+    setMsg(els.msgLogin, describeError(err), 'err');
+    els.loginSubmit.disabled = false;
+  } finally {
+    els.loginPassword.value = '';
+  }
 }
 
 async function doLogout() {
-  if (!client) return;
-  await client.auth.signOut();
+  const { error } = await client.auth.signOut({ scope: 'local' });
+  if (error) {
+    els.barText.textContent = '로그아웃하지 못했습니다. 다시 시도해 주세요.';
+    return;
+  }
+  setMsg(els.msgLogin, '로그아웃했습니다.', 'ok');
+}
+
+// 다른 탭에서 로그인하거나 로그아웃하면 진행 중인 이전 권한 확인은 무시합니다.
+let sessionVersion = 0;
+async function syncSession(next) {
+  const version = ++sessionVersion;
+  if (session?.user && session.user.id === next?.user?.id && session.user.email === next.user.email) {
+    session = next;
+    return;
+  }
   session = null;
   applySession();
-  setMsg(els.msgLogin, '로그아웃했습니다.', 'ok');
+  if (!next?.user) {
+    els.loginSubmit.disabled = false;
+    return;
+  }
+
+  els.loginSubmit.disabled = true;
+  setMsg(els.msgLogin, '관리자 권한을 확인하는 중…', 'info');
+  try {
+    const { data, error } = await client.from('admins').select('email')
+      .eq('email', next.user.email).maybeSingle();
+    if (version !== sessionVersion) return;
+    if (error) throw error;
+    if (!data) {
+      setMsg(els.msgLogin, '관리자 명단에 등록되지 않은 계정입니다.', 'err');
+      await client.auth.signOut({ scope: 'local' });
+      return;
+    }
+    session = next;
+    setMsg(els.msgLogin, '', '');
+    applySession();
+    await Promise.all([loadAll(), loadCmsValues()]);
+  } catch (err) {
+    if (version === sessionVersion) setMsg(els.msgLogin, describeError(err), 'err');
+  } finally {
+    if (version === sessionVersion) els.loginSubmit.disabled = false;
+  }
 }
 
 function applySession() {
@@ -484,7 +522,7 @@ function applySession() {
   if (els.loginCard) els.loginCard.hidden = loggedIn;
   lockApp(!loggedIn, CONFIGURED ? '로그인하면 등록할 수 있습니다.' : '저장소 연결 후 사용할 수 있습니다.');
   if (!loggedIn && CMS_GROUPS.length) {
-    showCmsAlert('info', '로그인하면 이 화면에서 이 메뉴의 글을 고칠 수 있습니다. 위쪽 관리자 로그인에서 이메일·비밀번호로 로그인해 주세요.');
+    showCmsAlert('info', '위에서 로그인하면 선택한 메뉴의 내용을 수정할 수 있습니다.');
   }
 }
 
@@ -497,6 +535,7 @@ function setupTabs() {
   const activate = (key) => {
     tabs.forEach((t) => {
       const on = t.dataset.tab === key;
+      t.tabIndex = on ? 0 : -1;
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
@@ -505,6 +544,7 @@ function setupTabs() {
     });
   };
   activateTab = activate;
+  activate('bulletin');
   tabs.forEach((t) => t.addEventListener('click', () => activate(t.dataset.tab)));
   tabs.forEach((t, i) => {
     t.addEventListener('keydown', (e) => {
@@ -520,7 +560,7 @@ function setupTabs() {
 /* ── 모든 메뉴 수정 (site_contents) ─────────── */
 const CMS_GROUPS = (window.SAESOMANG_CMS && Array.isArray(window.SAESOMANG_CMS.groups)) ? window.SAESOMANG_CMS.groups : [];
 const CMS_PATCH_FILE = 'docs/supabase-cms-patch.sql';
-const cmsState = { saved: new Map(), inputs: new Map(), active: 'all', tableReady: false, loaded: false };
+const cmsState = { saved: new Map(), inputs: new Map(), active: 'about', tableReady: false, loaded: false };
 const cmsPhotos = new Map();
 
 function cmsNorm(v) {
@@ -592,16 +632,15 @@ function setPhotoPreview(key) {
   const st = cmsPhotos.get(key);
   if (!st) return;
   const savedUrl = cmsState.saved.get(key) || '';
-  let url = '';
-  if (st.file) url = URL.createObjectURL(st.file);
-  else if (!st.remove && savedUrl) url = savedUrl;
-  if (url) {
-    st.img.src = url;
-    st.prev.hidden = false;
-  } else {
-    st.img.removeAttribute('src');
-    st.prev.hidden = true;
-  }
+  if (st.previewUrl) URL.revokeObjectURL(st.previewUrl);
+  st.previewUrl = st.file ? URL.createObjectURL(st.file) : '';
+  const fallback = 'assets/pastor.jpg';
+  st.img.onerror = () => {
+    st.img.onerror = null;
+    st.img.src = fallback;
+  };
+  st.img.src = st.previewUrl || (!st.remove && savedUrl) || fallback;
+  st.prev.hidden = false;
   st.removeBtn.hidden = !(st.file || (!st.remove && savedUrl));
   st.wrap.classList.toggle('is-changed', Boolean(st.file || st.remove));
 }
@@ -625,7 +664,7 @@ function buildCmsPhotoField(group, field) {
   input.setAttribute('aria-label', group.label + ' · ' + field.label);
 
   const actions = cmsEl('div', 'cms-photo-actions');
-  actions.appendChild(cmsEl('span', 'cf-hint', 'JPG·PNG 사진 한 장, 20MB까지. 사진을 넣으면 아치 안의 교단 마크·이름 대신 사진이 꽉 차게 보이고, 아래 이름 줄은 그대로 남습니다.'));
+  actions.appendChild(cmsEl('span', 'cf-hint', 'JPG·PNG 사진 한 장, 20MB까지. 새 사진은 아치 안에 표시됩니다. 사진을 빼면 기본 프로필로 돌아갑니다.'));
   const removeBtn = cmsEl('button', 'btn btn-sm', '사진 빼기');
   removeBtn.type = 'button';
   removeBtn.hidden = true;
@@ -636,6 +675,7 @@ function buildCmsPhotoField(group, field) {
 
   cmsPhotos.set(field.key, { input, prev, img, removeBtn, file: null, remove: false, wrap });
 
+  setPhotoPreview(field.key);
   input.addEventListener('change', () => {
     const st = cmsPhotos.get(field.key);
     st.file = input.files && input.files[0] ? input.files[0] : null;
@@ -713,30 +753,16 @@ function renderCms() {
   filters.textContent = '';
   host.textContent = '';
 
-  const chip = (id, label) => {
-    const b = cmsEl('button', 'cms-chip', label);
-    b.type = 'button';
-    b.dataset.filter = id;
-    b.setAttribute('aria-pressed', 'false');
-    const count = cmsEl('span', 'cf-count', '');
-    count.hidden = true;
-    b.appendChild(count);
-    b.addEventListener('click', () => setCmsFilter(id));
-    filters.appendChild(b);
-  };
-  chip('all', '전체');
-  CMS_GROUPS.forEach((g) => chip(g.id, g.label));
+  filters.add(new Option('전체', 'all'));
+  CMS_GROUPS.forEach((group) => filters.add(new Option(group.label, group.id)));
+  filters.addEventListener('change', () => setCmsFilter(filters.value));
   CMS_GROUPS.forEach((g) => host.appendChild(buildCmsGroup(g)));
   setCmsFilter(cmsState.active);
 }
 
 function setCmsFilter(id) {
   cmsState.active = id;
-  document.querySelectorAll('.cms-chip').forEach((c) => {
-    const on = c.dataset.filter === id;
-    c.classList.toggle('is-on', on);
-    c.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
+  $('cmsFilters').value = id;
   document.querySelectorAll('.cms-group').forEach((g) => {
     g.hidden = !(id === 'all' || g.dataset.group === id);
   });
@@ -760,11 +786,9 @@ function groupChangedCount(gid) {
 
 function syncGroupDirty(gid) {
   const n = groupChangedCount(gid);
-  const badge = document.querySelector('.cms-chip[data-filter="' + gid + '"] .cf-count');
-  if (badge) {
-    badge.textContent = n ? n + '곳' : '';
-    badge.hidden = !n;
-  }
+  const option = Array.from($('cmsFilters').options).find((item) => item.value === gid);
+  const group = CMS_GROUPS.find((item) => item.id === gid);
+  if (option && group) option.text = group.label + (n ? ' (' + n + ')' : '');
 }
 
 function applySavedToInputs() {
@@ -944,18 +968,10 @@ async function resetCmsGroup(gid) {
 }
 
 function setupCmsNav() {
-  const go = $('btnGoPages');
-  const openPages = () => {
-    activateTab('pages');
-    const panel = $('panel-pages');
-    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-  if (go) go.addEventListener('click', openPages);
-
   const page = new URLSearchParams(window.location.search).get('page');
   if (page && CMS_GROUPS.some((g) => g.id === page)) {
     setCmsFilter(page);
-    openPages();
+    activateTab('pages');
   }
 }
 
@@ -979,10 +995,11 @@ async function init() {
   renderCms();
   setupCmsNav();
   initDates();
+  lockApp(true, '로그인한 뒤 등록할 수 있습니다.');
 
   /* 암호화되지 않은 http 주소에서는 비밀번호 입력 전에 알려 준다 */
   const httpWarn = $('httpWarn');
-  if (httpWarn && window.location.protocol === 'http:') httpWarn.hidden = false;
+  if (httpWarn && !window.isSecureContext) httpWarn.hidden = false;
 
   els.forms.bulletin.addEventListener('submit', submitBulletin);
   els.forms.notice.addEventListener('submit', submitNotice);
@@ -998,14 +1015,15 @@ async function init() {
     return;
   }
 
-  setBanner(true);
+  els.banner.hidden = true;
   if (els.help) els.help.hidden = true;
-  [els.loginEmail, els.loginPassword, els.loginSubmit].forEach((el) => { if (el) el.disabled = false; });
   lockApp(true, '로그인 중…');
   setMsg(els.msgLogin, '저장소에 연결하는 중…', 'info');
 
   try {
     await connect();
+    setBanner(true);
+    els.banner.hidden = false;
   } catch (err) {
     setMsg(els.msgLogin, '저장소에 연결하지 못했습니다. supabase-config.js 의 Project URL·anon key 를 확인해 주세요.', 'err');
     lockApp(true, '저장소 연결을 확인해 주세요.');
@@ -1013,21 +1031,13 @@ async function init() {
   }
 
   setMsg(els.msgLogin, '', '');
-  applySession();
-
+  els.loginEmail.disabled = false;
+  els.loginPassword.disabled = false;
   els.btnLogout.addEventListener('click', doLogout);
 
-  if (session && session.user) {
-    await loadAll();
-    await loadCmsValues();
-  }
-
-  client.auth.onAuthStateChange((event, s) => {
-    session = s;
-    setTimeout(() => {
-      applySession();
-      if (s && s.user) loadCmsValues();
-    }, 0);
+  // Supabase는 구독 직후 INITIAL_SESSION으로 기존 로그인 상태를 알립니다.
+  client.auth.onAuthStateChange((_event, next) => {
+    setTimeout(() => syncSession(next), 0);
   });
 }
 

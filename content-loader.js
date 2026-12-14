@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────────────
    새소망교회 — 저장소(Supabase)에서 글 불러오기
    · data-cms="page.field" 가 붙은 요소에 site_contents 의 저장값을 넣습니다.
-   · 주보(bulletin.html) · 교회앨범(album.html) 목록도 함께 불러옵니다.
+   · 주보, 교회앨범, 교회 소식 목록은 날짜순으로 표시합니다.
    · 저장소가 연결되지 않았거나 표가 없거나 값이 비면 HTML에 적힌 기본 글이
      그대로 보입니다. (오류가 나도 화면은 절대 비우지 않습니다)
    ────────────────────────────────────────────────────────────── */
@@ -12,6 +12,11 @@ const CONFIGURED = Boolean((CFG.SUPABASE_URL || '').trim() && (CFG.SUPABASE_ANON
 
 if (CONFIGURED) {
   boot().catch((err) => {
+    const errorBox = document.querySelector('.feed-error');
+    if (errorBox) {
+      errorBox.hidden = false;
+      document.querySelector('.empty').hidden = true;
+    }
     console.warn('[새소망교회] 저장소에서 내용을 불러오지 못했습니다.', err);
   });
 }
@@ -21,10 +26,9 @@ async function boot() {
   const sb = createClient(CFG.SUPABASE_URL.trim(), CFG.SUPABASE_ANON_KEY.trim(), {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
-  await applyContents(sb);
-  const kind = document.body.dataset.feed;
-  if (kind === 'bulletin') await loadBulletins(sb);
-  else if (kind === 'album') await loadPhotos(sb);
+  const feeds = { bulletin: loadBulletins, album: loadPhotos, news: loadNotices };
+  const loadFeed = feeds[document.body.dataset.feed];
+  await Promise.all([applyContents(sb), loadFeed?.(sb)]);
 }
 
 /* ── 페이지 글 갈아 끼우기 ─────────────────── */
@@ -87,25 +91,20 @@ async function applyContents(sb) {
   nodes.forEach((el) => {
     const value = saved.get(el.getAttribute('data-cms'));
     if (value === undefined || !String(value).trim()) return;
+    if (el.hasAttribute('data-optional')) el.hidden = false;
     if (el.hasAttribute('data-cms-list')) renderList(el, value);
     else renderRich(el, value);
   });
   photoBoxes.forEach((box) => applyPhoto(box, saved.get(box.getAttribute('data-cms-photo'))));
 }
 
-/* 사진 칸 — 값이 있으면 사진을 채우고, 없으면 원래 디자인(교단 마크·이름)을 그대로 둡니다 */
+// 저장된 사진이 없거나 주소가 만료되면 기본 프로필을 유지합니다.
 function applyPhoto(box, url) {
   const img = box.querySelector('img');
-  if (!img) return;
-  if (url && String(url).trim()) {
-    img.src = String(url).trim();
-    img.hidden = false;
-    box.classList.add('has-photo');
-  } else {
-    img.removeAttribute('src');
-    img.hidden = true;
-    box.classList.remove('has-photo');
-  }
+  if (!img || !url || !url.trim()) return;
+  const fallback = img.src;
+  img.addEventListener('error', () => { img.src = fallback; }, { once: true });
+  img.src = url.trim();
 }
 
 function publicUrl(sb, bucket, path) {
@@ -116,23 +115,7 @@ function publicUrl(sb, bucket, path) {
 
 function formatDate(value) {
   if (!value) return '';
-  return String(value).slice(0, 10).replace(/-/g, '.');
-}
-
-function arrowIcon() {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('class', 'bf-arrow');
-  svg.setAttribute('viewBox', '0 0 16 16');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M6 3.5 10.5 8 6 12.5');
-  path.setAttribute('stroke', 'currentColor');
-  path.setAttribute('stroke-width', '1.6');
-  path.setAttribute('stroke-linecap', 'round');
-  path.setAttribute('stroke-linejoin', 'round');
-  svg.appendChild(path);
-  return svg;
+  return String(value).slice(0, 10).replace(/-/g, '. ') + '.';
 }
 
 async function loadBulletins(sb) {
@@ -149,12 +132,13 @@ async function loadBulletins(sb) {
   feed.textContent = '';
   data.forEach((row) => {
     const url = publicUrl(sb, 'bulletins', row.file_path);
+    if (!url) return;
     const li = document.createElement('li');
     li.className = 'bf-item';
 
     const a = document.createElement('a');
     a.className = 'bf-link';
-    a.href = url || '#';
+    a.href = url;
     a.target = '_blank';
     a.rel = 'noopener';
 
@@ -168,13 +152,15 @@ async function loadBulletins(sb) {
 
     const kind = document.createElement('span');
     kind.className = 'bf-kind';
-    kind.textContent = row.file_type === 'pdf' ? 'PDF' : '이미지';
+    const extension = row.file_path.match(/\.(jpe?g|png|webp|gif|pdf)$/i);
+    kind.textContent = row.file_type === 'pdf' ? 'PDF' : (extension?.[1].toUpperCase() || '이미지');
 
-    a.append(date, title, kind, arrowIcon());
+    a.append(date, title, kind);
     li.appendChild(a);
     feed.appendChild(li);
   });
 
+  if (!feed.childElementCount) return;
   feed.hidden = false;
   const empty = document.querySelector('.bulletin-empty');
   if (empty) empty.hidden = true;
@@ -194,11 +180,12 @@ async function loadPhotos(sb) {
   feed.textContent = '';
   data.forEach((row) => {
     const url = publicUrl(sb, 'album', row.file_path);
+    if (!url) return;
     const fig = document.createElement('figure');
     fig.className = 'album-item';
 
     const a = document.createElement('a');
-    a.href = url || '#';
+    a.href = url;
     a.target = '_blank';
     a.rel = 'noopener';
 
@@ -220,7 +207,39 @@ async function loadPhotos(sb) {
     feed.appendChild(fig);
   });
 
+  if (!feed.childElementCount) return;
   feed.hidden = false;
   const empty = document.querySelector('.album-empty');
   if (empty) empty.hidden = true;
+}
+
+// 공지 본문은 HTML로 해석하지 않고 줄바꿈만 유지합니다.
+async function loadNotices(sb) {
+  const feed = document.getElementById('newsFeed');
+  if (!feed) return;
+  const { data, error } = await sb.from('notices')
+    .select('notice_date,title,body')
+    .order('notice_date', { ascending: false })
+    .limit(50);
+  if (error) throw error;
+  if (!data?.length) return;
+
+  const articles = data.map((row, index) => {
+    const item = document.createElement('details');
+    const summary = document.createElement('summary');
+    const date = document.createElement('time');
+    const title = document.createElement('span');
+    const body = document.createElement('p');
+    item.open = index === 0;
+    date.dateTime = row.notice_date;
+    date.textContent = formatDate(row.notice_date);
+    title.textContent = row.title;
+    body.textContent = row.body;
+    summary.append(date, title);
+    item.append(summary, body);
+    return item;
+  });
+  feed.replaceChildren(...articles);
+  feed.hidden = false;
+  document.querySelector('.news-empty').hidden = true;
 }

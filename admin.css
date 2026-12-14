@@ -1,250 +1,84 @@
-/* ──────────────────────────────────────────────────────────────
-   새소망교회 — 관리자 페이지 전용 스타일 (admin.html 에서만 불러옵니다)
-   색·글꼴은 styles.css 의 값(--navy, --gold, Noto Serif KR)을 그대로 씁니다.
-   ────────────────────────────────────────────────────────────── */
-
-  body.admin{background:#fff}
-  body.admin [hidden]{display:none !important}
-
-  .admin-wrap{width:min(880px,calc(100% - 48px));margin-inline:auto}
-  @media (max-width:560px){ .admin-wrap{width:calc(100% - 36px)} }
-
-  /* ── 저장소 연결 상태 배너 ───────────────────── */
-  .store-banner{
-    display:flex;gap:14px;align-items:flex-start;
-    padding:18px 20px;border-radius:16px;
-    border:1px solid rgba(185,149,79,.38);
-    background:linear-gradient(180deg,#fdf9ee,#fbf3e1);
-    color:#5c4720;font-size:14px;line-height:1.66;
-  }
-  .store-banner .sb-ic{
-    flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-    background:#fff;border:1px solid rgba(185,149,79,.35);color:#a5802f;
-  }
-  .store-banner .sb-ic svg{width:18px;height:18px}
-  .store-banner strong{display:block;font-family:"Noto Serif KR",Georgia,serif;font-size:15.5px;font-weight:700;color:#4a3716;margin-bottom:3px;line-height:1.5}
-  .store-banner p{margin:0}
-  .store-banner.is-on{border-color:rgba(29,122,76,.32);background:linear-gradient(180deg,#f2faf5,#eaf7ef);color:#1d5e3f}
-  .store-banner.is-on .sb-ic{background:#fff;border-color:rgba(29,122,76,.3);color:#1d7a4c}
-  .store-banner.is-on strong{color:#155237}
-
-  /* ── 안내 상자 ───────────────────────────────── */
-  .admin-help{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-1);overflow:hidden}
-  .admin-help summary{
-    list-style:none;cursor:pointer;padding:15px 18px;font-family:"Noto Serif KR",Georgia,serif;
-    font-size:14.5px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:8px;
-  }
-  .admin-help summary::-webkit-details-marker{display:none}
-  .admin-help summary::after{content:"";width:7px;height:7px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
-  .admin-help[open] summary::after{transform:rotate(-135deg)}
-  .admin-help .ah-body{padding:0 20px 18px;font-size:13.8px;line-height:1.8;color:var(--ink-2)}
-  .admin-help ol{margin:0;padding-left:20px;list-style:decimal}
-  .admin-help ol li{margin:6px 0}
-  .admin-help code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.6px;background:var(--blue-soft);color:#173e63;padding:2px 6px;border-radius:6px;word-break:break-all}
-
-  /* ── 로그인 카드 ─────────────────────────────── */
-  .admin-login{
-    margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;
-    box-shadow:var(--shadow-1);padding:26px 26px 24px;
-  }
-  /* http(비암호화) 주소 안내 */
-  .admin-http-warn{
-    display:flex;gap:9px;align-items:flex-start;margin:0 0 18px;padding:12px 14px;border-radius:11px;
-    background:#fff8ee;border:1px solid rgba(185,149,79,.4);color:#7a5a22;
-    font-size:12.9px;line-height:1.62;
-  }
-  .admin-http-warn svg{width:15px;height:15px;flex:none;margin-top:2px;color:#a5802f}
-  .admin-http-warn b{font-weight:700}
-  body.admin .admin-http-warn[hidden]{display:none !important}
-
-  .al-head h2{font-size:20px}
-  .al-head p{margin-top:7px;font-size:13.8px;color:var(--ink-3);line-height:1.7}
-  .admin-login form{margin-top:20px;display:grid;gap:14px}
-
-  /* ── 폼 공통 ─────────────────────────────────── */
-  .af-row{display:flex;gap:14px;flex-wrap:wrap}
-  .af-field{display:grid;gap:7px;min-width:0}
-  .af-field > span{font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--ink-2)}
-  .af-grow{flex:1 1 220px}
-  .af-field input[type="text"],.af-field input[type="email"],.af-field input[type="password"],
-  .af-field input[type="date"],.af-field textarea{
-    width:100%;min-width:0;padding:12px 14px;border-radius:11px;border:1px solid var(--line-2);
-    background:#fff;color:var(--ink);font:inherit;font-size:14.5px;line-height:1.5;
-    transition:border-color .18s, box-shadow .18s;
-  }
-  .af-field textarea{min-height:120px;resize:vertical}
-  .af-field input:focus,.af-field textarea:focus{outline:none;border-color:rgba(42,116,200,.7);box-shadow:0 0 0 3px rgba(42,116,200,.12)}
-  .af-field input:disabled,.af-field textarea:disabled{background:#f6f8fb;color:var(--ink-3);cursor:not-allowed}
-  .af-field input[type="file"]{
-    width:100%;padding:11px 12px;border-radius:11px;border:1px dashed var(--line-2);
-    background:var(--mist);font-size:13.5px;color:var(--ink-2);cursor:pointer;
-  }
-  .af-field input[type="file"]::file-selector-button{
-    margin-right:10px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-2);
-    background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:600;cursor:pointer;
-  }
-  .af-hint{margin:0;font-size:12.6px;color:var(--ink-3)}
-  .af-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:2px}
-  .af-actions .btn{padding:12px 26px}
-  .admin-msg{margin:0;font-size:13.6px;line-height:1.55;min-height:1.2em;color:var(--ink-3)}
-  .admin-msg.is-err{color:#b03636}
-  .admin-msg.is-ok{color:#1d7a4c}
-  .admin-msg.is-info{color:var(--ink-2)}
-
-  .btn-sm{padding:9px 16px !important;font-size:13px !important;border-radius:999px}
-  .btn.is-busy{opacity:.62;pointer-events:none}
-  .btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
-
-  /* ── 로그인 후 관리 화면 ─────────────────────── */
-  .admin-app{margin-top:22px}
-  .admin-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-    padding:14px 18px;border-radius:14px;background:var(--navy);color:#fff;
-  }
-  .admin-bar .who{display:flex;align-items:center;gap:9px;font-size:13.6px;color:rgba(255,255,255,.92);min-width:0}
-  .admin-bar .who .dot{width:7px;height:7px;border-radius:50%;background:#5fc98b;flex:none}
-  .admin-bar .who b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .admin-bar .who #barText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} 
-  .admin-bar .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.34);color:#fff}
-  .admin-bar .btn:hover{background:rgba(255,255,255,.2)}
-
-  .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0;border-bottom:1px solid var(--line);padding-bottom:0}
-  .admin-tab{
-    appearance:none;border:0;background:none;cursor:pointer;
-    font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:600;color:var(--ink-3);
-    padding:12px 16px 13px;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;
-  }
-  .admin-tab:hover{color:var(--navy)}
-  .admin-tab.is-on{color:var(--navy);border-bottom-color:var(--gold)}
-  .admin-tab:disabled{opacity:.5;cursor:not-allowed}
-
-  .admin-panel{display:none;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:24px 24px 26px;box-shadow:var(--shadow-1)}
-  .admin-panel.is-on{display:block}
-  .admin-form{display:grid;gap:14px}
-
-  /* 로그인 전: 화면 구조는 보이되 등록은 잠금 */
-  .admin-app.is-locked .admin-panel{background:#fdfefe}
-  .admin-app.is-locked .admin-panel form{opacity:.62}
-  .admin-app.is-locked .admin-panel .admin-list-head,
-  .admin-app.is-locked .admin-panel .admin-list{opacity:.75}
-  .admin-app.is-locked .admin-bar{background:var(--navy-2)}
-  .admin-panel h3{font-size:16.5px;margin-bottom:2px}
-  .ap-note{margin:0 0 4px;font-size:13.2px;color:var(--ink-3);line-height:1.65}
-
-  /* ── 등록된 목록 ─────────────────────────────── */
-  .admin-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
-  .admin-list-head h4{font-family:"Noto Serif KR",Georgia,serif;font-size:14px;font-weight:700;color:var(--navy)}
-  .admin-list-head span{font-size:12.4px;color:var(--ink-3)}
-  .admin-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}
-  .admin-list .is-empty{margin:0;font-size:13.4px;color:var(--ink-3);padding:14px 2px}
-  .admin-item{
-    display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;
-    border:1px solid var(--line);background:#fbfdff;
-  }
-  .admin-item .ai-thumb{flex:none;width:52px;height:52px;border-radius:9px;overflow:hidden;background:var(--blue-soft);display:grid;place-items:center;color:#7c9ab8}
-  .admin-item .ai-thumb img{width:100%;height:100%;object-fit:cover}
-  .admin-item .ai-thumb svg{width:20px;height:20px}
-  .admin-item .ai-main{min-width:0;flex:1 1 auto}
-  .admin-item .ai-main b{display:block;font-family:"Noto Serif KR",Georgia,serif;font-size:14.5px;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
-  .admin-item .ai-main span{display:block;margin-top:3px;font-size:12.4px;color:var(--ink-3)}
-  .admin-item .ai-actions{display:flex;gap:7px;flex:none;align-items:center}
-  .admin-item .ai-actions a,.admin-item .ai-actions button{
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:8px 13px;border-radius:999px;border:1px solid var(--line-2);background:#fff;
-    font:inherit;font-size:12.6px;font-weight:600;color:var(--navy);cursor:pointer;white-space:nowrap;
-  }
-  .admin-item .ai-actions a:hover{border-color:rgba(185,149,79,.6);background:#fdfbf6}
-  .admin-item .ai-actions button:hover{border-color:rgba(176,54,54,.45);color:#b03636;background:#fff7f7}
-  @media (max-width:560px){
-    .admin-login{padding:22px 18px}
-    .admin-panel{padding:20px 16px 22px}
-    .admin-item{flex-wrap:wrap}
-    .admin-item .ai-actions{width:100%;justify-content:flex-end}
-  }
-
-  /* ── 모든 메뉴 수정(페이지 수정) ─────────────── */
-  .cms-launch{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    margin-top:14px;padding:15px 18px;border-radius:14px;
-    border:1px solid rgba(185,149,79,.4);background:linear-gradient(180deg,#fdf9ee,#fbf3e1);
-  }
-  .cms-launch .cl-text b{display:block;font-family:"Noto Serif KR",Georgia,serif;font-size:15px;font-weight:700;color:#4a3716}
-  .cms-launch .cl-text p{margin:4px 0 0;font-size:12.9px;line-height:1.62;color:#6b5529}
-  .cms-launch .btn{flex:none}
-
-  .cms-alert{margin:14px 0 0;padding:13px 16px;border-radius:12px;border:1px solid var(--line-2);background:var(--mist);font-size:13px;line-height:1.66;color:var(--ink-2)}
-  .cms-alert p{margin:0}
-  .cms-alert.is-ok{border-color:rgba(29,122,76,.28);background:#f2faf5;color:#1d5e3f}
-  .cms-alert.is-warn{border-color:rgba(185,149,79,.42);background:#fff9ee;color:#7a5a22}
-  .cms-alert.is-err{border-color:rgba(176,54,54,.3);background:#fff7f7;color:#8f2c2c}
-  .cms-alert .cms-link{display:inline-block;margin-top:8px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
-
-  .cms-filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 0}
-  .cms-chip{
-    appearance:none;cursor:pointer;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
-    border-radius:999px;padding:8px 14px;font:inherit;font-size:12.9px;font-weight:600;
-    display:inline-flex;align-items:center;gap:6px;
-    transition:border-color .16s,background .16s,color .16s;
-  }
-  .cms-chip:hover{border-color:rgba(185,149,79,.55);color:var(--navy)}
-  .cms-chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
-  .cms-chip .cf-count{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#8a6b2c;background:rgba(185,149,79,.14);border-radius:999px;padding:2px 7px}
-  .cms-chip.is-on .cf-count{background:rgba(255,255,255,.18);color:#f4e6c8}
-
-  .cms-group{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px 18px 16px;box-shadow:var(--shadow-1)}
-  .cms-group[hidden]{display:none}
-  .cms-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .cms-group-head h4{font-family:"Noto Serif KR",Georgia,serif;font-size:16px;font-weight:700;color:var(--navy)}
-  .cms-group-head .cms-view{font-size:12.4px;font-weight:600;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-  .cms-group-head .cms-view:hover{color:var(--gold)}
-  .cms-group-note{margin:6px 0 0;font-size:12.8px;line-height:1.62;color:var(--ink-3)}
-
-  .cms-sec{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;overflow:hidden}
-  .cms-sec summary{
-    list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:8px;
-    font-family:"Noto Serif KR",Georgia,serif;font-size:13.6px;font-weight:600;color:var(--navy);
-  }
-  .cms-sec summary::-webkit-details-marker{display:none}
-  .cms-sec summary::after{content:"";width:7px;height:7px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
-  .cms-sec[open] summary::after{transform:rotate(-135deg)}
-  .cms-sec[open] summary{border-bottom:1px solid var(--line)}
-
-  .cms-fields{display:grid;gap:13px;padding:16px}
-  .cms-field{display:grid;gap:6px;min-width:0}
-  .cms-field .cf-label{font-size:12.4px;font-weight:600;color:var(--ink-2)}
-  .cms-field .cf-hint{font-size:11.8px;color:var(--ink-3)}
-  .cms-field.is-changed .cf-label{color:#8a6b2c}
-  .cms-field.is-changed .cf-label::after{content:" · 고침";font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--gold)}
-  .cms-input{
-    width:100%;min-width:0;padding:11px 13px;border-radius:10px;border:1px solid var(--line-2);
-    background:#fff;color:var(--ink);font:inherit;font-size:14.2px;line-height:1.6;
-    transition:border-color .18s, box-shadow .18s;
-  }
-  .cms-field textarea.cms-input{min-height:64px;resize:vertical}
-  .cms-input:focus{outline:none;border-color:rgba(42,116,200,.7);box-shadow:0 0 0 3px rgba(42,116,200,.12)}
-  .cms-input:disabled{background:#f6f8fb;color:var(--ink-3);cursor:not-allowed}
-
-  .cms-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-  .cms-actions .admin-msg{flex:1 1 220px}
-
-  /* 사진 항목 */
-  .cms-field-photo{gap:8px}
-  .cms-photo{display:grid;gap:10px;justify-items:start}
-  .cms-photo-prev{width:132px;aspect-ratio:3/3.5;border-radius:999px 999px 16px 16px;overflow:hidden;border:1px solid var(--line-2);background:var(--mist);box-shadow:0 18px 34px -26px rgba(9,30,52,.7)}
-  .cms-photo-prev[hidden]{display:none}
-  .cms-photo-prev img{width:100%;height:100%;object-fit:cover;display:block}
-  .cms-file{
-    width:100%;padding:11px 12px;border-radius:10px;border:1px dashed var(--line-2);
-    background:var(--mist);font-size:13.5px;color:var(--ink-2);cursor:pointer;
-  }
-  .cms-file::file-selector-button{
-    margin-right:10px;padding:7px 12px;border-radius:8px;border:1px solid var(--line-2);
-    background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:600;cursor:pointer;
-  }
-  .cms-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .cms-photo-actions .cf-hint{flex:1 1 200px}
-  @media (max-width:560px){
-    .cms-launch{padding:14px}
-    .cms-group{padding:16px 14px}
-    .cms-actions .btn{flex:1 1 auto}
-  }
+.admin-wrap { max-width: 880px; padding: 58px 0 72px; }
+.admin-wrap h1 { font-size: 36px; margin-bottom: 32px; }
+.admin-wrap h2 { font-size: 21px; }
+.admin-wrap h3 { font-size: 23px; }
+.admin-wrap h4 { font-size: 17px; }
+.admin-wrap .btn-sm { min-width: 80px; min-height: 40px; font-size: 14px; }
+.store-banner { color: var(--slate); padding: 16px 20px; background: var(--mist); border-left: 3px solid var(--blue); font-size: 14px; margin: 0 0 20px; }
+.store-banner.is-on { background: none; border: 0; padding: 0; font-size: 13px; }
+.store-banner.is-on strong { font-weight: 500; }
+.store-banner.is-on strong::before { content: ""; display: inline-block; margin-right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.sb-ic { display: none; }
+.admin-help { padding-bottom: 24px; font-size: 14px; }
+.admin-help summary, .cms-sec summary { cursor: pointer; font-weight: 600; }
+.admin-help summary::after, .cms-sec summary::after { content: "+"; float: right; }
+.admin-help[open] summary::after, .cms-sec[open] summary::after { content: "−"; }
+.ah-body { margin-top: 12px; color: var(--slate); }
+.admin-help a, .cms-view, .cms-link { text-decoration: underline; text-underline-offset: 3px; }
+.admin-login { background: var(--mist); border-radius: 10px; padding: 26px 30px 32px; }
+.al-head p, .ap-note { margin-top: 10px; font-size: 15px; color: var(--slate); }
+.admin-http-warn, .cms-alert { font-size: 14px; padding: 12px 16px; border-left: 3px solid var(--ink); margin: 0 0 18px; background: white; }
+.admin-http-warn svg { vertical-align: middle; }
+#loginForm, .af-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 118px; gap: 16px; align-items: end; }
+#loginForm { margin-top: 21px; }
+#loginForm > .af-actions { display: contents; }
+#loginForm .btn { min-width: 0; }
+#msgLogin { grid-column: 1/-1; }
+.af-field, .cms-field { display: grid; min-width: 0; gap: 8px; align-content: start; font-size: 14px; font-weight: 600; }
+.admin-wrap :is(input,select,textarea) { width: 100%; min-width: 0; min-height: 50px; background: var(--paper); border: 1px solid #ced6da; border-radius: 7px; padding: 11px 14px; font-size: 16px; font-weight: 400; line-height: 1.55; }
+.admin-wrap textarea { min-height: 120px; resize: vertical; }
+.admin-wrap input[type="file"] { padding: 8px; font-size: 14px; }
+.admin-wrap input::file-selector-button { font: inherit; font-weight: 600; border: 0; padding: 8px 14px; border-radius: 6px; margin-right: 14px; background: var(--mist); color: var(--ink); cursor: pointer; }
+.admin-wrap :is(input,textarea):disabled { opacity: 1; color: var(--slate); }
+.admin-bar, .admin-item, .admin-list-head, .cms-group-head, .cms-actions, .af-actions, .cms-photo { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.admin-bar { padding-block: 12px; font-size: 14px; }
+.is-locked .admin-bar { display: none; }
+.admin-tabs { display: flex; margin-top: 43px; border-bottom: 1px solid var(--line); }
+.admin-tab { min-width: 130px; padding: 14px 20px; margin-bottom: -1px; color: var(--slate); font-size: 17px; font-weight: 500; border-bottom: 3px solid transparent; }
+.admin-tab:hover, .admin-tab.is-on { color: var(--ink); }
+.admin-tab.is-on { font-weight: 700; border-color: var(--blue); }
+.admin-panel { display: none; padding-top: 36px; }
+.admin-panel.is-on { display: block; }
+.admin-form, .cms-fields { margin-top: 22px; display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; }
+.af-row { grid-template-columns: 198px minmax(0,1fr); gap: 20px; }
+.af-actions, .cms-actions { flex-wrap: wrap; justify-content: flex-start; }
+.af-hint, .cf-hint, .cms-group-note, .admin-msg { font-weight: 400; font-size: 14px; color: var(--slate); }
+.af-hint { margin-top: -14px; }
+.admin-msg:empty, .cms-group-note:empty { display: none; }
+.is-err, .ai-actions button { color: #a42e31; }
+.is-ok { color: #20614a; }
+.admin-list-head { border-top: 1px solid var(--line); margin-top: 52px; padding-block: 24px; }
+.admin-item, .is-empty { padding-block: 14px; border-bottom: 1px solid var(--line); }
+.ai-main { flex: 1; min-width: 0; }
+.ai-main span, .is-empty { display: block; color: var(--slate); font-size: 14px; }
+.ai-thumb { width: 56px; }
+.ai-thumb img, .ai-thumb svg { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; }
+.ai-actions { display: flex; gap: 12px; font-size: 14px; }
+.ai-actions > * { padding-block: 10px; }
+.cms-filter { margin: 26px 0; max-width: 240px; }
+.cms-group { margin-top: 26px; }
+.cms-group-head { margin-bottom: 8px; }
+.cms-view { font-size: 14px; }
+.cms-sec { border-top: 1px solid var(--line); margin-block: 16px; }
+.cms-sec summary { padding-block: 16px; }
+.cms-fields { margin-block: 0 28px; }
+.cms-field.is-changed :is(textarea,input) { border-color: var(--blue); }
+.cms-photo { justify-content: start; flex-wrap: wrap; }
+.cms-photo-prev img { width: 140px; aspect-ratio: 6/7; object-fit: cover; border-radius: 50% 50% 4px 4px / 43% 43% 4px 4px; }
+.cms-photo input[type="file"] { flex: 1 1 220px; }
+.cms-photo-actions { min-width: 0; display: grid; justify-items: start; gap: 10px; }
+.cms-actions { margin-top: 24px; }
+@media(max-width:740px) {
+  .admin-wrap { padding: 35px 0 58px; }
+  .admin-wrap h1 { font-size: 29px; margin-bottom: 28px; }
+  .admin-login { padding: 24px 20px 20px; }
+  .al-head p, .ap-note { font-size: 14px; }
+  #loginForm, .af-row { grid-template-columns: minmax(0,1fr); }
+  .admin-tabs { margin-top: 34px; }
+  .admin-tab { min-width: 0; flex: 1; font-size: clamp(12px,3.6vw,15px); padding: 15px 0; white-space: nowrap; }
+  .admin-tab:last-child { flex: 1.28; }
+  .af-actions .btn { width: 100%; }
+  .cms-filter { max-width: none; }
+  .cms-actions .btn { flex: 1; white-space: nowrap; }
+  .ai-actions { flex-direction: column; gap: 0; }
+}

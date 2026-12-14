@@ -7,6 +7,77 @@
 window.SAESOMANG_CMS = {
  "groups": [
   {
+   "id": "index",
+   "label": "홈",
+   "page": "index.html",
+   "note": "",
+   "fields": [
+    {
+     "key": "index.title",
+     "label": "첫 화면 제목",
+     "type": "textarea",
+     "section": "기본 안내",
+     "def": "작은 천국을 이루는\n새소망교회"
+    },
+    {
+     "key": "index.intro",
+     "label": "첫 화면 문구",
+     "type": "textarea",
+     "section": "기본 안내",
+     "def": "인생의 방황은 예수님을 만나면 끝나고,\n신앙의 방황은 새소망교회를 통해 끝이 납니다."
+    },
+    {
+     "key": "index.verse",
+     "label": "오늘의 말씀",
+     "type": "textarea",
+     "section": "기본 안내",
+     "def": "“내가 곧 길이요 진리요 생명이니\n나로 말미암지 않고는 아버지께로 올 자가 없느니라”"
+    },
+    {
+     "key": "index.citation",
+     "label": "성경 장절",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "예수님의 말씀 · 요한복음 14장 6절"
+    },
+    {
+     "key": "index.about",
+     "label": "교회소개 제목",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "한 사람을 귀하게 여기는 교회"
+    },
+    {
+     "key": "index.description",
+     "label": "교회소개 문구",
+     "type": "textarea",
+     "section": "기본 안내",
+     "def": "새소망교회는 인천 미추홀구 용현동에서\n말씀과 기도로 함께 서는 공동체입니다."
+    },
+    {
+     "key": "index.mission1",
+     "label": "교회 표어 1",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "복음을 전파하는 교회"
+    },
+    {
+     "key": "index.mission2",
+     "label": "교회 표어 2",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "선교사를 파송하는 교회"
+    },
+    {
+     "key": "index.mission3",
+     "label": "교회 표어 3",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "헌신하는 교회"
+    }
+   ]
+  },
+  {
    "id": "about",
    "label": "교회소개",
    "page": "about.html",
@@ -30,70 +101,56 @@ window.SAESOMANG_CMS = {
      "key": "about.intro.lede",
      "label": "소개 문구",
      "type": "textarea",
-     "def": "새소망교회는 인천 미추홀구 용현동에서 말씀과 기도로 함께 서는 공동체입니다.\n담임목사 윤재식 목사님이 성도 한 분 한 분의 사연을 귀하게 여기며 함께 걸어갑니다.",
+     "def": "작은 천국을 이루는 새소망교회입니다.",
      "section": "기본 안내"
     },
     {
-     "key": "about.pastor.name",
-     "label": "목사님 이름 (카드)",
-     "type": "text",
-     "def": "윤재식",
-     "section": "목사님 카드"
-    },
-    {
      "key": "about.pastor.photo",
-     "label": "담임목사 사진",
+     "label": "담임목사 사진 (선택)",
      "type": "photo",
      "def": "",
-     "section": "목사님 카드"
-    },
-    {
-     "key": "about.pastor.role",
-     "label": "직분 (카드)",
-     "type": "text",
-     "def": "담임목사",
-     "section": "목사님 카드"
+     "section": "담임목사 프로필"
     },
     {
      "key": "about.pastor.caption",
      "label": "이름 표시",
      "type": "text",
      "def": "윤재식 목사",
-     "section": "목사님 카드"
+     "section": "담임목사 프로필"
     },
     {
      "key": "about.pastor.denom",
      "label": "소속 표시",
      "type": "text",
      "def": "대한예수교장로회(합동) · 용천노회",
-     "section": "목사님 카드"
+     "section": "담임목사 프로필"
     },
     {
      "key": "about.greeting.lede",
      "label": "인사말 첫 문단",
      "type": "textarea",
-     "def": "**우리 교회는 ‘작은 천국을 이루는 교회’를 표어로 하여**\n‘지역사회에 복음을 전파하는 교회 · 해외에 선교사를 파송하는 교회 · 하나님께 헌신하는 교회’를\n이루기 위하여 온 교회 성도들이 최선을 다하여 섬기고 있습니다.",
+     "def": "우리 교회는 ‘작은 천국을 이루는 교회’를 표어로 하여 ‘지역사회에 복음을 전파하는 교회 · 해외에 선교사를 파송하는 교회 · 하나님께 헌신하는 교회’를 이루기 위하여 온 교회 성도들이 최선을 다하여 섬기고 있습니다.",
      "section": "인사말"
     },
     {
      "key": "about.greeting.body",
      "label": "인사말 둘째 문단",
      "type": "textarea",
-     "def": "우리 새소망교회는 대한예수교장로회(합동)에 속한 교회로, 서울 사랑의교회·충현교회·부산 세계로교회 등과\n같은 교단에 속한 믿을 만한 교회입니다.",
+     "def": "우리 새소망교회는 대한예수교장로회(합동)에 속한 교회로, 서울 사랑의교회·충현교회·부산 세계로교회 등과 같은 교단에 속한 믿을 만한 교회입니다.",
      "section": "인사말"
     },
     {
      "key": "about.denom.1",
-     "label": "교단 표시 1",
+     "label": "교단 표시 1 (선택)",
      "type": "text",
-     "def": "대한예수교장로회(합동)",
+     "def": "",
      "section": "인사말"
     },
     {
      "key": "about.denom.2",
-     "label": "교단 표시 2",
+     "label": "교단 표시 2 (선택)",
      "type": "text",
-     "def": "합동교단 용천노회",
+     "def": "",
      "section": "인사말"
     },
     {
@@ -121,7 +178,7 @@ window.SAESOMANG_CMS = {
      "key": "about.pillar1.text",
      "label": "세 기둥 1 · 설명",
      "type": "textarea",
-     "def": "성경을 중심으로 매주 말씀을 듣고, 들은 말씀이 삶의 자리에서 살아나도록 함께 고민합니다.",
+     "def": "성경을 중심으로 매주 말씀을 듣고, 일상에서 어떻게 실천할지 함께 고민합니다.",
      "section": "세 기둥"
     },
     {
@@ -135,7 +192,7 @@ window.SAESOMANG_CMS = {
      "key": "about.pillar2.text",
      "label": "세 기둥 2 · 설명",
      "type": "textarea",
-     "def": "주일오전·오후예배와 수요저녁·금요철야·새벽기도로, 하루와 한 주를 하나님 앞에 세웁니다.",
+     "def": "주일예배와 수요저녁예배, 금요철야기도회, 새벽기도회로 함께 모입니다.",
      "section": "세 기둥"
     },
     {
@@ -149,7 +206,7 @@ window.SAESOMANG_CMS = {
      "key": "about.pillar3.text",
      "label": "세 기둥 3 · 설명",
      "type": "textarea",
-     "def": "한 사람의 사연을 귀하게 여기며, 서로의 짐을 나누고 돌보는 작은 공동체를 지향합니다.",
+     "def": "한 사람 한 사람의 사연에 귀 기울이고 서로의 짐을 나누며 돌봅니다.",
      "section": "세 기둥"
     }
    ]
@@ -164,28 +221,28 @@ window.SAESOMANG_CMS = {
      "key": "worship.title",
      "label": "페이지 제목",
      "type": "text",
-     "def": "예배안내",
+     "def": "예배 시간",
      "section": "기본 안내"
     },
     {
      "key": "worship.intro.title",
-     "label": "안내 제목",
+     "label": "시간표 제목 1",
      "type": "text",
-     "def": "예배 시간 안내",
+     "def": "주일예배",
      "section": "기본 안내"
     },
     {
      "key": "worship.intro.lede",
-     "label": "안내 문구",
+     "label": "소개 문구",
      "type": "textarea",
-     "def": "주일오전·오후예배를 중심으로 수요저녁예배, 금요철야기도회, 새벽기도회로 함께 모입니다.\n처음 오시는 분도 편히 참석하실 수 있습니다.",
+     "def": "주일에는 오전 9시와 11시, 오후 3시에 예배드립니다.",
      "section": "기본 안내"
     },
     {
      "key": "worship.sun1.day",
-     "label": "주일오전 1부 · 요일 표시",
+     "label": "주일오전 1부 · 부 구분",
      "type": "text",
-     "def": "Sunday · 1부 **주일**",
+     "def": "1부",
      "section": "주일오전 1부"
     },
     {
@@ -199,28 +256,28 @@ window.SAESOMANG_CMS = {
      "key": "worship.sun1.time",
      "label": "주일오전 1부 · 시간",
      "type": "text",
-     "def": "**오전**9:00",
+     "def": "오전 9:00",
      "section": "주일오전 1부"
     },
     {
      "key": "worship.sun1.place",
      "label": "주일오전 1부 · 장소",
      "type": "text",
-     "def": "장소 · 본당",
+     "def": "본당",
      "section": "주일오전 1부"
     },
     {
      "key": "worship.sun1.note",
-     "label": "주일오전 1부 · 설명",
+     "label": "주일오전 1부 · 설명 (선택)",
      "type": "textarea",
-     "def": "온 세대가 함께 드리는 1부 예배입니다.",
+     "def": "",
      "section": "주일오전 1부"
     },
     {
      "key": "worship.sun2.day",
-     "label": "주일오전 2부 · 요일 표시",
+     "label": "주일오전 2부 · 부 구분",
      "type": "text",
-     "def": "Sunday · 2부 **주일**",
+     "def": "2부",
      "section": "주일오전 2부"
     },
     {
@@ -234,28 +291,28 @@ window.SAESOMANG_CMS = {
      "key": "worship.sun2.time",
      "label": "주일오전 2부 · 시간",
      "type": "text",
-     "def": "**오전**11:00",
+     "def": "오전 11:00",
      "section": "주일오전 2부"
     },
     {
      "key": "worship.sun2.place",
      "label": "주일오전 2부 · 장소",
      "type": "text",
-     "def": "장소 · 본당",
+     "def": "본당",
      "section": "주일오전 2부"
     },
     {
      "key": "worship.sun2.note",
-     "label": "주일오전 2부 · 설명",
+     "label": "주일오전 2부 · 설명 (선택)",
      "type": "textarea",
-     "def": "말씀과 찬양으로 함께 드리는 2부 예배입니다.",
+     "def": "",
      "section": "주일오전 2부"
     },
     {
      "key": "worship.sun3.day",
-     "label": "주일오후 · 요일 표시",
+     "label": "주일오후 · 요일 표시 (선택)",
      "type": "text",
-     "def": "Sunday · 오후 **주일**",
+     "def": "",
      "section": "주일오후"
     },
     {
@@ -269,28 +326,28 @@ window.SAESOMANG_CMS = {
      "key": "worship.sun3.time",
      "label": "주일오후 · 시간",
      "type": "text",
-     "def": "**오후**3:00",
+     "def": "오후 3:00",
      "section": "주일오후"
     },
     {
      "key": "worship.sun3.place",
      "label": "주일오후 · 장소",
      "type": "text",
-     "def": "장소 · 본당",
+     "def": "본당",
      "section": "주일오후"
     },
     {
      "key": "worship.sun3.note",
-     "label": "주일오후 · 설명",
+     "label": "주일오후 · 설명 (선택)",
      "type": "textarea",
-     "def": "오후에 이어지는 예배로 한 주를 마무리합니다.",
+     "def": "",
      "section": "주일오후"
     },
     {
      "key": "worship.wed.day",
-     "label": "수요저녁 · 요일 표시",
+     "label": "수요저녁 · 요일 표시 (선택)",
      "type": "text",
-     "def": "Wednesday",
+     "def": "",
      "section": "수요저녁"
     },
     {
@@ -304,28 +361,28 @@ window.SAESOMANG_CMS = {
      "key": "worship.wed.time",
      "label": "수요저녁 · 시간",
      "type": "text",
-     "def": "**저녁**7:30",
+     "def": "저녁 7:30",
      "section": "수요저녁"
     },
     {
      "key": "worship.wed.place",
      "label": "수요저녁 · 장소",
      "type": "text",
-     "def": "장소 · 교육관",
+     "def": "교육관",
      "section": "수요저녁"
     },
     {
      "key": "worship.wed.note",
-     "label": "수요저녁 · 설명",
+     "label": "수요저녁 · 설명 (선택)",
      "type": "textarea",
-     "def": "한 주의 한가운데서 기도로 다시 중심을 잡습니다.",
+     "def": "",
      "section": "수요저녁"
     },
     {
      "key": "worship.fri.day",
-     "label": "금요철야 · 요일 표시",
+     "label": "금요철야 · 요일 표시 (선택)",
      "type": "text",
-     "def": "Friday",
+     "def": "",
      "section": "금요철야"
     },
     {
@@ -339,28 +396,28 @@ window.SAESOMANG_CMS = {
      "key": "worship.fri.time",
      "label": "금요철야 · 시간",
      "type": "text",
-     "def": "**밤**9:00",
+     "def": "밤 9:00",
      "section": "금요철야"
     },
     {
      "key": "worship.fri.place",
      "label": "금요철야 · 장소",
      "type": "text",
-     "def": "장소 · 교육관",
+     "def": "교육관",
      "section": "금요철야"
     },
     {
      "key": "worship.fri.note",
-     "label": "금요철야 · 설명",
+     "label": "금요철야 · 설명 (선택)",
      "type": "textarea",
-     "def": "금요일 밤, 기도로 한 주를 마무리합니다.",
+     "def": "",
      "section": "금요철야"
     },
     {
      "key": "worship.dawn.day",
-     "label": "새벽기도 · 요일 표시",
+     "label": "새벽기도 · 요일 표시 (선택)",
      "type": "text",
-     "def": "Dawn · 주일~금",
+     "def": "",
      "section": "새벽기도"
     },
     {
@@ -374,21 +431,21 @@ window.SAESOMANG_CMS = {
      "key": "worship.dawn.time",
      "label": "새벽기도 · 시간",
      "type": "text",
-     "def": "**새벽**5:00",
+     "def": "새벽 5:00",
      "section": "새벽기도"
     },
     {
      "key": "worship.dawn.place",
      "label": "새벽기도 · 장소",
      "type": "text",
-     "def": "장소 · 교육관",
+     "def": "교육관",
      "section": "새벽기도"
     },
     {
      "key": "worship.dawn.note",
-     "label": "새벽기도 · 설명",
+     "label": "새벽기도 · 설명 (선택)",
      "type": "textarea",
-     "def": "주일부터 금요일까지, 하루를 기도로 열어갑니다.",
+     "def": "",
      "section": "새벽기도"
     },
     {
@@ -547,17 +604,31 @@ window.SAESOMANG_CMS = {
     },
     {
      "key": "worship.foot.note",
-     "label": "아래 안내 문구",
+     "label": "아래 안내 문구 (선택)",
      "type": "textarea",
-     "def": "예배는 누구나 참석하실 수 있습니다. 처음 오시는 분은 편하게 오셔서 안내를 받으시면 됩니다.",
+     "def": "",
      "section": "안내 문구"
     },
     {
      "key": "worship.foot.bus",
      "label": "버스 안내",
      "type": "textarea",
-     "def": "버스 14번 · 36번 — 금호어울림(HM 팰리스 앞) 정류장 하차 후, 고가 옆 골목으로 들어오시면 됩니다.",
+     "def": "14번·36번 버스를 타고 금호어울림(HM 팰리스 앞) 정류장에서 내려 고가 옆 골목으로 들어오세요.",
      "section": "안내 문구"
+    },
+    {
+     "key": "worship.weekdays",
+     "label": "시간표 제목 2",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "주중예배와 기도회"
+    },
+    {
+     "key": "worship.dawnDays",
+     "label": "새벽기도회 요일",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "새벽기도회는 주일부터 금요일까지 드립니다."
     }
    ]
   },
@@ -576,79 +647,79 @@ window.SAESOMANG_CMS = {
     },
     {
      "key": "bulletin.intro.title",
-     "label": "안내 제목",
+     "label": "안내 제목 (선택)",
      "type": "text",
-     "def": "주보 안내",
+     "def": "",
      "section": "기본 안내"
     },
     {
      "key": "bulletin.intro.lede",
-     "label": "안내 문구",
+     "label": "소개 문구",
      "type": "textarea",
-     "def": "예배 순서와 광고, 기도 제목을 한 장에 담은 주보입니다.\n매주 주일 주보를 이곳에 올려 둘 예정이며, 아직 첫 주보를 준비하고 있습니다.",
+     "def": "주일예배 순서와 광고, 함께 기도할 제목을 담았습니다.",
      "section": "기본 안내"
     },
     {
      "key": "bulletin.empty.title",
-     "label": "주보가 없을 때 제목",
+     "label": "등록 전 제목",
      "type": "text",
-     "def": "주보를 준비하고 있습니다.",
+     "def": "첫 주보를 준비하고 있습니다.",
      "section": "주보가 없을 때"
     },
     {
      "key": "bulletin.empty.text",
-     "label": "주보가 없을 때 설명",
+     "label": "등록 전 안내",
      "type": "textarea",
-     "def": "첫 주보가 정리되는 대로 이곳에 올리겠습니다. 먼저 필요하신 분은 교회 사무실로 연락 주시면 안내해 드립니다.",
+     "def": "종이 주보가 필요하시면 교회로 연락해 주세요.",
      "section": "주보가 없을 때"
     },
     {
      "key": "bulletin.card1.title",
-     "label": "안내 카드 1 · 제목",
+     "label": "주보 안내 1 · 제목",
      "type": "text",
-     "def": "매주 주일",
+     "def": "게시 일정",
      "section": "안내 카드"
     },
     {
      "key": "bulletin.card1.text",
-     "label": "안내 카드 1 · 설명",
+     "label": "주보 안내 1 · 설명",
      "type": "textarea",
-     "def": "주일예배를 드린 뒤, 그 주의 주보를 이곳에 올려 둘 예정입니다.",
+     "def": "주일예배를 드린 뒤 그 주의 주보를 올립니다.",
      "section": "안내 카드"
     },
     {
      "key": "bulletin.card2.title",
-     "label": "안내 카드 2 · 제목",
+     "label": "주보 안내 2 · 제목",
      "type": "text",
      "def": "지난 주보",
      "section": "안내 카드"
     },
     {
      "key": "bulletin.card2.text",
-     "label": "안내 카드 2 · 설명",
+     "label": "주보 안내 2 · 설명",
      "type": "textarea",
-     "def": "지난 주보도 이곳에 차례로 모아 두어 언제든 다시 보실 수 있게 할 예정입니다.",
+     "def": "지난 주보는 이곳에 날짜순으로 모아 둡니다.",
      "section": "안내 카드"
     },
     {
      "key": "bulletin.card3.title",
-     "label": "안내 카드 3 · 제목",
+     "label": "주보 안내 3 · 제목",
      "type": "text",
-     "def": "종이 주보가 필요하시면",
+     "def": "종이 주보",
      "section": "안내 카드"
     },
     {
      "key": "bulletin.card3.text",
-     "label": "안내 카드 3 · 설명",
+     "label": "주보 안내 3 · 설명",
      "type": "textarea",
-     "def": "교회 사무실로 연락 주시면 주보를 받으실 수 있도록 안내해 드립니다.",
+     "def": "교회 사무실로 문의해 주세요.",
      "section": "안내 카드"
     },
     {
      "key": "bulletin.contact",
-     "label": "문의 안내",
+     "label": "문의 안내 (선택)",
      "type": "text",
-     "def": "주보에 관한 문의는 교회 사무실로 연락 주시면 안내해 드립니다.",
+     "def": "",
      "section": "문의"
     }
    ]
@@ -668,16 +739,16 @@ window.SAESOMANG_CMS = {
     },
     {
      "key": "ministry.intro.title",
-     "label": "안내 제목",
+     "label": "안내 제목 (선택)",
      "type": "text",
-     "def": "교회사역",
+     "def": "",
      "section": "기본 안내"
     },
     {
      "key": "ministry.intro.lede",
-     "label": "안내 문구",
+     "label": "소개 문구",
      "type": "textarea",
-     "def": "새소망교회는 예배당 안에 머무르지 않고, 국내와 해외, 그리고 우리 곁의 이웃에게\n복음과 사랑을 전하는 일에 함께하고 있습니다.",
+     "def": "새소망교회가 함께하는 교회와 이웃을 소개합니다.",
      "section": "기본 안내"
     },
     {
@@ -691,7 +762,7 @@ window.SAESOMANG_CMS = {
      "key": "ministry.pillar1.text",
      "label": "사역 1 · 설명",
      "type": "textarea",
-     "def": "우리 곁의 교회와 이웃을 세우는 일에 함께합니다. 지역 사회를 섬기고, 다음 세대가 믿음 안에서 자라도록 기도와 물질로 돕습니다.",
+     "def": "지역 교회와 이웃을 섬기고, 다음 세대가 믿음 안에서 자라도록 기도와 물질로 돕습니다.",
      "section": "세 사역"
     },
     {
@@ -705,7 +776,7 @@ window.SAESOMANG_CMS = {
      "key": "ministry.pillar2.text",
      "label": "사역 2 · 설명",
      "type": "textarea",
-     "def": "땅 끝까지 복음이 닿도록 선교사를 파송하고 후원합니다. 먼 곳에서 사역하는 이들의 기도 제목을 함께 나누고, 필요를 채우는 일에 동참합니다.",
+     "def": "해외에 선교사를 파송하고 후원합니다. 현지에서 전해 온 기도 제목을 함께 나눕니다.",
      "section": "세 사역"
     },
     {
@@ -719,7 +790,7 @@ window.SAESOMANG_CMS = {
      "key": "ministry.pillar3.text",
      "label": "사역 3 · 설명",
      "type": "textarea",
-     "def": "어려운 이웃 곁에 서는 손길입니다. 형편이 어려운 가정과 소외된 이웃을 찾아가 함께 나누고, 필요한 것을 채우는 일을 이어갑니다.",
+     "def": "형편이 어려운 가정과 소외된 이웃을 찾아가 필요한 것을 나눕니다.",
      "section": "세 사역"
     },
     {
@@ -762,77 +833,77 @@ window.SAESOMANG_CMS = {
      "key": "welcome.title",
      "label": "페이지 제목",
      "type": "text",
-     "def": "새가족",
+     "def": "새가족 안내",
      "section": "기본 안내"
     },
     {
      "key": "welcome.intro.title",
-     "label": "안내 제목",
+     "label": "소개 문구",
      "type": "text",
-     "def": "처음 오셨다면, 이렇게 시작하시면 됩니다",
+     "def": "새소망교회에 처음 오신 분을 환영합니다.",
      "section": "기본 안내"
     },
     {
      "key": "welcome.photo.small",
-     "label": "사진 위 작은 글씨",
+     "label": "사진 위 작은 글씨 (선택)",
      "type": "text",
-     "def": "First Visit",
+     "def": "",
      "section": "사진"
     },
     {
      "key": "welcome.photo.caption",
-     "label": "사진 설명",
+     "label": "사진 설명 (선택)",
      "type": "textarea",
-     "def": "새소망교회는 여러분들을\n사랑하고 환영합니다.",
+     "def": "",
      "section": "사진"
     },
     {
      "key": "welcome.step1.title",
      "label": "첫걸음 1 · 제목",
      "type": "text",
-     "def": "예배로 첫걸음",
+     "def": "처음 가면 어디로 가나요?",
      "section": "세 걸음"
     },
     {
      "key": "welcome.step1.text",
      "label": "첫걸음 1 · 설명",
      "type": "textarea",
-     "def": "옷차림도, 준비도 필요 없습니다. 주일예배에 편하게 오셔서 자리에 앉아 주세요.",
+     "def": "주일예배는 본당에서 드립니다. 자리를 찾기 어려우시면 안내를 요청해 주세요.",
      "section": "세 걸음"
     },
     {
      "key": "welcome.step2.title",
      "label": "첫걸음 2 · 제목",
      "type": "text",
-     "def": "안내를 받으세요",
+     "def": "무엇을 준비해야 하나요?",
      "section": "세 걸음"
     },
     {
      "key": "welcome.step2.text",
      "label": "첫걸음 2 · 설명",
      "type": "textarea",
-     "def": "처음 오신 분은 예배 전에 교회로 전화 주시면 자리 안내를 도와드립니다. 궁금한 것은 무엇이든 물어보세요.",
+     "def": "따로 준비하실 것은 없습니다. 편한 옷차림으로 오세요.",
      "section": "세 걸음"
     },
     {
      "key": "welcome.step3.title",
      "label": "첫걸음 3 · 제목",
      "type": "text",
-     "def": "함께 걷기 시작",
+     "def": "미리 연락해도 되나요?",
      "section": "세 걸음"
     },
     {
      "key": "welcome.step3.text",
      "label": "첫걸음 3 · 설명",
      "type": "textarea",
-     "def": "믿음의 걸음은 서두르지 않아도 됩니다. 예배와 기도로 한 걸음씩 함께 걸어가겠습니다.",
+     "def": "예배 전에 교회 사무실로 전화하시면 오시는 길과 자리를 안내해 드립니다.",
      "section": "세 걸음"
     },
     {
      "key": "welcome.contact",
      "label": "연락 안내",
      "type": "text",
-     "def": "오시기 전에 미리 연락 주셔도 좋습니다.",
+     "def": "새가족 문의",
      "section": "문의"
     }
    ]
@@ -852,30 +923,30 @@ window.SAESOMANG_CMS = {
     },
     {
      "key": "album.intro.title",
-     "label": "안내 제목",
+     "label": "안내 제목 (선택)",
      "type": "text",
-     "def": "새소망교회의 모습",
+     "def": "",
      "section": "기본 안내"
     },
     {
      "key": "album.intro.lede",
-     "label": "안내 문구",
+     "label": "소개 문구",
      "type": "textarea",
-     "def": "새소망교회의 예배와 일상을 사진으로 남깁니다.\n우리 교회의 모습을 사진으로 만나 보세요.",
+     "def": "예배와 일상의 순간을 사진으로 나눕니다.",
      "section": "기본 안내"
     },
     {
      "key": "album.empty.title",
-     "label": "사진이 없을 때 제목",
+     "label": "등록 전 제목",
      "type": "text",
      "def": "사진을 준비하고 있습니다.",
      "section": "사진이 없을 때"
     },
     {
      "key": "album.empty.text",
-     "label": "사진이 없을 때 설명",
+     "label": "등록 전 안내",
      "type": "textarea",
-     "def": "예배와 모임의 사진이 준비되는 대로 이곳에 올리겠습니다.",
+     "def": "예배와 모임 사진을 이곳에서 보실 수 있습니다.",
      "section": "사진이 없을 때"
     }
    ]
@@ -895,16 +966,16 @@ window.SAESOMANG_CMS = {
     },
     {
      "key": "visit.intro.title",
-     "label": "안내 제목",
+     "label": "안내 제목 (선택)",
      "type": "text",
-     "def": "오시는 길",
+     "def": "",
      "section": "기본 안내"
     },
     {
      "key": "visit.intro.lede",
-     "label": "안내 문구",
+     "label": "소개 문구",
      "type": "textarea",
-     "def": "인천 미추홀구 용현동. 버스로 오시면 금호어울림(HM 팰리스 앞) 정류장에서 내려 고가 옆 골목으로 들어오시면 됩니다.",
+     "def": "인천 미추홀구 용현동에 있습니다.",
      "section": "기본 안내"
     },
     {
@@ -932,8 +1003,44 @@ window.SAESOMANG_CMS = {
      "key": "visit.bus.note",
      "label": "대중교통 안내",
      "type": "textarea",
-     "def": "일반 버스 · 금호어울림(HM 팰리스 앞) 정류장 하차 후, 고가 옆 골목으로 들어오시면 됩니다.",
+     "def": "금호어울림(HM 팰리스 앞) 정류장에서 내려 고가 옆 골목으로 들어오세요.",
      "section": "교회 정보"
+    }
+   ]
+  },
+  {
+   "id": "news",
+   "label": "교회 소식",
+   "page": "news.html",
+   "note": "",
+   "fields": [
+    {
+     "key": "news.intro.lede",
+     "label": "소개 문구",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "교회 일정과 공지사항을 전합니다."
+    },
+    {
+     "key": "news.title",
+     "label": "페이지 제목",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "교회 소식"
+    },
+    {
+     "key": "news.empty.title",
+     "label": "등록 전 제목",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "아직 등록된 소식이 없습니다."
+    },
+    {
+     "key": "news.empty.text",
+     "label": "등록 전 안내",
+     "type": "text",
+     "section": "기본 안내",
+     "def": "새로운 공지사항이 올라오면 이곳에 표시됩니다."
     }
    ]
   }

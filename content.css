@@ -1,40 +1,122 @@
-/* ──────────────────────────────────────────────────────────────
-   새소망교회 — 주보·앨범 목록 표시용 (bulletin.html · album.html 전용)
-   저장소(Supabase)에 올린 글이 있을 때만 불러와 그립니다.
-   ────────────────────────────────────────────────────────────── */
-
-  /* ── 주보 목록 ───────────────────────────────── */
-  .bulletin-feed{display:grid;gap:10px;margin:0 0 clamp(22px,3vw,30px);padding:0;list-style:none}
-  .bulletin-feed[hidden]{display:none}
-  .bf-item{margin:0}
-  .bf-link{
-    display:flex;align-items:center;gap:16px;
-    padding:16px 20px;border-radius:14px;background:#fff;
-    border:1px solid var(--line);box-shadow:var(--shadow-1);
-    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  }
-  .bf-link:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 24px 46px -34px rgba(9,30,52,.5)}
-  .bf-date{
-    flex:none;font-family:"Noto Serif KR",Georgia,serif;font-size:13.5px;font-weight:600;
-    color:var(--gold);letter-spacing:.02em;min-width:5.6em;
-  }
-  .bf-title{
-    flex:1 1 auto;min-width:0;font-family:"Noto Serif KR",Georgia,serif;font-size:16px;font-weight:600;
-    color:var(--navy);line-height:1.5;overflow-wrap:anywhere;
-  }
-  .bf-kind{
-    flex:none;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:4px 10px;
-  }
-  .bf-arrow{flex:none;color:var(--ink-3);width:16px;height:16px}
-  @media (max-width:560px){
-    .bf-link{gap:10px;padding:14px 15px;flex-wrap:wrap}
-    .bf-date{min-width:0}
-    .bf-title{flex-basis:100%;order:3;font-size:15px}
-  }
-
-  /* ── 앨범 (기존 .album-grid·.album-item 스타일을 그대로 씀) ── */
-  .album-grid[hidden]{display:none}
-  .album-item a{display:block}
-  .album-empty[hidden]{display:none}
-  .bulletin-empty[hidden]{display:none}
+.content h2, .content caption { font-size: 24px; font-weight: 700; }
+.content h3 { font-size: 22px; }
+.greeting, .welcome-grid, .visit-grid, .partners, .timetable { display: grid; align-items: start; gap: 5.4%; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.greeting { grid-template-columns: 34% 1fr; align-items: center; }
+.greeting figure { text-align: center; width: min(322px, 100%); margin-inline: auto; }
+.arch img { width: 100%; aspect-ratio: 6/7; height: auto; object-fit: cover; object-position: center; border-radius: 50% 50% 6px 6px / 43% 43% 6px 6px; }
+.greeting figcaption { font-size: 13px; color: var(--slate); margin-top: 16px; }
+.greeting figcaption strong { display: block; font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.greeting h2 { font-size: 34px; margin-bottom: 28px; }
+.greeting p { color: #39434c; font-size: 18px; line-height: 1.82; margin-bottom: 20px; }
+.greeting .sign { margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink); font-size: 16px; font-weight: 600; }
+.sign span + span { margin-left: 15px; }
+.pillars { margin-top: 86px; border-top: 1px solid; display: grid; grid-template-columns: repeat(3,1fr); gap: 46px; padding-top: 26px; }
+.pillars p, .welcome-grid p { margin-top: 12px; color: var(--slate); }
+.timetable ul, .partners ul { border-top: 1px solid var(--ink); margin-top: 18px; }
+.timetable li { display: grid; grid-template-columns: 49% 31% 20%; min-height: 70px; align-items: center; border-bottom: 1px solid var(--line); font-size: 18px; padding-block: 12px; }
+.timetable strong { font-weight: 600; }
+.timetable li > span { color: var(--slate); font-size: 16px; text-align: right; }
+.timetable small { grid-column: 1/-1; font-size: 14px; color: var(--slate); }
+.timetable p { margin-top: 14px; color: var(--slate); font-size: 14px; }
+.departments { margin-top: 70px; border-collapse: collapse; width: 100%; border-top: 1px solid var(--ink); text-align: left; }
+.departments caption { text-align: left; padding-bottom: 14px; }
+.departments th, .departments td { padding: 14px 18px; text-align: inherit; border-bottom: 1px solid var(--line); }
+.departments th { font-weight: 600; }
+.departments thead { background: var(--mist); color: var(--slate); }
+.departments tr > :last-child { text-align: right; }
+.transport { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 23px 24px; background: var(--mist); margin-top: 35px; border-radius: 10px; }
+.transport .btn, .empty .btn { min-width: 124px; font-size: 14px; min-height: 44px; }
+.transport p { color: var(--slate); }
+.ministry-list, .rows { border-top: 1px solid var(--ink); }
+.ministry-list article { display: grid; grid-template-columns: 26% 1fr; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--line); }
+.ministry-list p { font-size: 17px; color: #39434c; }
+.partners { grid-template-columns: 62% 1fr; margin-top: 75px; }
+.partners section:first-child ul { column-count: 2; column-gap: 28px; }
+.partners li { break-inside: avoid; padding: 10px 0; line-height: 25px; border-bottom: 1px solid var(--line); color: #39434c; }
+.welcome-grid { grid-template-columns: 45% 1fr; }
+.welcome-grid img { width: 100%; height: 451px; object-fit: cover; border-radius: 10px; }
+.welcome-grid h2 { font-size: 22px; }
+.welcome-grid section { border-bottom: 1px solid var(--line); padding-bottom: 23px; margin-bottom: 23px; }
+.welcome-grid p { font-size: 17px; }
+.welcome-grid .contact { font-weight: 600; color: var(--ink); }
+.welcome .actions { margin-top: 42px; }
+.welcome .actions a { min-width: 162px; }
+.visit-grid { grid-template-columns: 50% 1fr; gap: 4%; }
+.rows > div { display: grid; grid-template-columns: 105px 1fr; padding: 21px 0; border-bottom: 1px solid var(--line); }
+.rows dt { font-weight: 600; }
+.rows dd { color: #39434c; }
+.kakao-map-wrap { border-radius: 8px; border: 1px solid var(--line); overflow: hidden; }
+.kakao-map-wrap .root_daum_roughmap { width: 100% !important; padding: 0 !important; border: 0 !important; }
+.kakao-map-wrap .root_daum_roughmap .wrap_map { width: 100% !important; height: 380px !important; }
+.map-fallback { display: grid; place-items: center; min-height: 260px; padding: 24px; background: var(--mist); font-weight: 600; }
+.root_daum_roughmap:not(:empty) + .map-fallback { display: none; }
+.empty { padding: 44px 20px; text-align: center; border: 1px solid var(--line); background: var(--mist); border-radius: 12px; }
+.empty svg { color: var(--blue); width: 38px; display: block; margin: 0 auto 20px; }
+.empty h2 { font-size: 22px; }
+.empty p { color: var(--slate); margin: 14px auto 28px; }
+.empty .btn { min-width: 154px; min-height: 48px; }
+.publication { margin-top: 32px; border: 0; }
+.publication > div { grid-template-columns: 180px 1fr; padding: 18px 0; }
+.publication > div:last-child { border: 0; }
+.publication dd { color: var(--slate); }
+.publication a { white-space: nowrap; }
+#albumFeed, #bulletinFeed { display: grid; gap: 28px 22px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.album-item a { display: block; overflow: hidden; border-radius: 9px; background: var(--mist); }
+.album-item img { width: 100%; aspect-ratio: 1/.68; object-fit: cover; transition: transform .25s; }
+.album-item a:hover img { transform: scale(1.025); }
+.album-item figcaption { display: grid; gap: 6px; margin-top: 16px; color: var(--slate); font-size: 14px; }
+.album-item b { font-size: 19px; font-weight: 600; color: var(--ink); }
+.bf-link { height: 100%; min-height: 195px; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 14px; align-items: start; padding: 22px 24px; border-radius: 10px; border: 1px solid var(--line); }
+.bf-link:hover { border-color: var(--blue); }
+.bf-date { font-size: 14px; line-height: 18px; font-weight: 500; padding-left: 9px; border-left: 3px solid var(--blue); color: var(--slate); }
+.bf-title { font-size: 21px; font-weight: 700; line-height: 1.4; grid-column: 1/-1; }
+.bf-kind { grid-column: 2; grid-row: 1; color: var(--slate); font-size: 13px; font-weight: 600; }
+.bf-link::after { content: "주보 열기　↗"; grid-column: 1/-1; padding-top: 17px; border-top: 1px solid var(--line); text-align: right; font-weight: 600; font-size: 15px; }
+#newsFeed { border-top: 1px solid var(--ink); }
+#newsFeed details { border-bottom: 1px solid var(--line); padding: 0; }
+#newsFeed summary { display: grid; grid-template-columns: 174px minmax(0,1fr) 24px; align-items: center; font-size: 20px; font-weight: 600; padding: 23px 0; }
+#newsFeed time { font-size: 14px; font-weight: 500; color: var(--slate); }
+#newsFeed p { white-space: pre-wrap; margin: 0 40px 26px 174px; color: var(--slate); }
+.feed-error { margin-block: 18px; }
+@media(max-width:1080px) {
+  .greeting { gap: 36px; grid-template-columns: 32% 1fr; align-items: start; }
+  .greeting h2 { font-size: 27px; }
+  .greeting p { font-size: 16px; }
+  .pillars, .welcome-grid, .visit-grid, .partners, .timetable { grid-template-columns: minmax(0,1fr); gap: 40px; }
+  .pillars { gap: 0; padding-top: 0; }
+  .pillars article { display: grid; grid-template-columns: 150px 1fr; padding-block: 24px; border-bottom: 1px solid var(--line); }
+  .pillars p { margin: 0; }
+  .departments, .partners, .pillars { margin-top: 52px; }
+  .transport { font-size: 14px; }
+  .welcome-grid img { height: 310px; }
+  .welcome-grid p { font-size: 16px; }
+  #bulletinFeed { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .bf-link { min-height: 150px; padding-block: 20px 14px; }
+  .bf-link::after { padding-top: 10px; }
+}
+@media(max-width:740px) {
+  .greeting { display: block; }
+  .greeting figure { width: 196px; margin-bottom: 42px; }
+  .greeting figcaption { font-size: 12px; }
+  .greeting h2 { font-size: 24px; margin-bottom: 22px; }
+  .content h3, .welcome-grid h2, .partners h2 { font-size: 20px; }
+  .pillars article, .ministry-list article, .publication > div { grid-template-columns: 1fr; gap: 10px; }
+  .ministry-list article { padding-block: 22px; }
+  .ministry-list p, .timetable li { font-size: 16px; }
+  .timetable li > span { font-size: 14px; }
+  .departments { font-size: 14px; }
+  .departments td, .departments th { padding-inline: 6px; }
+  .transport { flex-direction: column; align-items: start; padding: 18px; }
+  .partners section:first-child ul { column-count: 1; }
+  .welcome-grid img { height: 224px; }
+  .welcome .actions a { min-width: 0; }
+  .visit-grid .rows > div { grid-template-columns: 78px 1fr; font-size: 15px; }
+  .kakao-map-wrap .root_daum_roughmap .wrap_map { height: 320px !important; }
+  .empty h2, .bf-title { font-size: 19px; }
+  .empty p { font-size: 14px; }
+  .publication dd { font-size: 15px; }
+  #albumFeed { grid-template-columns: minmax(0,1fr); }
+  #newsFeed summary { grid-template-columns: minmax(0,1fr) 24px; font-size: 17px; padding-block: 16px; gap: 6px; }
+  #newsFeed time { grid-column: 1/-1; }
+  #newsFeed p { margin: 0 18px 20px 0; font-size: 15px; }
+}
