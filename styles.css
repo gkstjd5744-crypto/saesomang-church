@@ -7,7 +7,7 @@
   --line: #E1E6E9;
   --edge: 24px;
   --width: 1180px;
-  color-scheme: light;
+  color-scheme: only light;
   font: 16px/1.625 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -16,6 +16,8 @@
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
+html, body { color-scheme: only light; }
+body { background: var(--paper); color: var(--ink); }
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, figure, ul, dl, dd, blockquote { margin: 0; }
 h1, h2, h3, h4, strong, b { line-height: 1.35; }
@@ -73,7 +75,7 @@ img { max-width: 100%; display: block; }
 .sub-menu a:is(:hover,:focus-visible) { background: var(--ink); color: white; }
 
 /* 첫 화면 */
-.hero, .page-head { background: linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 28%,rgba(255,255,255,.22) 65%,rgba(255,255,255,.03)), url("assets/clouds.jpg") center / cover; }
+.hero, .page-head { background: linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 28%,rgba(255,255,255,.22) 65%,rgba(255,255,255,.03)), url("assets/clouds.jpg") center / cover; background-color: #fff; }
 .hero { background-image: linear-gradient(90deg,#fff,rgba(255,255,255,.99) 19%,rgba(255,255,255,.92) 34%,rgba(255,255,255,.24) 57%,transparent 83%),url("assets/clouds.jpg"); padding: 114px 0 90px; min-height: 642px; }
 .hero h1 { font-size: clamp(50px,4.8vw,66px); line-height: 1.24; }
 .hero .intro { font-size: 20px; line-height: 1.6; margin-top: 29px; color: #39434c; }
@@ -118,6 +120,22 @@ img { max-width: 100%; display: block; }
 .copyright { min-height: 64px; }
 .copyright small { font-size: 12px; }
 .copyright a { font-weight: 600; padding: 10px 0 10px 16px; }
+/* 기기 다크 모드에서도 라이트 모드와 똑같이 밝은 화면 유지 */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: only light; }
+  html, body { color-scheme: only light; background-color: var(--paper); color: var(--ink); }
+  .site-header, .sub-menu { background-color: #fff; color: var(--ink); }
+  .info, .scripture, .footer { background-color: var(--mist); color: var(--ink); }
+  .hero, .page-head {
+    background-color: #fff;
+    background-image: linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 28%,rgba(255,255,255,.22) 65%,rgba(255,255,255,.03)), url("assets/clouds.jpg");
+    color: var(--ink);
+  }
+  .hero { background-image: linear-gradient(90deg,#fff,rgba(255,255,255,.99) 19%,rgba(255,255,255,.92) 34%,rgba(255,255,255,.24) 57%,transparent 83%),url("assets/clouds.jpg"); }
+  .btn { background-color: var(--paper); color: var(--ink); border-color: #D7DDE0; }
+  .btn:is(.primary,.btn-navy) { background-color: var(--ink); color: var(--paper); border-color: var(--ink); }
+  img, picture, video, iframe, svg { filter: none !important; }
+}
 @media (max-width: 1080px) {
   .info a { display: inline; }
   .masthead > a:last-child { display: none; }
@@ -154,7 +172,7 @@ img { max-width: 100%; display: block; }
   .menu details { position: static; }
   .sub-menu { left: 0; top: 100%; width: 100%; transform: none; padding: 15px 20px; border-radius: 0; gap: 10px; }
   .sub-menu a { min-height: 60px; }
-  .hero { background-image: linear-gradient(180deg,#fff,rgba(255,255,255,.95) 30%,rgba(255,255,255,.35) 62%,rgba(255,255,255,.08)),url("assets/clouds.jpg"); min-height: 486px; padding: 49px 0; }
+  .hero { background-color: #fff; background-image: linear-gradient(180deg,#fff 0%,rgba(255,255,255,.97) 30%,rgba(255,255,255,.78) 60%,rgba(255,255,255,.5)),url("assets/clouds.jpg"); min-height: 486px; padding: 49px 0; }
   .hero h1 { font-size: clamp(32px,9.75vw,44px); }
   .hero .intro { margin-top: 22px; font-size: 16px; line-height: 1.63; }
   .btn, .hero .btn { min-width: 0; font-size: 15px; padding-inline: 14px; }
